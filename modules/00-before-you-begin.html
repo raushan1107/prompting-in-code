@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<meta name="description" content="Start here: who Prompting in Code is for, the ten learning outcomes for developers, how the modules, labs and prompt library fit together, and how to set up your AI tools and a sandbox repo.">
+<meta name="author" content="Raushan Ranjan">
+<meta name="keywords" content="prompt engineering for developers, GitHub Copilot prompts, Claude Code, ChatGPT for developers, AI coding assistant, coding agents, LLM API prompts, system prompts, structured output, prompt injection, RTF, CO-STAR, CRIT, RISEN, Raushan Ranjan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4b3fb5">
+<link rel="canonical" href="https://raushan1107.github.io/prompting-in-code/modules/00-before-you-begin.html">
+<link rel="author" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="me" href="https://github.com/raushan1107">
+<link rel="me" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prompting in Code">
+<meta property="og:title" content="Before You Begin: Prompt Engineering for Developers · Prompting in Code">
+<meta property="og:description" content="Start here: who Prompting in Code is for, the ten learning outcomes for developers, how the modules, labs and prompt library fit together, and how to set up your AI tools and a sandbox repo.">
+<meta property="og:url" content="https://raushan1107.github.io/prompting-in-code/modules/00-before-you-begin.html">
+<meta property="og:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompting in Code: The Prompt Engineering Handbook for Developers by Raushan Ranjan (MCT)">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Before You Begin: Prompt Engineering for Developers · Prompting in Code">
+<meta name="twitter:description" content="Start here: who Prompting in Code is for, the ten learning outcomes for developers, how the modules, labs and prompt library fit together, and how to set up your AI tools and a sandbox repo.">
+<meta name="twitter:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "name": "Before You Begin: Prompt Engineering for Developers",
+   "headline": "Before You Begin",
+   "description": "Start here: who Prompting in Code is for, the ten learning outcomes for developers, how the modules, labs and prompt library fit together, and how to set up your AI tools and a sandbox repo.",
+   "url": "https://raushan1107.github.io/prompting-in-code/modules/00-before-you-begin.html",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan"
+   },
+   "isPartOf": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#book"
+   },
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "image": "https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png",
+   "learningResourceType": "Chapter",
+   "educationalLevel": "Beginner to intermediate",
+   "position": 0
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Prompting in Code",
+     "item": "https://raushan1107.github.io/prompting-in-code/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Before You Begin",
+     "item": "https://raushan1107.github.io/prompting-in-code/modules/00-before-you-begin.html"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan",
+   "name": "Raushan Ranjan",
+   "honorificSuffix": "MCT",
+   "jobTitle": "Microsoft Certified Trainer",
+   "url": "https://www.linkedin.com/in/raushanranjan/",
+   "sameAs": [
+    "https://github.com/raushan1107",
+    "https://www.linkedin.com/in/raushanranjan/"
+   ],
+   "knowsAbout": [
+    "Prompt engineering",
+    "Generative AI",
+    "GitHub Copilot",
+    "AI coding agents",
+    "ChatGPT",
+    "Claude",
+    "AI agents",
+    "Microsoft Azure"
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+<title>Before You Begin: Prompt Engineering for Developers · Prompting in Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-base=".." data-page="read">
+<div id="site-header"></div>
+<main id="main">
+<div class="page has-toc" data-toc-title="Before you begin">
+<article class="content">
+
+<header class="chapter-head">
+  <div class="crumbs"><a href="../index.html">Handbook</a> / <a href="../index.html#read">Part I · Read</a> / Before you begin</div>
+  <span class="eyebrow">Start here</span>
+  <h1>Before You Begin</h1>
+  <p class="lead">What this handbook is for, which engineers it is written for, what you will be able to do at the end, and the short setup (tools, an IDE and a sandbox repo) that makes everything after it work.</p>
+  <div class="hero-meta"><span class="chip accent">Overview</span><span class="chip">Outcomes</span><span class="chip">How to use</span><span class="chip">Setup</span></div>
+  <hr class="rule">
+</header>
+
+<nav class="toc-inline" data-auto></nav>
+
+<section id="purpose">
+  <h2><span class="sec-num">00.1</span>What this handbook is for</h2>
+  <p>This handbook teaches people who build, test and run software to get reliable, review-ready output from the AI tools they already have: <strong>ChatGPT and Claude in the browser, GitHub Copilot (or a similar assistant) in the IDE, coding agents such as Copilot agent mode and Claude Code, and the LLM APIs</strong> you call from your own code. It is practical throughout. You work on realistic engineering tasks (a legacy function, a diff, a log, an OpenAPI spec), then on your own tickets, and you finish with prompts and agent briefs you will use in your next pull request.</p>
+  <p>Most developers already use these tools. Few were ever taught to brief them. The usual result is inconsistent: one day the assistant writes a perfect test, the next it invents a library method, rewrites a file it was never asked to touch or "fixes" a business rule that was correct. In practice the model is rarely to blame. The prompt was a wish, and the assistant filled in the rest.</p>
+  <p>The core is four modules. Around them sit a short setup and thirty days of practice, because the skill is formed by using it on real work in the weeks that follow. You can follow the handbook alone or in a group led by a trainer; the modules, the exercises and the standard are the same.</p>
+
+  <figure class="fig scene scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Left: a developer types a one-line wish, fix export bug, into the assistant and gets plausible code that edits the wrong file and calls an API that does not exist. Right: a developer hands a spec and the relevant files to the assistant, which drafts a pull request with passing tests for the developer to review.">
+      <defs><marker id="m0-f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-rose" x="10" y="14" width="340" height="232" rx="14" opacity=".9"/>
+      <text x="28" y="44" class="t-head t-rose" font-size="16">Type a wish</text>
+      <g transform="translate(30,92)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <rect class="ill-paper" x="100" y="64" width="232" height="34" rx="17"/>
+      <text x="116" y="86" class="t-mono" font-size="13">&gt; fix export bug</text>
+      <g transform="translate(100,108)">
+        <rect class="ill-paper" x="0" y="0" width="232" height="78" rx="8"/>
+        <text x="10" y="18" class="t-mono t-muted" font-size="10">utils/pdf.py  (wrong file)</text>
+        <rect class="b-rose" x="8" y="26" width="216" height="16" rx="3"/>
+        <text x="14" y="38" class="t-mono" font-size="10">- font = load_font(name)</text>
+        <rect class="b-green" x="8" y="46" width="216" height="16" rx="3"/>
+        <text x="14" y="58" class="t-mono" font-size="10">+ font = pdfkit.safe_font(name)</text>
+        <text x="14" y="74" class="t-mono t-rose" font-size="9.5">no such function in pdfkit</text>
+      </g>
+      <text x="28" y="214" class="t-muted" font-size="12.5">Plausible code, wrong file, an invented API.</text><text x="28" y="231" class="t-muted" font-size="12.5">It compiles in your head, not in CI.</text>
+      <rect class="b-accent" x="370" y="14" width="340" height="232" rx="14"/>
+      <text x="388" y="44" class="t-head t-accent" font-size="16">Write a spec</text>
+      <g transform="translate(380,92)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(440,86)"><rect class="ill-paper" x="0" y="0" width="58" height="72" rx="6"/><text x="6" y="14" class="t-mono t-accent" font-size="8">SPEC</text><path class="ill-line" d="M8 24h40M8 34h32M8 44h40M8 54h24"/><rect class="b-teal" x="34" y="56" width="20" height="12" rx="2"/></g>
+      <path class="ln" d="M502 122 H524" marker-end="url(#m0-f1a)"/>
+      <g transform="translate(528,94)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <path class="ln" d="M596 122 H616" marker-end="url(#m0-f1a)"/>
+      <g transform="translate(620,86)"><rect class="ill-paper" x="0" y="0" width="76" height="72" rx="6"/><text x="6" y="14" class="t-mono t-accent" font-size="8">PR #418</text><rect class="b-green" x="6" y="22" width="64" height="9" rx="2"/><rect class="b-rose" x="6" y="34" width="64" height="9" rx="2"/><circle class="solid-green" cx="16" cy="58" r="7"/><path d="M12 58l3 3 5-6" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/><text x="28" y="62" class="t-mono" font-size="8.5">12/12</text></g>
+      <text x="408" y="180" text-anchor="middle" class="t-muted" font-size="11.5">you</text>
+      <text x="469" y="180" text-anchor="middle" class="t-muted" font-size="11.5">spec + files</text>
+      <text x="560" y="180" text-anchor="middle" class="t-muted" font-size="11.5">drafts</text>
+      <text x="658" y="180" text-anchor="middle" class="t-muted" font-size="11.5">PR to review</text>
+      <text x="388" y="214" class="t-muted" font-size="12.5">Context, the source, the boundaries,</text>
+      <text x="388" y="231" class="t-muted" font-size="12.5">and how you will know it is done.</text>
+    </svg>
+    <figcaption><b>Figure 0.1 · Wish or spec?</b> The whole handbook rests on one shift: stop typing one-line wishes and start giving the assistant the ticket you would give a fast, well-read new contributor on their first day in your repo.</figcaption>
+  </figure>
+
+  <div class="block imagine"><div class="bh">Imagine this</div>
+    <p>Two developers on the Ledgerly payments team get the same ticket: PDF exports fail for some customers. One types "fix the pdf export" into the agent; it rewrites the font loader, adds a dependency and opens a 300-line PR that misses the cause. The other pastes the traceback, names the file the error points to, says "touch only billing/, add a failing test first, ask me before changing any business rule", and gets a twelve-line fix with a test. They used the same model on the same repo; only the brief was different.</p>
+  </div>
+
+  <div class="block def"><div class="bh">The one rule to remember</div>
+    <p>Five prompt frameworks are taught, with a clear rule for choosing between them: <span class="fw tone-blue">RTF</span> for quick tasks you can check in seconds, <span class="fw tone-amber">CO-STAR</span> for anything a human will read, <span class="fw tone-teal">Microsoft's four parts</span> for answers grounded in your files and specs, <span class="fw tone-violet">RISEN</span> for multi-step work an agent will carry out, and <span class="fw tone-accent">CRIT</span> for work that matters. CRIT's third step, where the assistant is told to <em>ask you questions before it writes any code</em>, is what turns a generic answer into a useful one. It is also the step developers skip unless they have practised it.</p>
+  </div>
+  <p class="muted">The worked examples follow one fictional team: the payments platform team at Ledgerly, an invoicing SaaS with a Python (FastAPI) backend, a TypeScript and React frontend and PostgreSQL. The table in <a href="01-foundations.html#safety">Module 01 · Safe use</a> shows what you may and may not bring from your own codebase in their place.</p>
+</section>
+
+<section id="who">
+  <h2><span class="sec-num">00.2</span>Who this is for</h2>
+  <p>People who write, test, ship or operate software: developers of every level from junior to lead, testers and QA engineers, DevOps and SRE engineers, data engineers, and engineers starting to put LLM features into a product. You write code, tests, reviews, tickets, runbooks and postmortems, and you probably already use an AI assistant some of the time. You want it to save you time without lowering the bar for what gets merged. The level is beginner to intermediate in prompting; it assumes you can read code, use git and run tests.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Seven engineering roles, backend, frontend, QA and test, DevOps and SRE, data, tech lead and engineers building LLM features, all connect to one shared method: five frameworks and one review habit">
+      <g class="ln">
+        <path d="M170 57 L250 130"/><path d="M170 122 L250 130"/><path d="M170 187 L250 130"/>
+        <path d="M550 42 L470 130"/><path d="M550 100 L470 130"/><path d="M550 158 L470 130"/><path d="M550 216 L470 130"/>
+      </g>
+      <rect class="b-blue" x="20" y="40" width="150" height="34" rx="17"/><text x="95" y="62" text-anchor="middle" font-size="13">Backend</text>
+      <rect class="b-teal" x="20" y="105" width="150" height="34" rx="17"/><text x="95" y="127" text-anchor="middle" font-size="13">Frontend</text>
+      <rect class="b-amber" x="20" y="170" width="150" height="34" rx="17"/><text x="95" y="192" text-anchor="middle" font-size="13">QA and test</text>
+      <rect class="b-violet" x="550" y="25" width="150" height="34" rx="17"/><text x="625" y="47" text-anchor="middle" font-size="13">DevOps and SRE</text>
+      <rect class="b-rose" x="550" y="83" width="150" height="34" rx="17"/><text x="625" y="105" text-anchor="middle" font-size="13">Data engineering</text>
+      <rect class="b-green" x="550" y="141" width="150" height="34" rx="17"/><text x="625" y="163" text-anchor="middle" font-size="13">Tech lead</text>
+      <rect class="b-blue" x="550" y="199" width="150" height="34" rx="17"/><text x="625" y="221" text-anchor="middle" font-size="13">LLM features</text>
+      <rect class="b-accent" x="250" y="50" width="220" height="160" rx="16"/>
+      <g transform="translate(328,62)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <text x="360" y="156" text-anchor="middle" class="t-head" font-size="16">One shared method</text>
+      <text x="360" y="178" text-anchor="middle" class="t-muted" font-size="12.5">5 frameworks · 1 review habit</text>
+      <text x="360" y="196" text-anchor="middle" class="t-mono t-accent" font-size="10.5">AI drafts, you merge</text>
+    </svg>
+    <figcaption><b>Figure 0.2 · Same method, different work.</b> The modules do not change from one role to the next. What changes is the tasks you bring, the tool you lean on most and the data you must keep out of the tools.</figcaption>
+  </figure>
+
+  <h3>What each role brings</h3>
+  <p>Use the table to find yourself. It shows the work you are likely to bring, the kind of tool you will reach for most, and where the role-specific practice sits in <a href="../labs/lab-04.html">Lab 04</a>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Role</th><th>Typical tasks you will bring</th><th>Tools you will lean on</th><th>Role practice</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Backend developer</strong></td><td>Refactoring legacy code, new endpoints, characterisation tests, debugging from tracebacks</td><td>IDE assistant, coding agent with a RISEN brief</td><td><a href="../labs/lab-04.html#ex-4-1">4.1</a>, <a href="../labs/lab-04.html#ex-4-3">4.3</a></td></tr>
+      <tr><td><strong>Frontend developer</strong></td><td>Typed API clients, components, accessibility checks, docs for other teams</td><td>IDE assistant with <code>#file</code>, chat</td><td><a href="../labs/lab-04.html#ex-4-4">4.4</a></td></tr>
+      <tr><td><strong>QA and test engineer</strong></td><td>Test cases from a spec, edge cases, bug triage, reproduction steps</td><td>IDE <code>/tests</code>, chat with few-shot examples</td><td><a href="../labs/lab-04.html#ex-4-1">4.1</a>, <a href="../labs/lab-03.html#ex-3-1">3.1</a></td></tr>
+      <tr><td><strong>DevOps and SRE</strong></td><td>Incident timelines, log analysis, runbooks, pipeline changes, postmortems</td><td>Chat with anonymised logs, agents only with tight permissions</td><td><a href="../labs/lab-04.html#ex-4-3">4.3</a></td></tr>
+      <tr><td><strong>Data engineer</strong></td><td>SQL you can check, migrations, data-quality rules, schema questions</td><td>Chat or IDE with the schema, never the data</td><td><a href="../labs/lab-04.html#ex-4-5">4.5</a></td></tr>
+      <tr><td><strong>Tech lead</strong></td><td>Code reviews, design trade-offs, ADRs, release notes, team standards and prompt libraries</td><td>Chat with CRIT, IDE review, repo instruction files</td><td><a href="../labs/lab-04.html#ex-4-2">4.2</a></td></tr>
+      <tr><td><strong>Engineers building LLM features</strong></td><td>System prompts, structured output, evals, prompt injection defence, cost and latency</td><td>LLM APIs (Claude API, OpenAI API, Azure OpenAI)</td><td><a href="../labs/lab-04.html#ex-4-6">4.6</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid g2">
+    <div class="card t-green"><h4>What you need</h4>
+      <ul>
+        <li>Active access to the AI tools being taught, on accounts your organisation has approved. In a group, the trainer confirms beforehand which chat assistants, IDE assistants and agents are in use.</li>
+        <li>A laptop with your IDE (VS Code, Visual Studio or a JetBrains IDE), git, and Python 3.11 or later. Node.js is optional, for the TypeScript exercises.</li>
+        <li>Two or three real, non-confidential development tasks you would like to speed up.</li>
+      </ul>
+    </div>
+    <div class="card t-amber"><h4>Who should choose a different path</h4>
+      <ul>
+        <li>Non-technical colleagues (product, support, finance, operations) will get more from the companion edition, <a href="https://raushan1107.github.io/prompt-engineering-handbook/" rel="noopener">Prompting at Work</a>.</li>
+        <li>Engineers who already build agent frameworks or fine-tune models will find Module 04's API section an introduction, not the whole story.</li>
+        <li>People who need a deep course on machine learning itself (training, evaluation metrics, MLOps) need a path built around ML engineering.</li>
+      </ul>
+      <p class="muted">All of these share the frameworks taught here, so nothing you learn is wasted.</p>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes">
+  <h2><span class="sec-num">00.3</span>What you will be able to do</h2>
+  <p>By the end of the handbook and the practice that follows it, you will have four groups of skills. The picture shows the groups; the numbered list below gives each outcome in full.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 232" role="img" aria-label="Ten outcomes in four groups: understand, which covers how LLMs work and choosing the tool; brief, which covers five frameworks, grounding in sources, briefing agents and structured output; check and secure, which covers resisting prompt injection, verifying AI code and keeping secrets out; and apply and share, which covers a team prompt library and repository instruction files">
+      <defs><marker id="m0-f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-blue" x="10" y="16" width="160" height="196" rx="14"/>
+      <text x="24" y="40" class="t-mono t-blue" font-size="11.5">OUTCOMES 1–2</text>
+      <text x="24" y="66" class="t-head" font-size="17">Understand</text>
+      <text x="24" y="96" font-size="12.5">• How LLMs work</text>
+      <text x="24" y="118" font-size="12.5">• Pick the tool</text>
+      <rect class="b-violet" x="190" y="16" width="160" height="196" rx="14"/>
+      <text x="204" y="40" class="t-mono t-violet" font-size="11.5">OUTCOMES 3–6</text>
+      <text x="204" y="66" class="t-head" font-size="17">Brief</text>
+      <text x="204" y="96" font-size="12.5">• Five frameworks</text>
+      <text x="204" y="118" font-size="12.5">• Ground in sources</text>
+      <text x="204" y="140" font-size="12.5">• Brief agents</text>
+      <text x="204" y="162" font-size="12.5">• Few-shot · JSON</text>
+      <rect class="b-teal" x="370" y="16" width="160" height="196" rx="14"/>
+      <text x="384" y="40" class="t-mono t-teal" font-size="11.5">OUTCOMES 7–9</text>
+      <text x="384" y="66" class="t-head" font-size="17">Check and secure</text>
+      <text x="384" y="96" font-size="12.5">• Resist injection</text>
+      <text x="384" y="118" font-size="12.5">• Verify AI code</text>
+      <text x="384" y="140" font-size="12.5">• Keep secrets out</text>
+      <rect class="b-green" x="550" y="16" width="160" height="196" rx="14"/>
+      <text x="564" y="40" class="t-mono t-green" font-size="11.5">OUTCOME 10</text>
+      <text x="564" y="66" class="t-head" font-size="17">Apply and share</text>
+      <text x="564" y="96" font-size="12.5">• Team library</text>
+      <text x="564" y="118" font-size="12.5">• Repo instructions</text>
+      <text x="564" y="140" font-size="12.5">• 30 days of tasks</text>
+      <path class="ln" d="M170 114 H186" marker-end="url(#m0-f3a)"/>
+      <path class="ln" d="M350 114 H366" marker-end="url(#m0-f3a)"/>
+      <path class="ln" d="M530 114 H546" marker-end="url(#m0-f3a)"/>
+      <text x="90" y="198" text-anchor="middle" class="t-muted" font-size="11.5">Module 01</text>
+      <text x="270" y="198" text-anchor="middle" class="t-muted" font-size="11.5">Modules 02–03</text>
+      <text x="450" y="198" text-anchor="middle" class="t-muted" font-size="11.5">Modules 01 and 03</text>
+      <text x="630" y="198" text-anchor="middle" class="t-muted" font-size="11.5">Module 04</text>
+    </svg>
+    <figcaption><b>Figure 0.3 · Four groups of skills.</b> Each group builds on the one before it. Knowing what the tool can see makes briefing it easier, and a good brief, with acceptance criteria, is what makes review quick.</figcaption>
+  </figure>
+  <p>In full, you will be able to:</p>
+  <ol class="steps">
+    <li>Explain in simple terms how large language models and coding assistants work (next-token prediction, tokens, context windows), and what they can and cannot do with your code.</li>
+    <li>Choose the right kind of tool for a task: a chat assistant, an IDE assistant, a coding agent or an LLM API, based on what each can see and do.</li>
+    <li>Write clear, structured prompts with five frameworks (RTF, CO-STAR, Microsoft's four parts, RISEN and CRIT) and choose the one that suits the task.</li>
+    <li>Ground answers in your actual code, specs, schemas and logs, so the assistant works from your sources rather than its memory.</li>
+    <li>Brief a coding agent with steps, boundaries and a definition of done: which files it may touch, what it must not change, and when to stop and ask.</li>
+    <li>Use few-shot examples, step-by-step reasoning, prompt chaining and structured output (JSON with a schema) to get consistent, machine-checkable results.</li>
+    <li>Recognise and defend against prompt injection: treat untrusted text as data, separate it from instructions, and give tools least privilege.</li>
+    <li>Verify AI-generated code with tests, review, linters and security scans, and catch invented APIs, packages, versions and flags before they are merged.</li>
+    <li>Keep secrets, customer data and restricted code out of AI tools, in line with your organisation's policy on data, privacy, licences and confidentiality.</li>
+    <li>Build and maintain a team prompt library and repository instruction files (such as <code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code> or <code>CLAUDE.md</code>) so good prompts are shared, versioned and reviewed like code.</li>
+  </ol>
+</section>
+
+<section id="path">
+  <h2><span class="sec-num">00.4</span>The path at a glance</h2>
+  <p>Setup, four modules and thirty days of practice. Each step hands you something concrete for the next one.</p>
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 330" role="img" aria-label="The path: before you begin, modules 01 to 04, thirty days of practice and a team review, each with what you leave with">
+      <defs><marker id="f04a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <!-- row 1 -->
+      <rect class="b-soft" x="2" y="20" width="160" height="112" rx="12"/>
+      <text x="18" y="44" class="t-mono t-muted" font-size="11">SETUP</text>
+      <text x="18" y="66" class="t-head" font-size="16">Before you begin</text>
+      <text x="18" y="96" class="t-muted" font-size="12">Tools, a sandbox repo</text>
+      <text x="18" y="113" class="t-muted" font-size="12">and three tasks</text>
+      <rect class="b-accent" x="188" y="20" width="160" height="112" rx="12"/>
+      <text x="204" y="44" class="t-mono t-accent" font-size="11">MODULE 01</text>
+      <text x="204" y="66" class="t-head" font-size="16">Foundations</text>
+      <text x="204" y="96" class="t-muted" font-size="12">Which tool to open and</text>
+      <text x="204" y="113" class="t-muted" font-size="12">what never to paste</text>
+      <rect class="b-accent" x="374" y="20" width="160" height="112" rx="12"/>
+      <text x="390" y="44" class="t-mono t-accent" font-size="11">MODULE 02</text>
+      <text x="390" y="66" class="t-head" font-size="14">Anatomy of a prompt</text>
+      <text x="390" y="96" class="t-muted" font-size="12">Your own task as a spec</text>
+      <text x="390" y="113" class="t-muted" font-size="12">with a framework</text>
+      <rect class="b-accent" x="560" y="20" width="158" height="112" rx="12"/>
+      <text x="576" y="44" class="t-mono t-accent" font-size="11">MODULE 03</text>
+      <text x="576" y="66" class="t-head" font-size="16">Techniques</text>
+      <text x="576" y="96" class="t-muted" font-size="12">JSON, agent loops and</text>
+      <text x="576" y="113" class="t-muted" font-size="12">a verification habit</text>
+      <path class="ln" d="M162 76 H184" marker-end="url(#f04a)"/>
+      <path class="ln" d="M348 76 H370" marker-end="url(#f04a)"/>
+      <path class="ln" d="M534 76 H556" marker-end="url(#f04a)"/>
+      <path class="ln" d="M639 132 V176" marker-end="url(#f04a)"/>
+      <!-- row 2 (right to left) -->
+      <rect class="b-accent" x="560" y="180" width="158" height="112" rx="12"/>
+      <text x="576" y="204" class="t-mono t-accent" font-size="11">MODULE 04</text>
+      <text x="576" y="226" class="t-head" font-size="16">AI in action</text>
+      <text x="576" y="256" class="t-muted" font-size="12">One real task end to</text>
+      <text x="576" y="273" class="t-muted" font-size="12">end, prompts saved</text>
+      <rect class="b-teal" x="374" y="180" width="160" height="112" rx="12"/>
+      <text x="390" y="204" class="t-mono t-teal" font-size="11">THIRTY DAYS</text>
+      <text x="390" y="226" class="t-head" font-size="14">Real-work practice</text>
+      <text x="390" y="256" class="t-muted" font-size="12">One task a week and a</text>
+      <text x="390" y="273" class="t-muted" font-size="12">growing team library</text>
+      <rect class="b-green" x="188" y="180" width="160" height="112" rx="12"/>
+      <text x="204" y="204" class="t-mono t-green" font-size="11">REVIEW</text>
+      <text x="204" y="226" class="t-head" font-size="16">Look back</text>
+      <text x="204" y="256" class="t-muted" font-size="12">Agreed prompts and</text>
+      <text x="204" y="273" class="t-muted" font-size="12">repo instruction files</text>
+      <path class="ln" d="M560 236 H538" marker-end="url(#f04a)"/>
+      <path class="ln" d="M374 236 H352" marker-end="url(#f04a)"/>
+      <text x="18" y="226" class="t-muted" font-size="12.5">Each module has</text>
+      <text x="18" y="244" class="t-muted" font-size="12.5">a reading chapter</text>
+      <text x="18" y="262" class="t-muted" font-size="12.5">and a workbook lab</text>
+      <text x="18" y="280" class="t-muted" font-size="12.5">with expected output.</text>
+      <text x="360" y="320" text-anchor="middle" class="t-muted" font-size="12.5">About half of the core work is hands-on. The skill comes from the thirty days of practice.</text>
+    </svg>
+    <figcaption><b>Figure 0.4 · The whole path.</b> Each box shows what you leave that step with. The four modules are the core; the setup and the thirty days around them are what turn the modules into a habit your whole team shares.</figcaption>
+  </figure>
+</section>
+
+<section id="organised">
+  <h2><span class="sec-num">00.5</span>How the handbook is organised</h2>
+  <p>Every module is split into two places: a chapter you <strong>read</strong> to understand the idea, and a lab you <strong>practise</strong> it in. A third part holds what you <strong>keep</strong> and reuse after the handbook is closed: prompts, cards and the files you will commit to your own repo.</p>
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Three parts: Read chapters, Practise labs with chat, IDE or agent routes, Keep reference material such as the prompt library, prompt packs and cards">
+      <defs><marker id="f05a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-accent" x="4" y="14" width="214" height="200" rx="14"/>
+      <text x="22" y="42" class="t-mono t-accent" font-size="11.5">PART I</text>
+      <text x="22" y="68" class="t-head" font-size="20">Read</text>
+      <text x="22" y="98" font-size="13">Four module chapters</text>
+      <text x="22" y="120" class="t-muted" font-size="12.5">Definitions in plain words</text>
+      <text x="22" y="140" class="t-muted" font-size="12.5">Diagrams and live demos</text>
+      <text x="22" y="160" class="t-muted" font-size="12.5">Common traps</text>
+      <text x="22" y="180" class="t-muted" font-size="12.5">Self-check at the end</text>
+      <rect class="b-teal" x="253" y="14" width="214" height="200" rx="14"/>
+      <text x="271" y="42" class="t-mono t-teal" font-size="11.5">PART II</text>
+      <text x="271" y="68" class="t-head" font-size="20">Practise</text>
+      <text x="271" y="98" font-size="13">Four workbook labs</text>
+      <text x="271" y="120" class="t-muted" font-size="12.5">The problem and the file</text>
+      <text x="271" y="140" class="t-muted" font-size="12.5">Chat, IDE or agent route</text>
+      <text x="271" y="160" class="t-muted" font-size="12.5">A prompt to copy and run</text>
+      <text x="271" y="180" class="t-muted" font-size="12.5">The expected output</text>
+      <rect class="b-amber" x="502" y="14" width="214" height="200" rx="14"/>
+      <text x="520" y="42" class="t-mono t-amber" font-size="11.5">PART III</text>
+      <text x="520" y="68" class="t-head" font-size="20">Keep</text>
+      <text x="520" y="98" font-size="13">Reference to reuse</text>
+      <text x="520" y="120" class="t-muted" font-size="12.5">Prompt library and packs</text>
+      <text x="520" y="140" class="t-muted" font-size="12.5">Frameworks and safety cards</text>
+      <text x="520" y="160" class="t-muted" font-size="12.5">Glossary and references</text>
+      <text x="520" y="180" class="t-muted" font-size="12.5">Practice files</text>
+      <path class="ln" d="M218 114 H249" marker-end="url(#f05a)"/>
+      <path class="ln" d="M467 114 H498" marker-end="url(#f05a)"/>
+    </svg>
+    <figcaption><b>Figure 0.5 · Read, practise, keep.</b> Read a module chapter first, then open its lab. Each lab links back to the section it practises, so you can move between the two. Every lab exercise shows the route for a chat assistant and for Copilot Chat in the IDE, and for a coding agent or the API where it fits.</figcaption>
+  </figure>
+
+  <div class="block trap"><div class="bh">Common trap</div>
+    <p>Skipping straight to the prompt library and copying prompts without the modules. The prompts work, but only for the cases they were written for. The modules teach you to adapt them to your stack, your repo and your risk, which is the part that makes them useful on Monday.</p>
+  </div>
+
+  <h3>On your own or in a group</h3>
+  <p>A developer alone and a team in a room follow the same four modules. The table shows what takes the place of the trainer and the group when you learn alone.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>On your own</th><th>In a group</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pace</strong></td><td>One module per sitting over one or two weeks, then the thirty-day plan.</td><td>The modules in one or more sittings agreed with the trainer, then the thirty-day plan.</td></tr>
+      <tr><td><strong>Concepts and demonstrations</strong></td><td>The module chapters, the study resources listed in each, and the demonstrations you run yourself in your own IDE.</td><td>Taught and demonstrated live by the trainer, usually with a shared screen in an IDE and a terminal.</td></tr>
+      <tr><td><strong>Hands-on</strong></td><td>The same lab exercises, first on the practice files in your sandbox repo, then on your own tasks.</td><td>The same exercises in pairs, one driving and one reviewing, with the trainer moving between them.</td></tr>
+      <tr><td><strong>Discussion</strong></td><td>Two or three lines in a practice log after each module: the prompt, what worked, what you had to fix.</td><td>In the room, comparing outputs from different tools on the same prompt.</td></tr>
+      <tr><td><strong>Capstone check</strong></td><td>Self-checked against the rubric in <a href="04-ai-in-action.html#capstone">Module 04</a>. Ask a colleague to review the result as they would any PR.</td><td>Reviewed by the trainer and a peer.</td></tr>
+      <tr><td><strong>Thirty days of practice</strong></td><td>The same weekly tasks. The final review is a look back through your practice log, ideally with your tech lead.</td><td>The same weekly tasks, closing with a review session where the team agrees shared prompts and instruction files.</td></tr>
+      <tr><td><strong>Prompt library</strong></td><td>A personal library, started from the <a href="../prompt-library.html">Prompt library</a>.</td><td>A shared team library in the repo (for example <code>.github/prompts/</code>), reviewed like code.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="block trainer"><div class="bh">Trainer note</div>
+    <p>Pair people from different roles where you can: a backend developer and a tester reviewing each other's prompts find different gaps. Agree before the session which tools may be used on which repos. If agents are allowed, run them only in the sandbox repo during the labs.</p>
+  </div>
+</section>
+
+<section id="prepare">
+  <h2><span class="sec-num">00.6</span>Preparation</h2>
+  <p>Prepare so that nobody spends Module 01 installing an extension or waiting for a licence, and everyone starts with a safe place to let an assistant edit code and some real work to practise on.</p>
+
+  <figure class="fig scene scroll">
+    <svg viewBox="0 0 720 210" role="img" aria-label="Five setup steps: sign in to approved tools and send a test prompt, set up an IDE with Copilot or an equivalent assistant, create a sandbox repo and add the practice files, pick two or three real tasks and strip secrets, ready for Module 01">
+      <defs><marker id="m0-f6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <!-- 1 sign in -->
+      <rect class="b-surface" x="24" y="24" width="96" height="84" rx="14"/>
+      <rect class="ill-paper" x="44" y="42" width="56" height="36" rx="4"/><path class="ill-line" d="M36 86h72"/>
+      <path d="M60 60l6 6 13-13" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--green)"/>
+      <!-- 2 IDE -->
+      <rect class="b-surface" x="168" y="24" width="96" height="84" rx="14"/>
+      <rect class="ill-paper" x="180" y="36" width="72" height="60" rx="5"/>
+      <circle class="solid-rose" cx="188" cy="43" r="2.5"/><circle class="solid-amber" cx="196" cy="43" r="2.5"/><circle class="solid-green" cx="204" cy="43" r="2.5"/>
+      <text x="184" y="62" class="t-mono t-muted" font-size="7.5">1</text><path class="ill-line" d="M194 59h30"/>
+      <text x="184" y="74" class="t-mono t-muted" font-size="7.5">2</text><path class="ill-line" d="M194 71h44"/>
+      <text x="184" y="86" class="t-mono t-muted" font-size="7.5">3</text><path class="ill-line-accent" d="M194 83h36" style="stroke-dasharray:3 3"/>
+      <!-- 3 sandbox repo -->
+      <rect class="b-surface" x="312" y="24" width="96" height="84" rx="14"/>
+      <rect class="b-soft" x="324" y="36" width="72" height="60" rx="5"/>
+      <text x="330" y="54" class="t-mono t-accent" font-size="9">$ git init</text>
+      <text x="330" y="68" class="t-mono t-muted" font-size="8.5">practice-</text>
+      <text x="330" y="80" class="t-mono t-muted" font-size="8.5">  files/</text>
+      <!-- 4 tasks, strip secrets -->
+      <rect class="b-surface" x="456" y="24" width="96" height="84" rx="14"/>
+      <path class="ill-paper" d="M480 36h36l12 12v52h-48z"/>
+      <text x="486" y="58" class="t-mono" font-size="7.5">KEY=</text><rect class="solid-rose" x="506" y="52" width="18" height="7" rx="2"/>
+      <path class="ill-line" d="M486 70h32"/><text x="486" y="88" class="t-mono" font-size="7.5">PWD=</text><rect class="solid-rose" x="506" y="82" width="18" height="7" rx="2"/>
+      <!-- 5 ready -->
+      <rect class="b-accent" x="600" y="24" width="96" height="84" rx="14"/>
+      <g transform="translate(610,44) scale(.62)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(646,40) scale(.62)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <path class="ln" d="M120 66 H164" marker-end="url(#m0-f6a)"/><path class="ln" d="M264 66 H308" marker-end="url(#m0-f6a)"/><path class="ln" d="M408 66 H452" marker-end="url(#m0-f6a)"/><path class="ln" d="M552 66 H596" marker-end="url(#m0-f6a)"/>
+      <g font-size="12.5" text-anchor="middle">
+        <text x="72" y="136">Sign in, send a</text><text x="72" y="154">test prompt</text>
+        <text x="216" y="136">IDE with Copilot</text><text x="216" y="154">or equivalent</text>
+        <text x="360" y="136">Sandbox repo +</text><text x="360" y="154">practice files</text>
+        <text x="504" y="136">Pick 2–3 tasks,</text><text x="504" y="154">strip secrets</text>
+        <text x="648" y="136">Ready for</text><text x="648" y="154">Module 01</text>
+      </g>
+      <text x="360" y="192" text-anchor="middle" class="t-muted" font-size="12.5">Also note where AI has let you down so far. Those notes become your first comparisons.</text>
+    </svg>
+    <figcaption><b>Figure 0.6 · Getting ready.</b> Five small steps, in order. The fourth matters most: real tasks are the best practice material, but only once every secret, customer detail and restricted file has been removed.</figcaption>
+  </figure>
+
+  <div class="block safe"><div class="bh">Preparation checklist</div>
+    <ul class="checklist">
+      <li><label><input type="checkbox" class="persist-check"><span>Sign in to each AI tool your organisation has approved (for example ChatGPT, Claude or Microsoft 365 Copilot Chat), with your work account, and send one test prompt in each.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Install and sign in to your IDE assistant: GitHub Copilot in VS Code, Visual Studio or a JetBrains IDE, or the equivalent your team uses (for example Cursor). Open any file and ask Copilot Chat <code>/explain</code> to confirm it works.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Check which coding agents (Copilot agent mode, the Copilot coding agent, Claude Code or others) you may use, and on which repositories. If in doubt, use them only in your sandbox.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Create a sandbox repo with git and Python 3.11 or later (Node.js is optional, for the TypeScript exercises). It holds no real code and no secrets, so an agent can edit it freely.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Download the thirteen <a href="../practice-files.html">practice files</a> into the sandbox (each has a Download button) and commit them, so you can diff whatever an assistant changes.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Read GitHub's prompt engineering guidance for Copilot in the <a href="https://docs.github.com/en/copilot" target="_blank" rel="noopener">GitHub Copilot documentation</a>. Features change; check current documentation for your editor.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Choose two or three real development tasks you would like to do faster. Remove anything confidential: keys, tokens, connection strings, customer data, internal hostnames.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Note how you use AI today and where it has let you down (an invented method, a wrong file, a test that tested nothing). In a group this becomes a short poll at the start.</span></label></li>
+    </ul>
+  </div>
+
+  <h3>A sandbox repo in two minutes</h3>
+  <p>One possible setup, on macOS, Linux or Git Bash on Windows. Adapt the paths to your own habits; the point is a throwaway repo with the practice files committed and nothing secret in it.</p>
+  <div class="doc">
+    <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>terminal</span><span class="doc-tag">Setup</span>
+      <button class="doc-copy" type="button">Copy text</button></div>
+<pre>mkdir ledgerly-sandbox &amp;&amp; cd ledgerly-sandbox
+git init
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install pytest
+mkdir practice-files billing tests
+# copy the 13 downloaded practice files into practice-files/
+cp practice-files/legacy_invoice.py billing/
+printf ".env\n.venv/\n" &gt; .gitignore
+git add . &amp;&amp; git commit -m "Sandbox for Prompting in Code labs"</pre>
+  </div>
+  <div class="block tip"><div class="bh">Try this</div>
+    <p>Once the sandbox is committed, ask your IDE assistant to "add a docstring to every function in billing/legacy_invoice.py", then run <code>git diff</code>. Did it change only docstrings? That one habit (commit, prompt, diff) is the safest way to work with any assistant that edits files.</p>
+  </div>
+
+  <h3>What to bring</h3>
+  <div class="grid g3">
+    <div class="card"><div class="ic tone-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M8 10l-2 1.5L8 13M16 10l2 1.5L16 13"/></svg></div><h4>A laptop, set up</h4><p>Your IDE with the assistant signed in, git, Python 3.11 or later, the approved chat assistants and your sandbox repo.</p></div>
+    <div class="card"><div class="ic tone-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h4>Your chosen tasks</h4><p>Two or three real, repeatable development tasks (a refactor, a test gap, a flaky job, a doc nobody wrote), with confidential detail removed.</p></div>
+    <div class="card"><div class="ic tone-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div><h4>Their source material</h4><p>The code, spec, schema or anonymised log those tasks depend on, safe to share with the approved tool under your policy.</p></div>
+  </div>
+  <div class="block tip"><div class="bh">No safe material?</div><p>If you are unsure what your policy allows for your own repos, use only the <a href="../practice-files.html">fictional practice files</a> until you have checked with your tech lead or security team.</p></div>
+
+  <div class="block takeaway"><div class="bh">Mindset takeaway</div>
+    <p>Treat the assistant as someone sharp who has never opened this repo. It knows every language and framework, knows nothing about your codebase, and is never accountable for what is merged. You are.</p>
+  </div>
+
+  <div class="block next">
+    <div><strong>Ready?</strong> Start with how we got from rule-based AI to coding agents, and what each tool can see.</div>
+    <a class="btn primary" href="01-foundations.html">Read Module 01 →</a>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <a href="../index.html"><small>Previous</small>← Handbook home</a>
+  <a class="next" href="01-foundations.html"><small>Next</small>Module 01 · Foundations of Generative AI →</a>
+</nav>
+
+</article>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

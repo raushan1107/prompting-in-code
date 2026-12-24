@@ -1,0 +1,18 @@
+FEATURE BRIEF: LATE-PAYMENT REMINDERS (fictional, product team, rough)
+
+Problem: customers forget to pay; finance chases by hand.
+Idea: send automatic reminder emails for unpaid invoices.
+
+Rules we know:
+- remind 3, 10 and 20 days after the due date
+- at most 3 reminders per invoice
+- never remind for invoices in draft or void status
+- stop as soon as the invoice is paid
+- customers can turn reminders off per account (setting: reminders_enabled)
+- the email must include the invoice number, amount due and a pay link
+
+Not decided yet:
+- what "days" means for customers in different time zones
+- whether to skip weekends and public holidays
+- whether partly paid invoices get reminders
+- what happens if the reminder email bounces

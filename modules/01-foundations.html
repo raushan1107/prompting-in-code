@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<meta name="description" content="Module 01 for developers: from rule-based AI to coding agents, how LLMs predict code, tokens and the context window, chat vs IDE vs agent vs API, invented APIs and packages, and safe use with secrets and code.">
+<meta name="author" content="Raushan Ranjan">
+<meta name="keywords" content="prompt engineering for developers, GitHub Copilot prompts, Claude Code, ChatGPT for developers, AI coding assistant, coding agents, LLM API prompts, system prompts, structured output, prompt injection, RTF, CO-STAR, CRIT, RISEN, Raushan Ranjan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4b3fb5">
+<link rel="canonical" href="https://raushan1107.github.io/prompting-in-code/modules/01-foundations.html">
+<link rel="author" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="me" href="https://github.com/raushan1107">
+<link rel="me" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prompting in Code">
+<meta property="og:title" content="Generative AI for Developers: LLMs, Coding Assistants, Agents and Safe Use · Prompting in Code">
+<meta property="og:description" content="Module 01 for developers: from rule-based AI to coding agents, how LLMs predict code, tokens and the context window, chat vs IDE vs agent vs API, invented APIs and packages, and safe use with secrets and code.">
+<meta property="og:url" content="https://raushan1107.github.io/prompting-in-code/modules/01-foundations.html">
+<meta property="og:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompting in Code: The Prompt Engineering Handbook for Developers by Raushan Ranjan (MCT)">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generative AI for Developers: LLMs, Coding Assistants, Agents and Safe Use · Prompting in Code">
+<meta name="twitter:description" content="Module 01 for developers: from rule-based AI to coding agents, how LLMs predict code, tokens and the context window, chat vs IDE vs agent vs API, invented APIs and packages, and safe use with secrets and code.">
+<meta name="twitter:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "name": "Generative AI for Developers: LLMs, Coding Assistants, Agents and Safe Use",
+   "headline": "Foundations of Generative AI and the Developer's AI Toolkit",
+   "description": "Module 01 for developers: from rule-based AI to coding agents, how LLMs predict code, tokens and the context window, chat vs IDE vs agent vs API, invented APIs and packages, and safe use with secrets and code.",
+   "url": "https://raushan1107.github.io/prompting-in-code/modules/01-foundations.html",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan"
+   },
+   "isPartOf": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#book"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Software developers, engineers, testers, DevOps/SRE, data engineers and tech leads"
+   },
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "image": "https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png",
+   "learningResourceType": "Chapter",
+   "educationalLevel": "Beginner to intermediate",
+   "position": 1,
+   "teaches": [
+    "Evolution from rule-based AI to AI agents",
+    "Generative AI and large language models for developers",
+    "Next-token prediction and temperature",
+    "Tokens and the context window in coding tools",
+    "Chat assistants, IDE assistants, coding agents and LLM APIs",
+    "Invented APIs, packages and versions",
+    "Safe use of AI with source code and secrets"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Prompting in Code",
+     "item": "https://raushan1107.github.io/prompting-in-code/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Module 01 · Foundations",
+     "item": "https://raushan1107.github.io/prompting-in-code/modules/01-foundations.html"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan",
+   "name": "Raushan Ranjan",
+   "honorificSuffix": "MCT",
+   "jobTitle": "Microsoft Certified Trainer",
+   "url": "https://www.linkedin.com/in/raushanranjan/",
+   "sameAs": [
+    "https://github.com/raushan1107",
+    "https://www.linkedin.com/in/raushanranjan/"
+   ],
+   "knowsAbout": [
+    "Prompt engineering",
+    "Generative AI",
+    "GitHub Copilot",
+    "Claude Code",
+    "ChatGPT",
+    "Claude",
+    "AI agents",
+    "Microsoft Azure"
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+<title>Generative AI for Developers: LLMs, Coding Assistants, Agents and Safe Use · Prompting in Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-base=".." data-page="read">
+<div id="site-header"></div>
+<main id="main">
+<div class="page has-toc" data-toc-title="Module 01">
+<article class="content">
+
+<header class="chapter-head">
+  <div class="crumbs"><a href="../index.html">Handbook</a> / <a href="../index.html#read">Part I · Read</a> / Module 01</div>
+  <span class="eyebrow">Module 01</span>
+  <h1>Foundations of Generative AI and the Developer's AI Toolkit</h1>
+  <p class="lead">Before writing a better prompt, it helps to know what is on the other side of the box: a system that predicts code and text very well, can see only what it is given, and has no idea whether its output compiles, passes your tests or matches your schema. This module covers how we got here, how the model works, which tool to open for which job, how it goes wrong, and what must never leave your machine.</p>
+  <div class="hero-meta">
+    <span class="chip accent">Concepts</span><span class="chip">From AI to agents</span><span class="chip">Tools landscape</span><span class="chip">Limitations</span><span class="chip">Safe use</span>
+  </div>
+  <hr class="rule">
+</header>
+
+<nav class="toc-inline" data-auto></nav>
+
+<!-- 01.1 -->
+<section id="outcomes">
+  <h2><span class="sec-num">01.1</span>What this module gives you</h2>
+  <p>Most disappointing AI output in a codebase comes from one of three misunderstandings: expecting the assistant to <em>know</em> your repository, your versions and your conventions when it was never shown them; using the wrong kind of tool for the job; or trusting code because it looks idiomatic and compiles. This module tackles each of them.</p>
+
+  <figure class="fig scene scroll">
+    <svg viewBox="0 0 720 240" role="img" aria-label="You ask the assistant to fix the PDF export bug. The assistant replies that it knows every language, but it is new to your repo and does not know which service, stack or versions are involved, what the logs say, or your conventions and what must not change.">
+      <g transform="translate(40,134)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <text x="68" y="216" text-anchor="middle" class="t-muted" font-size="12">You</text>
+      <path class="ill-bubble" d="M84 138 l18 -22 l12 0z"/>
+      <rect class="ill-bubble" x="100" y="66" width="230" height="54" rx="12"/>
+      <text x="116" y="90" font-size="13.5">“Fix the PDF export</text>
+      <text x="116" y="109" font-size="13.5">bug.”</text>
+      <g transform="translate(392,130)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <text x="424" y="216" text-anchor="middle" class="t-muted" font-size="12">Assistant</text>
+      <path class="ill-bubble-agent" d="M452 142 l20 -20 l10 10z"/>
+      <rect class="ill-bubble-agent" x="470" y="8" width="240" height="148" rx="12"/>
+      <text x="486" y="32" font-size="13">Sure. I know every language</text>
+      <text x="486" y="50" font-size="13">and framework, but this is</text>
+      <text x="486" y="68" font-size="13">my first day in your repo.</text>
+      <text x="486" y="86" font-size="13">I don't know:</text>
+      <text x="486" y="106" class="t-accent" font-size="12.5">• which service, stack, versions</text>
+      <text x="486" y="124" class="t-accent" font-size="12.5">• what your logs actually say</text>
+      <text x="486" y="142" class="t-accent" font-size="12.5">• your conventions, what must stay</text>
+      <text x="200" y="176" text-anchor="middle" class="t-muted" font-size="12.5">Whatever you leave out,</text>
+      <text x="200" y="194" text-anchor="middle" class="t-muted" font-size="12.5">it fills with the most common guess.</text>
+    </svg>
+    <figcaption><b>Figure 1.1 · A new contributor on their first day in your repo.</b> This is the mental model for the whole handbook: a fast, well-read contributor who knows every language and framework and nothing about <em>your</em> codebase, your constraints or why things are the way they are. Their skill is real. Their knowledge of your system is zero until you supply it, and they are never accountable for what gets merged.</figcaption>
+  </figure>
+  <div class="grid g2">
+    <div class="card"><h4>By the end you can</h4>
+      <ul>
+        <li>Explain how AI moved from hand-written rules to coding agents, and why that makes prompting a core developer skill.</li>
+        <li>Explain in plain language what generative AI, deep learning and a large language model are, and how next-token prediction shapes the code you get.</li>
+        <li>Say what tokens, the context window and temperature mean for your daily work.</li>
+        <li>Choose between a chat assistant, an IDE assistant, a coding agent and an LLM API for a given task.</li>
+        <li>Name the main ways these tools go wrong in code: invented APIs and packages, outdated versions, insecure patterns, silent assumptions.</li>
+        <li>State what may and may not be pasted, attached or exposed to an AI tool at work, including secrets and customer data.</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Practise it in</h4>
+      <p><a href="../labs/lab-01.html">Workbook · Lab 01</a>: run your first prompts on incident notes, sort code and data into safe and unsafe, catch five invented facts in an AI summary, and pick the right tool for six real scenarios.</p>
+      <p class="muted">Bring two or three real, non-confidential tasks from your own work: a function you want tests for, an error you keep meeting, a PR description you dread writing. You will reuse them in every module.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01.2 -->
+<section id="journey">
+  <h2><span class="sec-num">01.2</span>From AI to agents: why prompting matured</h2>
+  <p>Artificial intelligence did not arrive in 2022. It has changed shape several times, and each change moved more of the work from <em>writing rules</em> to <em>describing what you want</em>. Knowing the journey explains why the way you talk to these systems now matters as much as the code you write.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Timeline: rule-based AI and expert systems from the 1950s to the 1980s; machine learning in the 1990s and 2000s; deep learning with neural networks and image breakthroughs around 2012; the transformer architecture in 2017; large language models and generative AI from about 2020 to 2022; AI assistants in chat and the IDE from about 2021; AI agents that use tools in loops from about 2024; and AGI, a debated horizon rather than a product.">
+      <defs><marker id="m1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-accent"/></marker></defs>
+      <path class="ln-accent" d="M20 150 H606" marker-end="url(#m1-a)"/>
+      <path class="ln-dash" d="M612 150 H706"/>
+      <!-- 1 rule-based (above) -->
+      <circle class="solid-blue" cx="60" cy="150" r="8"/>
+      <path class="ln-dash" d="M60 140 V112"/>
+      <text x="20" y="42" class="t-mono t-muted" font-size="11">1950s TO 1980s</text>
+      <text x="20" y="62" class="t-head" font-size="13.5">Rule-based AI</text>
+      <text x="20" y="80" class="t-muted" font-size="11.5">expert systems: people</text>
+      <text x="20" y="96" class="t-muted" font-size="11.5">write if-then rules</text>
+      <!-- 2 ML (below) -->
+      <circle class="solid-blue" cx="140" cy="150" r="8"/>
+      <path class="ln-dash" d="M140 160 V186"/>
+      <text x="80" y="206" class="t-mono t-muted" font-size="11">1990s TO 2000s</text>
+      <text x="80" y="226" class="t-head" font-size="13.5">Machine learning</text>
+      <text x="80" y="244" class="t-muted" font-size="11.5">learns patterns from</text>
+      <text x="80" y="260" class="t-muted" font-size="11.5">data: spam filters</text>
+      <!-- 3 DL (above) -->
+      <circle class="solid-teal" cx="220" cy="150" r="8"/>
+      <path class="ln-dash" d="M220 140 V112"/>
+      <text x="180" y="42" class="t-mono t-muted" font-size="11">AROUND 2012</text>
+      <text x="180" y="62" class="t-head" font-size="13.5">Deep learning</text>
+      <text x="180" y="80" class="t-muted" font-size="11.5">many-layered neural nets;</text>
+      <text x="180" y="96" class="t-muted" font-size="11.5">image recognition leaps</text>
+      <!-- 4 transformers (below) -->
+      <circle class="solid-teal" cx="300" cy="150" r="8"/>
+      <path class="ln-dash" d="M300 160 V186"/>
+      <text x="250" y="206" class="t-mono t-muted" font-size="11">2017</text>
+      <text x="250" y="226" class="t-head" font-size="13.5">Transformers</text>
+      <text x="250" y="244" class="t-muted" font-size="11.5">the “attention”</text>
+      <text x="250" y="260" class="t-muted" font-size="11.5">architecture</text>
+      <!-- 5 LLMs (above) -->
+      <circle class="solid-accent" cx="380" cy="150" r="8"/>
+      <path class="ln-dash" d="M380 140 V112"/>
+      <text x="350" y="42" class="t-mono t-muted" font-size="11">ABOUT 2020 TO 2022</text>
+      <text x="350" y="62" class="t-head" font-size="13.5">LLMs, generative AI</text>
+      <text x="350" y="80" class="t-muted" font-size="11.5">models write text and code;</text>
+      <text x="350" y="96" class="t-muted" font-size="11.5">ChatGPT, late 2022</text>
+      <!-- 6 assistants (below) -->
+      <circle class="solid-accent" cx="460" cy="150" r="8"/>
+      <path class="ln-dash" d="M460 160 V186"/>
+      <text x="420" y="206" class="t-mono t-muted" font-size="11">FROM ABOUT 2021</text>
+      <text x="420" y="226" class="t-head" font-size="13.5">Assistants</text>
+      <text x="420" y="244" class="t-muted" font-size="11.5">chat and IDE copilots:</text>
+      <text x="420" y="260" class="t-muted" font-size="11.5">you ask, it drafts</text>
+      <!-- 7 agents (above) -->
+      <circle class="solid-violet" cx="540" cy="150" r="8"/>
+      <path class="ln-dash" d="M540 140 V112"/>
+      <text x="530" y="42" class="t-mono t-muted" font-size="11">FROM ABOUT 2024</text>
+      <text x="530" y="62" class="t-head" font-size="13.5">Agents</text>
+      <text x="530" y="80" class="t-muted" font-size="11.5">use tools in a loop:</text>
+      <text x="530" y="96" class="t-muted" font-size="11.5">edit, run tests, open PRs</text>
+      <!-- 8 AGI (below, dashed) -->
+      <circle class="b-surface" cx="660" cy="150" r="9" stroke-dasharray="3 3"/>
+      <path class="ln-dash" d="M660 160 V186"/>
+      <text x="706" y="206" text-anchor="end" class="t-mono t-muted" font-size="11">HORIZON</text>
+      <text x="706" y="226" text-anchor="end" class="t-head" font-size="13.5">AGI?</text>
+      <text x="706" y="244" text-anchor="end" class="t-muted" font-size="11.5">debated, undefined,</text>
+      <text x="706" y="260" text-anchor="end" class="t-muted" font-size="11.5">not a product</text>
+      <text x="20" y="290" class="t-muted" font-size="12">Dates are approximate. Each step moved work from writing rules towards describing outcomes.</text>
+    </svg>
+    <figcaption><b>Figure 1.2 · The long road to coding agents.</b> Rule-based systems did exactly what someone programmed. Machine learning learnt patterns from data. Deep learning made those patterns far richer. The transformer (2017) made it practical to train language models at huge scale, which led to the LLMs behind today's assistants and, more recently, agents that act in a loop. Artificial general intelligence (AGI) is a debated idea about the future, not something you can install.</figcaption>
+  </figure>
+
+  <p>Look at what changed for the person on the keyboard. In a rule-based system you wrote every rule. With machine learning you prepared data and chose a model. With an assistant you describe the outcome in words and review the draft. With an agent you describe the outcome, set the boundaries, and review a whole sequence of actions it took on your behalf. The more the system does, the more depends on how clearly you said what you wanted.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 290" role="img" aria-label="Staircase showing how prompts matured: keywords for search engines; one-line wishes in early chat; structured briefs with role, task and format; specifications with context, constraints and acceptance criteria; and instruction files and system prompts versioned in git like code.">
+      <defs><marker id="m1-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-accent"/></marker></defs>
+      <!-- step 1 -->
+      <rect class="b-soft" x="10" y="196" width="136" height="64" rx="10"/>
+      <text x="22" y="214" class="t-mono t-muted" font-size="10.5">STEP 1</text>
+      <text x="22" y="232" class="t-head" font-size="13.5">Keywords</text>
+      <text x="22" y="250" class="t-mono" font-size="10.5">sort dict by value</text>
+      <!-- step 2 -->
+      <rect class="b-amber" x="152" y="156" width="136" height="104" rx="10"/>
+      <text x="164" y="174" class="t-mono t-amber" font-size="10.5">STEP 2</text>
+      <text x="164" y="192" class="t-head" font-size="13.5">One-line wish</text>
+      <text x="164" y="210" class="t-muted" font-size="11.5">early chat habits</text>
+      <text x="164" y="232" class="t-mono" font-size="10.5">fix the pdf bug</text>
+      <!-- step 3 -->
+      <rect class="b-teal" x="294" y="116" width="136" height="144" rx="10"/>
+      <text x="306" y="134" class="t-mono t-teal" font-size="10.5">STEP 3</text>
+      <text x="306" y="152" class="t-head" font-size="13.5">Structured brief</text>
+      <text x="306" y="170" class="t-muted" font-size="11.5">role, task, format</text>
+      <text x="306" y="194" class="t-mono" font-size="10.5">Role: senior Py dev</text>
+      <text x="306" y="210" class="t-mono" font-size="10.5">Task: fix KeyError</text>
+      <text x="306" y="226" class="t-mono" font-size="10.5">Format: diff only</text>
+      <!-- step 4 -->
+      <rect class="b-blue" x="436" y="76" width="136" height="184" rx="10"/>
+      <text x="448" y="94" class="t-mono t-blue" font-size="10.5">STEP 4</text>
+      <text x="448" y="112" class="t-head" font-size="13.5">Spec</text>
+      <text x="448" y="130" class="t-muted" font-size="11.5">context, constraints,</text>
+      <text x="448" y="146" class="t-muted" font-size="11.5">acceptance criteria</text>
+      <text x="448" y="170" class="t-mono" font-size="10.5">Stack: FastAPI 0.1x</text>
+      <text x="448" y="186" class="t-mono" font-size="10.5">Keep: public API</text>
+      <text x="448" y="202" class="t-mono" font-size="10.5">No new deps</text>
+      <text x="448" y="218" class="t-mono" font-size="10.5">Done: tests pass</text>
+      <!-- step 5 -->
+      <rect class="b-accent" x="578" y="36" width="136" height="224" rx="10"/>
+      <text x="590" y="54" class="t-mono t-accent" font-size="10.5">STEP 5</text>
+      <text x="590" y="72" class="t-head" font-size="13.5">Versioned prompt</text>
+      <text x="590" y="90" class="t-muted" font-size="11.5">instruction files and</text>
+      <text x="590" y="106" class="t-muted" font-size="11.5">system prompts in git</text>
+      <text x="590" y="130" class="t-mono" font-size="10.5">AGENTS.md</text>
+      <text x="590" y="146" class="t-mono" font-size="10.5">CLAUDE.md</text>
+      <text x="590" y="162" class="t-mono" font-size="10.5">prompts/triage.v3</text>
+      <text x="590" y="186" class="t-muted" font-size="11.5">reviewed, tested,</text>
+      <text x="590" y="202" class="t-muted" font-size="11.5">evaluated like code</text>
+      <path class="ln-accent" d="M30 180 L540 30" marker-end="url(#m1-b)"/>
+      <text x="200" y="98" class="t-muted" font-size="12" transform="rotate(-16 200 98)">clearer, more explicit, more reusable</text>
+      <text x="10" y="282" class="t-muted" font-size="12">The model got better at following detail. The prompts that get the most from it got more detailed, not less.</text>
+    </svg>
+    <figcaption><b>Figure 1.3 · How the prompt matured alongside the model.</b> Search engines trained us to type keywords. Early chat trained us to type wishes. Teams that get reliable results now write briefs and specs, and the best of those end up in files under version control: repository instruction files read by coding tools, and system prompts that ship inside products. You will write all five kinds in this handbook.</figcaption>
+  </figure>
+
+  <div class="block plain"><div class="bh">In plain words</div>
+    <p>Briefing an assistant well now belongs with writing a clear ticket or a good commit message: part of the everyday job. As models mature, they follow instructions more faithfully, and that cuts both ways. A precise spec gets precise work, and a vague wish gets a confident, generic guess. So as the models get better, our briefs have to get better too.</p>
+  </div>
+  <div class="block trap"><div class="bh">Common trap</div>
+    <p>“The next model will be smart enough to know what I meant.” Better models are better at doing what you <em>said</em>. None of them can read the parts of your codebase, your ticket history or your team's decisions that you never gave them.</p>
+  </div>
+</section>
+
+<!-- 01.3 -->
+<section id="genai">
+  <h2><span class="sec-num">01.3</span>AI, machine learning, deep learning, generative AI and LLMs</h2>
+  <p>These five terms are often used as if they meant the same thing. They do not. Two pictures make the difference clear: one shows how the <em>fields</em> nest inside each other, the other shows how a <em>field</em>, a <em>model</em> and an <em>application</em> relate, including the application you may build yourself.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 360" role="img" aria-label="Nested fields: artificial intelligence contains machine learning, which contains deep learning, which contains generative AI; large language models are one kind of generative model alongside image, audio and video models">
+      <rect class="b-soft" x="10" y="10" width="700" height="340" rx="16"/>
+      <text x="30" y="38" class="t-head" font-size="17">Artificial intelligence</text>
+      <text x="230" y="38" class="t-muted" font-size="13">the broad field: machines doing tasks that need judgement</text>
+      <rect class="b-blue" x="34" y="54" width="652" height="284" rx="14"/>
+      <text x="54" y="80" class="t-head t-blue" font-size="16">Machine learning</text>
+      <text x="210" y="80" class="t-muted" font-size="13">systems learn patterns from data instead of hand-written rules</text>
+      <rect class="b-violet" x="58" y="98" width="604" height="228" rx="12"/>
+      <text x="78" y="124" class="t-head t-violet" font-size="16">Deep learning</text>
+      <text x="210" y="124" class="t-muted" font-size="13">ML with many-layered neural networks</text>
+      <rect class="b-teal" x="82" y="142" width="556" height="172" rx="12"/>
+      <text x="102" y="168" class="t-head t-teal" font-size="16">Generative AI</text>
+      <text x="226" y="168" class="t-muted" font-size="13">models that create new content</text>
+      <rect class="b-accent" x="104" y="186" width="282" height="114" rx="10"/>
+      <text x="122" y="212" class="t-head t-accent" font-size="16">Large language models</text>
+      <text x="122" y="238" font-size="13">One kind of generative model:</text>
+      <text x="122" y="257" font-size="13">it reads and writes text and code.</text>
+      <text x="122" y="282" class="t-muted" font-size="12">This handbook is about these.</text>
+      <rect class="b-surface" x="400" y="186" width="220" height="114" rx="10"/>
+      <text x="416" y="212" class="t-head" font-size="14.5">Image, audio, video</text>
+      <text x="416" y="238" class="t-muted" font-size="13">Other generative models.</text>
+      <text x="416" y="257" class="t-muted" font-size="13">Same idea, different</text>
+      <text x="416" y="276" class="t-muted" font-size="13">output.</text>
+    </svg>
+    <figcaption><b>Figure 1.4 · The fields, nested.</b> Generative AI is built with deep learning, which is a branch of machine learning, which is a branch of AI. A large language model is one <em>kind of model</em> that generative AI produces. Plenty of machine learning in your stack is not generative: fraud scores, anomaly alerts, recommendations and search ranking predict or classify but write nothing new.</figcaption>
+  </figure>
+
+  <div class="block def"><div class="bh">Definitions</div>
+    <p><strong>Machine learning</strong> is the part of AI in which systems learn patterns from examples instead of following rules a programmer wrote.</p>
+    <p><strong>Deep learning</strong> is machine learning with neural networks of many layers. It is what made modern speech, image and language models possible, and it is the engine inside every LLM.</p>
+    <p><strong>Generative AI</strong> is the branch of AI concerned with building systems that <em>create</em> new content (text, code, images or audio) by learning the patterns in very large amounts of existing content. It is a field of study and engineering, not a single product.</p>
+    <p><strong>A large language model (LLM)</strong> is a trained model produced by that field. It has learnt the patterns of natural language and of programming languages, and it reads and writes both. GPT models, Claude models and the models behind GitHub Copilot are LLMs.</p>
+    <p><strong>An AI assistant</strong> such as ChatGPT, Claude, GitHub Copilot or Cursor is an <em>application</em> built on top of an LLM. It adds a chat window, editor integration, file access, search and safety controls.</p>
+    <p><strong>An AI agent</strong> is an application that lets the model take actions in a loop: it plans, calls tools (read a file, run a command, run the tests), observes the result and decides the next step, until the task is done or it needs you. Coding agents are agents whose tools are your repository and terminal.</p>
+  </div>
+
+  <figure class="fig scene">
+    <svg viewBox="0 0 720 290" role="img" aria-label="Three layers: the generative AI field trains models such as LLMs, which power applications: chat assistants, IDE assistants, coding agents, and your own app calling the model through an API">
+      <defs><marker id="m1-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-teal" x="10" y="20" width="190" height="210" rx="14"/>
+      <text x="26" y="46" class="t-mono t-teal" font-size="11.5">1 · THE FIELD</text>
+      <text x="26" y="72" class="t-head" font-size="17">Generative AI</text>
+      <text x="26" y="96" class="t-muted" font-size="12.5">research and engineering</text>
+      <text x="26" y="113" class="t-muted" font-size="12.5">that builds content-</text>
+      <text x="26" y="130" class="t-muted" font-size="12.5">creating models</text>
+      <g transform="translate(64,150)">
+        <rect class="ill-paper" x="0" y="0" width="66" height="56" rx="6"/>
+        <path class="ill-line" d="M10 14h46M10 26h32M10 38h40"/>
+        <circle class="solid-teal" cx="54" cy="44" r="6"/>
+      </g>
+      <path class="ln" d="M204 125 H242" marker-end="url(#m1-c)"/>
+      <text x="206" y="115" class="t-muted" font-size="11">trains</text>
+      <rect class="b-accent" x="248" y="20" width="200" height="210" rx="14"/>
+      <text x="264" y="46" class="t-mono t-accent" font-size="11.5">2 · THE MODEL</text>
+      <text x="264" y="72" class="t-head" font-size="17">Large language model</text>
+      <text x="264" y="96" class="t-muted" font-size="12.5">the trained engine that</text>
+      <text x="264" y="113" class="t-muted" font-size="12.5">predicts the next token</text>
+      <text x="264" y="130" class="t-muted" font-size="12.5">e.g. GPT, Claude models</text>
+      <g transform="translate(316,150)">
+        <rect class="ill-agent" x="0" y="4" width="64" height="52" rx="12"/>
+        <circle class="solid-accent" cx="20" cy="26" r="5"/><circle class="solid-accent" cx="44" cy="26" r="5"/>
+        <path class="ill-line-accent" d="M20 40q12 8 24 0"/>
+      </g>
+      <path class="ln" d="M452 125 H490" marker-end="url(#m1-c)"/>
+      <text x="454" y="115" class="t-muted" font-size="11">powers</text>
+      <rect class="b-amber" x="496" y="20" width="214" height="210" rx="14"/>
+      <text x="512" y="46" class="t-mono t-amber" font-size="11.5">3 · THE APPLICATION</text>
+      <text x="512" y="72" class="t-head" font-size="17">What you use</text>
+      <rect class="b-surface" x="510" y="86" width="186" height="26" rx="6"/><text x="520" y="104" font-size="12.5">Chat: ChatGPT, Claude</text>
+      <rect class="b-surface" x="510" y="118" width="186" height="26" rx="6"/><text x="520" y="136" font-size="12.5">IDE: Copilot, Cursor</text>
+      <rect class="b-surface" x="510" y="150" width="186" height="26" rx="6"/><text x="520" y="168" font-size="12.5">Agent: Claude Code, …</text>
+      <rect class="b-accent" x="510" y="182" width="186" height="34" rx="6" stroke-dasharray="5 3"/><text x="520" y="198" font-size="12.5" font-weight="600">Your app, via the API</text><text x="520" y="211" class="t-muted" font-size="10.5">you are the application here</text>
+      <text x="360" y="256" text-anchor="middle" class="t-muted" font-size="12.5">In chat, the IDE or an agent, a product sits between you and the model and adds its own context.</text>
+      <text x="360" y="276" text-anchor="middle" class="t-muted" font-size="12.5">Through the API, your code is that product: it decides exactly what the model sees.</text>
+    </svg>
+    <figcaption><b>Figure 1.5 · Field, model, application.</b> People say “I used AI” for all three layers. Keeping them apart explains a lot: two tools built on similar models can behave very differently, because each adds its own context, features, limits and permissions. When you call a model through an API, the application layer is yours, and so is responsibility for what goes into the prompt.</figcaption>
+  </figure>
+
+  <div class="block plain"><div class="bh">In plain words</div>
+    <p>Classic software follows rules you wrote. Generative AI instead trains deep neural networks on huge amounts of text and code until they learn what good output in a given situation tends to look like. An LLM is one of those trained models. Copilot, ChatGPT, Claude and Cursor are the apps that let you use it, and an API lets you put it inside your own product. Ask one for “a FastAPI endpoint that lists invoices” and the model produces something shaped like the thousands of FastAPI endpoints it has seen, using whatever details you gave it about yours.</p>
+  </div>
+  <div class="block trap"><div class="bh">Common trap</div>
+    <p>Treating the tool's name as a review. “Copilot wrote it” is not a review, and “the agent ran the tests” is not a sign-off. Whatever the tool, the code comes from a model predicting tokens, and the same checks apply as for any contributor's pull request.</p>
+  </div>
+</section>
+
+<!-- 01.4 -->
+<section id="llm">
+  <h2><span class="sec-num">01.4</span>How a large language model writes code</h2>
+  <p>An LLM writes one small piece of text at a time, called a <em>token</em>. At each step it works out which next token is most likely, given everything before it, then adds that token and repeats. Everything it does, including completing a line, writing a test file, explaining a stack trace and planning a refactor, is built from this one step.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 270" role="img" aria-label="The model reads code ending in 'if cust' and ranks possible next tokens: square-bracket type in single quotes is most likely, then double quotes, then dot get type, and square-bracket plan is unlikely, even though the schema says customers now have a plan field.">
+      <defs><marker id="m1-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-accent"/></marker></defs>
+      <text x="10" y="22" class="t-mono t-muted" font-size="12">WHAT THE MODEL HAS SO FAR</text>
+      <rect class="b-surface" x="10" y="32" width="310" height="150" rx="10"/>
+      <rect class="b-soft" x="10" y="32" width="310" height="22" rx="8"/>
+      <circle class="solid-rose" cx="24" cy="43" r="4"/><circle class="solid-amber" cx="38" cy="43" r="4"/><circle class="solid-green" cx="52" cy="43" r="4"/>
+      <text x="70" y="47" class="t-mono t-muted" font-size="10.5">billing/invoice_total.py</text>
+      <g class="t-mono" font-size="12">
+        <text x="20" y="78" class="t-muted">10</text><text x="46" y="78">def total(items, cust):</text>
+        <text x="20" y="100" class="t-muted">11</text><text x="46" y="100">    t = sum_lines(items)</text>
+        <text x="20" y="122" class="t-muted">12</text><text x="46" y="122" class="t-muted">    # enterprise discount</text>
+        <text x="20" y="144" class="t-muted">13</text><text x="46" y="144">    if cust</text>
+      </g>
+      <rect class="b-accent" x="124" y="130" width="40" height="20" rx="4"/>
+      <text x="137" y="145" class="t-accent" font-size="13" font-weight="700">?</text>
+      <text x="20" y="172" class="t-muted" font-size="11">schema.sql (not shown to it): plan text</text>
+      <path class="ln-accent" d="M328 107 H372" marker-end="url(#m1-d)"/>
+      <text x="390" y="22" class="t-mono t-muted" font-size="12">LIKELY NEXT TOKENS</text>
+      <text x="390" y="62" class="t-mono" font-size="13">['type']</text>
+      <rect class="solid-accent" x="500" y="48" width="160" height="20" rx="4"/>
+      <text x="668" y="63" class="t-mono" font-size="12">44%</text>
+      <text x="390" y="98" class="t-mono" font-size="13">["type"]</text>
+      <rect class="solid-accent" x="500" y="84" width="72" height="20" rx="4" opacity=".7"/>
+      <text x="580" y="99" class="t-mono" font-size="12">19%</text>
+      <text x="390" y="134" class="t-mono" font-size="13">.get('type')</text>
+      <rect class="solid-accent" x="500" y="120" width="52" height="20" rx="4" opacity=".5"/>
+      <text x="560" y="135" class="t-mono" font-size="12">14%</text>
+      <text x="390" y="170" class="t-mono" font-size="13">['plan']</text>
+      <rect class="solid-accent" x="500" y="156" width="18" height="20" rx="4" opacity=".35"/>
+      <text x="526" y="171" class="t-mono" font-size="12">4%</text>
+      <text x="10" y="214" class="t-muted" font-size="13.5">Pick one, add it, predict again. The model is choosing what is common, not checking your schema.</text>
+      <text x="10" y="236" class="t-muted" font-size="13.5">If you never showed it that customers now have <tspan class="t-mono">plan</tspan>, it writes <tspan class="t-mono">cust['type']</tspan>, confidently,</text>
+      <text x="10" y="256" class="t-muted" font-size="13.5">and the code looks exactly like the code it has seen a million times.</text>
+    </svg>
+    <figcaption><b>Figure 1.6 · Prediction, one token at a time.</b> The percentages are illustrative. The point is that the model ranks possible next tokens by how often similar code continued that way. It has no built-in sense of which one is correct for <em>your</em> codebase unless that information is in front of it. This exact mismatch, <code>cust['type']</code> against a schema that now has <code>plan</code>, is the bug you will debug in Lab 04.</figcaption>
+  </figure>
+
+  <div class="block imagine"><div class="bh">Imagine this</div>
+    <p>Think of the autocomplete in your IDE, but one that has read most of the public code on the internet, thousands of libraries' documentation and years of Stack Overflow answers. It is extraordinarily good at producing code that <em>looks</em> right: idiomatic names, the usual error handling, the popular library. Looking right and being right for your system are different things, and that difference is the reason for most of this handbook.</p>
+  </div>
+
+  <figure class="fig scene scroll">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Your IDE autocomplete suggests the rest of a line in grey ghost text. An LLM does the same at far larger scale. Code that looks right and compiles is not the same as code that is right for your codebase.">
+      <defs><marker id="m1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="ill-paper" x="10" y="20" width="220" height="170" rx="10"/>
+      <rect class="b-soft" x="10" y="20" width="220" height="22" rx="8"/>
+      <circle class="solid-rose" cx="24" cy="31" r="4"/><circle class="solid-amber" cx="38" cy="31" r="4"/><circle class="solid-green" cx="52" cy="31" r="4"/>
+      <text x="66" y="35" class="t-mono t-muted" font-size="10">export/worker.py</text>
+      <g class="t-mono" font-size="11.5">
+        <text x="20" y="66" class="t-muted">87</text><text x="42" y="66">def run_job(job):</text>
+        <text x="20" y="86" class="t-muted">88</text><text x="42" y="86">  inv = load(job.id)</text>
+        <text x="20" y="106" class="t-muted">89</text><text x="42" y="106">  pdf = render(</text>
+        <text x="42" y="124" class="t-muted" font-style="italic">    inv, font="Inter",</text>
+        <text x="42" y="142" class="t-muted" font-style="italic">    dpi=300)</text>
+      </g>
+      <rect class="b-accent" x="20" y="156" width="96" height="22" rx="6"/><text x="68" y="171" text-anchor="middle" class="t-mono" font-size="10.5">Tab to accept</text>
+      <text x="124" y="171" class="t-muted" font-size="10.5">ghost text</text>
+      <path class="ln" d="M238 110 H270" marker-end="url(#m1-e)"/>
+      <text x="254" y="98" text-anchor="middle" class="t-muted" font-size="11">same idea</text>
+      <rect class="b-teal" x="280" y="132" width="28" height="70" rx="3"/><rect class="b-amber" x="312" y="144" width="24" height="58" rx="3"/><rect class="b-blue" x="340" y="124" width="28" height="78" rx="3"/><rect class="b-violet" x="372" y="138" width="22" height="64" rx="3"/>
+      <g transform="translate(305,52)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <text x="337" y="222" text-anchor="middle" class="t-muted" font-size="11.5">has read far more: public code,</text><text x="337" y="238" text-anchor="middle" class="t-muted" font-size="11.5">docs, Q&amp;A sites, books</text>
+      <rect class="b-green" x="420" y="30" width="290" height="88" rx="12"/>
+      <path d="M440 66l7 7 14-15" fill="none" stroke-width="3.5" stroke-linecap="round" style="stroke:var(--green)"/>
+      <text x="474" y="62" class="t-head" font-size="16">Looks right, even compiles</text>
+      <text x="474" y="86" class="t-muted" font-size="12.5">idiomatic, well named, confident:</text>
+      <text x="474" y="103" class="t-muted" font-size="12.5">the model is built for this</text>
+      <rect class="b-amber" x="420" y="132" width="290" height="88" rx="12"/>
+      <text x="440" y="178" class="t-head t-amber" font-size="26">?</text>
+      <text x="474" y="164" class="t-head" font-size="16">Is right for your codebase</text>
+      <text x="474" y="188" class="t-muted" font-size="12.5">only if it saw your code and rules,</text>
+      <text x="474" y="205" class="t-muted" font-size="12.5">and only after review and tests</text>
+    </svg>
+    <figcaption><b>Figure 1.7 · Plausible is not the same as correct.</b> IDE autocomplete and an LLM do the same job at very different scales. Does <code>render()</code> in your codebase take a <code>font</code> argument at all? The model is excellent at the green box. The amber box is always your job: review, run, test.</figcaption>
+  </figure>
+
+  <h3>Temperature and sampling, simply</h3>
+  <p>The model does not always pick the single most likely token. Most tools <em>sample</em>: they pick among the likely candidates, weighted by probability. A setting called <strong>temperature</strong> controls how adventurous that choice is. Low temperature sharpens the odds towards the top candidate, so runs come out nearly the same. High temperature flattens them, so runs vary more.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Two panels. Low temperature: the top candidate dominates, and three runs return the same label Bug. High temperature: the odds are flatter, and three runs return Bug, Defect and Question.">
+      <rect class="b-teal" x="10" y="10" width="345" height="240" rx="14"/>
+      <text x="28" y="36" class="t-mono t-teal" font-size="11.5">LOW TEMPERATURE · e.g. 0 to 0.2</text>
+      <text x="28" y="58" class="t-head" font-size="15">Repeatable</text>
+      <g font-size="12" class="t-mono">
+        <text x="28" y="88">Bug</text><rect class="solid-teal" x="110" y="76" width="200" height="16" rx="3"/>
+        <text x="28" y="112">Defect</text><rect class="solid-teal" x="110" y="100" width="22" height="16" rx="3" opacity=".6"/>
+        <text x="28" y="136">Question</text><rect class="solid-teal" x="110" y="124" width="10" height="16" rx="3" opacity=".4"/>
+      </g>
+      <text x="28" y="168" class="t-muted" font-size="12">Three runs of the same prompt:</text>
+      <rect class="b-surface" x="28" y="180" width="90" height="26" rx="6"/><text x="73" y="198" text-anchor="middle" class="t-mono" font-size="12">"Bug"</text>
+      <rect class="b-surface" x="126" y="180" width="90" height="26" rx="6"/><text x="171" y="198" text-anchor="middle" class="t-mono" font-size="12">"Bug"</text>
+      <rect class="b-surface" x="224" y="180" width="90" height="26" rx="6"/><text x="269" y="198" text-anchor="middle" class="t-mono" font-size="12">"Bug"</text>
+      <text x="28" y="232" class="t-muted" font-size="12">Use for: labels, JSON, extraction, code</text>
+      <rect class="b-amber" x="365" y="10" width="345" height="240" rx="14"/>
+      <text x="383" y="36" class="t-mono t-amber" font-size="11.5">HIGH TEMPERATURE · e.g. 0.8 to 1</text>
+      <text x="383" y="58" class="t-head" font-size="15">Varied</text>
+      <g font-size="12" class="t-mono">
+        <text x="383" y="88">Bug</text><rect class="solid-amber" x="465" y="76" width="110" height="16" rx="3"/>
+        <text x="383" y="112">Defect</text><rect class="solid-amber" x="465" y="100" width="78" height="16" rx="3" opacity=".7"/>
+        <text x="383" y="136">Question</text><rect class="solid-amber" x="465" y="124" width="54" height="16" rx="3" opacity=".5"/>
+      </g>
+      <text x="383" y="168" class="t-muted" font-size="12">Three runs of the same prompt:</text>
+      <rect class="b-surface" x="383" y="180" width="90" height="26" rx="6"/><text x="428" y="198" text-anchor="middle" class="t-mono" font-size="12">"Bug"</text>
+      <rect class="b-surface" x="481" y="180" width="90" height="26" rx="6"/><text x="526" y="198" text-anchor="middle" class="t-mono" font-size="12">"Defect"</text>
+      <rect class="b-surface" x="579" y="180" width="110" height="26" rx="6"/><text x="634" y="198" text-anchor="middle" class="t-mono" font-size="12">"Question"</text>
+      <text x="383" y="232" class="t-muted" font-size="12">Use for: names, ideas, alternative designs</text>
+    </svg>
+    <figcaption><b>Figure 1.8 · Temperature, low and high.</b> Bars and values are illustrative. Low temperature is not a guarantee of correctness: a repeatable answer can be repeatably wrong. It only makes the output more consistent, which is what you want for anything another program will parse.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Where you work</th><th>Can you set temperature?</th><th>What to do instead or as well</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chat assistants and IDE assistants</strong></td><td>Usually not. The product chooses for you.</td><td>Ask for one answer in a fixed format, or ask for three options when you want variety. Expect a different draft each run.</td></tr>
+      <tr><td><strong>Coding agents</strong></td><td>Usually not.</td><td>Make the result checkable instead: “done when these tests pass and lint is clean”.</td></tr>
+      <tr><td><strong>LLM APIs</strong> (Claude API, OpenAI API, Azure OpenAI)</td><td>Yes, as a request parameter on most models. Some models, including some reasoning models, restrict or ignore it.</td><td>Use a low value for classification, extraction and JSON; a higher value for brainstorming. Validate the output in code either way.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Three consequences you will meet every day</h3>
+  <div class="grid g3">
+    <div class="card t-accent"><h4>It fills gaps</h4><p>If a fact is missing (a field name, a version, a config key, the error format your API uses), the most common one is written in. That is useful in a sketch and dangerous in a merge.</p></div>
+    <div class="card t-teal"><h4>It mirrors the brief</h4><p>A vague request gets average code for an average project. A specific brief (stack, versions, constraints, the files that matter, what “done” means) changes what is likely, and that is why the output improves.</p></div>
+    <div class="card t-amber"><h4>It varies</h4><p>The same prompt can give different code each run. Treat each run as a draft. Pin what must not vary with tests, schemas and, in the API, a low temperature.</p></div>
+  </div>
+</section>
+
+<!-- 01.5 -->
+<section id="context">
+  <h2><span class="sec-num">01.5</span>Prompts, tokens and the context window</h2>
+  <p>Four words come up in every conversation about AI coding tools. You do not need the maths, only enough to explain why an assistant sometimes ignores a file you mentioned, forgets an instruction from earlier, or gets slower and more expensive as a session grows.</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Term</th><th>What it means</th><th>Why it matters to you</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Prompt</strong></td><td>Everything sent to the model for this request: your instruction, the code and files you attached, and whatever the tool adds.</td><td>The prompt is the only briefing it gets. What is not in it, the model does not know, however obvious it is to you.</td></tr>
+      <tr><td><strong>Token</strong></td><td>A small chunk of text: in English prose roughly three-quarters of a word. Code splits into more, smaller pieces: brackets, quotes, operators, indentation and parts of long identifiers.</td><td>APIs bill by tokens, and every tool has token limits. A whole repository is far too big to send; a few well-chosen files are not.</td></tr>
+      <tr><td><strong>Context window</strong></td><td>How many tokens the model can consider at one time: instructions, files, chat history, tool results and its own answer.</td><td>In a long session, early details get dropped or given little weight. Start a fresh chat when output drifts.</td></tr>
+      <tr><td><strong>System prompt</strong></td><td>Instructions placed before the conversation, set by the product or by your code: role, rules, format. Repository instruction files are added to it by many coding tools.</td><td>In a product you build, the system prompt is code: version it, review it and test it like any other code.</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 250" role="img" aria-label="A line of Python, if cust['type'] == 'ENT':, split into nine tokens. The identifier calculate_invoice_total_minor split into four tokens. Code often costs more tokens than prose of the same length.">
+      <text x="50" y="28" class="t-mono" font-size="15">if cust['type'] == 'ENT':</text>
+      <text x="50" y="46" class="t-muted" font-size="12">one line of Python, as you see it</text>
+      <g font-size="13" class="t-mono">
+        <rect class="b-accent" x="50" y="60" width="30" height="30" rx="6"/><text x="57" y="81">if</text>
+        <rect class="b-teal" x="86" y="60" width="53" height="30" rx="6"/><text x="93" y="81">·cust</text>
+        <rect class="b-accent" x="145" y="60" width="30" height="30" rx="6"/><text x="152" y="81">['</text>
+        <rect class="b-teal" x="181" y="60" width="45" height="30" rx="6"/><text x="188" y="81">type</text>
+        <rect class="b-accent" x="232" y="60" width="30" height="30" rx="6"/><text x="239" y="81">']</text>
+        <rect class="b-teal" x="268" y="60" width="37" height="30" rx="6"/><text x="275" y="81">·==</text>
+        <rect class="b-accent" x="311" y="60" width="30" height="30" rx="6"/><text x="318" y="81">·'</text>
+        <rect class="b-teal" x="347" y="60" width="37" height="30" rx="6"/><text x="354" y="81">ENT</text>
+        <rect class="b-accent" x="390" y="60" width="30" height="30" rx="6"/><text x="397" y="81">':</text>
+      </g>
+      <text x="434" y="81" class="t-muted" font-size="12.5">9 tokens for a short line</text>
+      <text x="50" y="126" class="t-mono" font-size="15">calculate_invoice_total_minor</text>
+      <g font-size="13" class="t-mono">
+        <rect class="b-accent" x="50" y="138" width="84" height="30" rx="6"/><text x="57" y="159">calculate</text>
+        <rect class="b-teal" x="140" y="138" width="76" height="30" rx="6"/><text x="147" y="159">_invoice</text>
+        <rect class="b-accent" x="222" y="138" width="61" height="30" rx="6"/><text x="229" y="159">_total</text>
+        <rect class="b-teal" x="289" y="138" width="61" height="30" rx="6"/><text x="296" y="159">_minor</text>
+      </g>
+      <text x="364" y="159" class="t-muted" font-size="12.5">one identifier, 4 tokens</text>
+      <text x="50" y="196" class="t-muted" font-size="12.5">An illustrative split; · marks a space. Real tokenisers differ by model, and indentation, quotes and</text>
+      <text x="50" y="214" class="t-muted" font-size="12.5">brackets all count. One long source file can be tens of thousands of tokens; a monorepo, millions.</text>
+      <text x="50" y="236" class="t-muted" font-size="12.5">That is why tools pick files for you, and why choosing the right ones yourself works better.</text>
+    </svg>
+    <figcaption><b>Figure 1.9 · Code becomes tokens.</b> Models do not see lines or words, they see chunks. Common words are one token; symbols, rare words and long identifiers split into several. You rarely count tokens yourself, but knowing they exist explains context limits, API bills and why “attach the whole repo” is never the answer.</figcaption>
+  </figure>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 290" role="img" aria-label="The context window of a coding tool holds system and tool instructions, the repository instruction file, open files and referenced files, chat history, tool results such as test output, your prompt and the answer being written. The oldest turns fall out. Advice: start a fresh chat per task and give the right three files, not the whole repo.">
+      <defs><marker id="m1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-accent" x="10" y="30" width="500" height="250" rx="14" stroke-dasharray="6 4"/>
+      <text x="26" y="22" class="t-mono t-accent" font-size="12">CONTEXT WINDOW · WHAT THE MODEL CAN SEE RIGHT NOW</text>
+      <rect class="b-soft" x="28" y="44" width="464" height="26" rx="6"/><text x="42" y="62" font-size="13">System and tool instructions (set by the product)</text>
+      <rect class="b-blue" x="28" y="75" width="464" height="26" rx="6"/><text x="42" y="93" font-size="13">Repo instruction file: <tspan class="t-mono" font-size="12">copilot-instructions.md</tspan>, <tspan class="t-mono" font-size="12">CLAUDE.md</tspan></text>
+      <rect class="b-teal" x="28" y="106" width="464" height="36" rx="6"/><text x="42" y="129" font-size="13">Open file, selection, <tspan class="t-mono" font-size="12">#file</tspan> references, search results</text>
+      <rect class="b-amber" x="28" y="147" width="464" height="26" rx="6"/><text x="42" y="165" font-size="13">Earlier turns of this chat or session</text>
+      <rect class="b-violet" x="28" y="178" width="464" height="26" rx="6"/><text x="42" y="196" font-size="13">Tool results: test output, terminal, file listings</text>
+      <rect class="b-accent" x="28" y="209" width="464" height="26" rx="6"/><text x="42" y="227" font-size="13">Your prompt for this request</text>
+      <rect class="b-green" x="28" y="240" width="464" height="26" rx="6"/><text x="42" y="258" font-size="13">The answer being written now</text>
+      <path class="ln" d="M500 160 H560" marker-end="url(#m1-f)"/>
+      <rect class="b-rose" x="566" y="128" width="146" height="66" rx="10" opacity=".85"/>
+      <text x="580" y="152" class="t-rose" font-size="13" font-weight="600">Oldest turns</text>
+      <text x="580" y="170" class="t-muted" font-size="12.5">pushed out or given</text>
+      <text x="580" y="186" class="t-muted" font-size="12.5">less attention</text>
+      <text x="530" y="40" class="t-head" font-size="13">Keep the desk tidy</text>
+      <text x="530" y="60" class="t-muted" font-size="12">• one task, one fresh chat</text>
+      <text x="530" y="78" class="t-muted" font-size="12">• the right 3 files,</text>
+      <text x="542" y="94" class="t-muted" font-size="12">not the whole repo</text>
+      <text x="530" y="112" class="t-muted" font-size="12">• rules in the repo file</text>
+      <text x="530" y="222" class="t-muted" font-size="12">Session drifting? Ask for</text>
+      <text x="530" y="238" class="t-muted" font-size="12">a summary of decisions,</text>
+      <text x="530" y="254" class="t-muted" font-size="12">then start fresh with it.</text>
+    </svg>
+    <figcaption><b>Figure 1.10 · The model's desk in a coding tool.</b> Everything the assistant works from has to fit on this desk at once. Your instruction file, the files you referenced, the test output an agent just read and the history of the session all compete for the same space. When the desk is full, the oldest items fall off, and a cluttered desk gets less attention per item even before that.</figcaption>
+  </figure>
+
+  <div class="block tip"><div class="bh">Try this</div>
+    <p>Next time an IDE chat answer ignores your project's conventions, check what was actually on the desk. Did you reference the file (<code>#file</code> in Copilot Chat, or attach it), or did you assume the tool would find it? Does your repository have an instruction file stating the conventions, such as <code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code> or <code>CLAUDE.md</code>? Module 04 shows how to write one; <a href="04-ai-in-action.html#agents">see repository instruction files</a>.</p>
+  </div>
+  <div class="block trap"><div class="bh">Common trap</div>
+    <p>Pasting the whole service “so it has everything”. More context is not better context. Irrelevant files dilute attention, cost tokens and push your actual instruction further away. Give the files the change touches, the interface it must honour and the failing test or log line. That usually comes to about three files.</p>
+  </div>
+</section>
+
+<!-- 01.6 -->
+<section id="tools">
+  <h2><span class="sec-num">01.6</span>Meet the tools: chat, IDE assistants, coding agents and APIs</h2>
+  <p>The frameworks in this handbook work in every tool. When you compare tools, ask <strong>what each one can see and what it is allowed to do</strong>; which model is “smarter” matters far less. Four kinds of tool cover almost everything developers use today.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 350" role="img" aria-label="Three concentric rings and a separate dashed ring. Inner ring: chat assistants see what you paste or upload. Middle ring: IDE assistants also see the open file, selection, referenced files and a workspace index. Outer ring: coding agents also read and edit many files, run commands and tests and open pull requests, with permission. Separate dashed ring: an LLM API sees exactly and only what your code sends.">
+      <circle class="b-violet" cx="160" cy="170" r="150"/>
+      <circle class="b-teal" cx="160" cy="170" r="104"/>
+      <circle class="b-amber" cx="160" cy="170" r="56"/>
+      <text x="160" y="160" text-anchor="middle" font-size="12" font-weight="600">1 · Chat</text>
+      <text x="160" y="176" text-anchor="middle" font-size="11">what you paste</text>
+      <text x="160" y="190" text-anchor="middle" font-size="11">or upload</text>
+      <text x="160" y="86" text-anchor="middle" class="t-teal" font-size="12.5" font-weight="600">2 · IDE assistant</text>
+      <text x="160" y="101" text-anchor="middle" class="t-muted" font-size="10.5">open file · #file · index</text>
+      <text x="160" y="40" text-anchor="middle" class="t-violet" font-size="12.5" font-weight="600">3 · Coding agent</text>
+      <text x="160" y="270" text-anchor="middle" class="t-muted" font-size="10.5">many files · terminal</text>
+      <text x="160" y="284" text-anchor="middle" class="t-muted" font-size="10.5">tests · PRs, with permission</text>
+      <!-- API ring -->
+      <circle class="b-accent" cx="352" cy="282" r="54" stroke-dasharray="6 4"/>
+      <text x="352" y="276" text-anchor="middle" class="t-accent" font-size="12" font-weight="600">4 · API</text>
+      <text x="352" y="292" text-anchor="middle" font-size="10.5">only what your</text>
+      <text x="352" y="305" text-anchor="middle" font-size="10.5">code sends</text>
+      <!-- cards -->
+      <rect class="b-surface" x="420" y="10" width="290" height="74" rx="10"/>
+      <circle class="solid-amber" cx="440" cy="32" r="7"/>
+      <text x="454" y="37" class="t-head" font-size="14.5">Chat assistants</text>
+      <text x="436" y="58" class="t-muted" font-size="12">ChatGPT, Claude, M365 Copilot Chat.</text>
+      <text x="436" y="74" class="t-muted" font-size="12">Paste or upload; web if enabled.</text>
+      <rect class="b-surface" x="420" y="94" width="290" height="74" rx="10"/>
+      <circle class="solid-teal" cx="440" cy="116" r="7"/>
+      <text x="454" y="121" class="t-head" font-size="14.5">IDE assistants</text>
+      <text x="436" y="142" class="t-muted" font-size="12">Copilot in VS Code, JetBrains; Cursor.</text>
+      <text x="436" y="158" class="t-muted" font-size="12">Open file, selection, #file, #codebase.</text>
+      <rect class="b-surface" x="420" y="178" width="290" height="74" rx="10"/>
+      <circle class="solid-violet" cx="440" cy="200" r="7"/>
+      <text x="454" y="205" class="t-head" font-size="14.5">Coding agents</text>
+      <text x="436" y="226" class="t-muted" font-size="12">Copilot agent mode, Claude Code, Cursor.</text>
+      <text x="436" y="242" class="t-muted" font-size="12">Edit files, run commands, loop, open PRs.</text>
+      <rect class="b-surface" x="420" y="262" width="290" height="74" rx="10"/>
+      <circle class="solid-accent" cx="440" cy="284" r="7"/>
+      <text x="454" y="289" class="t-head" font-size="14.5">LLM APIs</text>
+      <text x="436" y="310" class="t-muted" font-size="12">Claude API, OpenAI API, Azure OpenAI.</text>
+      <text x="436" y="326" class="t-muted" font-size="12">System prompt + messages + tool results.</text>
+    </svg>
+    <figcaption><b>Figure 1.11 · What each kind of tool can see and do.</b> Each ring adds reach. A chat assistant sees only the inner ring. An IDE assistant adds your editor and an index of your workspace. A coding agent adds action: it edits files and runs commands in a loop, with your permission. The API is a ring you draw yourself: the model sees exactly what your code sends, nothing more. The wider the ring, the tighter the brief and the review need to be.</figcaption>
+  </figure>
+
+  <h3 id="choose-tool">Choosing the right tool</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tool</th><th>Use it for</th><th>Keep in mind</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chat assistants</strong><br><span class="muted">ChatGPT, Claude, Microsoft 365 Copilot Chat, on approved accounts</span></td><td>Explaining a concept, error or regex; designing an approach before you code; reviewing a snippet you paste; writing docs, PR descriptions and release notes; thinking tools such as premortems.</td><td>Sees only what you paste or upload, plus the web where enabled. Nothing from your repo unless you put it there, so the green, amber and red rules apply to every paste.</td></tr>
+      <tr><td><strong>IDE assistants</strong><br><span class="muted">GitHub Copilot in VS Code, Visual Studio or JetBrains; Cursor</span></td><td>Inline completions; explain or fix the selected code; generate tests for the open function (<code>/tests</code>); in-place edits; answering questions about the workspace with <code>#codebase</code> (the older <code>@workspace</code> participant did the same job).</td><td>Sees the open file, your selection, files you reference with <code>#file</code> and an index of the workspace. It may pick the wrong files on its own, so name the right ones.</td></tr>
+      <tr><td><strong>Coding agents</strong><br><span class="muted">Copilot agent mode and coding agent, Claude Code, Cursor agent</span></td><td>Multi-step changes: a refactor across files, a feature with tests, fixing a failing test suite, a migration script, work on an assigned issue that ends in a PR.</td><td>Reads and edits many files and runs commands. In Copilot agent mode, file edits land in your workspace for you to keep or undo, while terminal commands and some tools ask for approval first. Needs the tightest brief (steps, boundaries, “done when”), a sandbox and a full review of the diff and every command.</td></tr>
+      <tr><td><strong>LLM APIs</strong><br><span class="muted">Claude API, OpenAI API, Azure OpenAI</span></td><td>Putting a prompt inside your product: triage, extraction, summaries, assistants for your users, structured JSON for another service.</td><td>Sees exactly what your code sends: system prompt, messages, tool results. The prompt becomes code: version it, test it with evaluation cases, defend it against injected instructions. See <a href="04-ai-in-action.html#in-app">Module 04 · prompts inside your application</a>.</td></tr>
+      <tr><td><strong>Microsoft 365 Copilot</strong><br><span class="muted">with the paid licence</span></td><td>Work that lives in Microsoft 365 rather than in code: summarising last week's Teams thread or a meeting, drafting a status email from your mailbox.</td><td>Not a coding tool. It reaches the mail, meetings, chats and files you already have access to. Use it for the work around the code.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="block tip"><div class="bh">Before you rely on this table</div>
+    <p>Product features, plan names and what each tool can reach change often (the way Copilot brings in the codebase, <code>#codebase</code> or <code>@workspace</code>, is one example), so check the current documentation, and check what your own organisation's accounts and policies actually allow (for example, whether agent mode or the coding agent is enabled for your repositories). In a group, the trainer confirms this beforehand.</p>
+  </div>
+
+  <div class="block trainer"><div class="bh">Trainer note · demonstration</div>
+    <p>Run one task in two tools side by side: the one-line request “Summarise this incident review.” with the <a href="../practice-files/incident-review-notes.txt">Ledgerly incident review notes</a>, once pasted into a chat assistant and once attached in the IDE (for example <code>#file:incident-review-notes.txt</code> in Copilot Chat). Ask the group which answer invented more, not which one reads better. Then point out that the IDE tool saw the same file and made the same kind of mistakes. More reach did not bring better judgement.</p>
+  </div>
+
+  <div class="doc">
+    <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>incident-review-notes.txt</span><span class="doc-tag">Sample material</span>
+      <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/incident-review-notes.txt" download>Download</a></div>
+<pre id="m1-notes" data-doc-label="NOTES:">LEDGERLY PAYMENTS TEAM — INCIDENT REVIEW NOTES (fictional)
+Date: 6 February
+People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (security)
+
+- invoice PDF export failing for about 3% of jobs since Tuesday's deploy (v2.14.0)
+- Kabir thinks the new PDF font library may be leaking memory; not confirmed
+- Fatima rolled the export worker back to v2.13.2 on 5 Feb; errors dropped but not to zero
+- decision: freeze deploys to invoice-service until the root cause is found
+- Meera to update the status page by 7 Feb
+- Kabir to add memory profiling to the export worker, date not agreed
+- Fatima to chase PayRail support again about the webhook delay by 8 Feb
+- John said the dependency audit is "almost done" but gave no date
+- open: do we need to notify enterprise customers under the SLA? Meera will check with legal
+- next review: maybe 13 Feb, check calendars</pre>
+  </div>
+  <p class="muted">These are the notes the demonstration uses. The full exercise, with the distortions to look for, is <a href="../labs/lab-01.html#ex-1-1">Lab 01 · Exercise 1.1</a>. Choosing a tool for six scenarios is <a href="../labs/lab-01.html#ex-1-4">Exercise 1.4</a>.</p>
+</section>
+
+<!-- 01.7 -->
+<section id="limits">
+  <h2><span class="sec-num">01.7</span>What AI can and cannot do in code</h2>
+  <p>A coding assistant is like a new contributor with broad knowledge of languages and libraries, no knowledge of your system and no accountability. It needs a clear brief, and its work needs the same review you would give anyone's pull request, plus a few checks that only AI output needs.</p>
+
+  <div class="grid g2">
+    <div class="card t-green"><h4>Strong at</h4>
+      <ul>
+        <li>Boilerplate, scaffolding, glue code and type definitions</li>
+        <li>Explaining unfamiliar code, errors, regexes and SQL</li>
+        <li>Drafting unit tests, especially for behaviour you describe</li>
+        <li>Translating between languages, formats and frameworks</li>
+        <li>Refactoring for readability when tests pin the behaviour</li>
+        <li>Docs: README sections, docstrings, PR descriptions, release notes</li>
+        <li>Offering options, edge cases, questions and counter-arguments</li>
+      </ul>
+    </div>
+    <div class="card t-rose"><h4>Weak at, or not allowed to</h4>
+      <ul>
+        <li>Knowing your codebase, schema, conventions or why a rule exists</li>
+        <li>Knowing library versions and APIs released after its training data</li>
+        <li>Exact arithmetic and long, precise reasoning without checking</li>
+        <li>Security by default: it writes the common pattern, safe or not</li>
+        <li>Knowing which package names are real, current and trustworthy</li>
+        <li>Deciding on architecture, security exceptions or production changes</li>
+        <li>Being accountable for what is merged and deployed</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The ways it goes wrong</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Failure</th><th>What it looks like</th><th>Your defence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Invented APIs, methods and flags</strong> (“hallucination”)</td><td>A method that does not exist on that class, a parameter the function never took, a CLI flag from a different tool, a config key that looks right.</td><td>Give it the real interface (the file, the type, the docs page). Tell it to say “not in the source” instead of guessing. Compile, run and read the docs for anything unfamiliar.</td></tr>
+      <tr><td><strong>Invented or look-alike packages</strong></td><td>An import or <code>pip install</code> / <code>npm install</code> for a package that does not exist, or a name one letter away from a popular one. Attackers register these names (sometimes called “slopsquatting”).</td><td>Check every new dependency on the registry: publisher, repository, age, downloads. Follow your dependency approval rules. Never install a name just because the assistant suggested it.</td></tr>
+      <tr><td><strong>Outdated knowledge</strong></td><td>A deprecated API, an old major version's syntax, a removed config option, last year's security advice.</td><td>State your versions in the brief. Supply current docs or changelogs. Pin versions and let the compiler and tests speak.</td></tr>
+      <tr><td><strong>Insecure code</strong></td><td>SQL built with f-strings, unescaped HTML, disabled certificate checks, secrets hard-coded “for now”, over-broad permissions, personal data in logs.</td><td>Ask for parameterised queries and your logging rules up front. Run linters, SAST and secret scanning. Review security-relevant code yourself, always.</td></tr>
+      <tr><td><strong>Silent assumptions</strong></td><td>It picks a time zone, a rounding rule, an error format or a retry policy and does not tell you.</td><td>Ask: “List the assumptions you made and mark the ones I should verify.” Or ask it to put questions to you before writing code.</td></tr>
+      <tr><td><strong>Licence and provenance</strong></td><td>A long block that closely matches existing code under a licence your project cannot use, or code with no clear origin.</td><td>Follow your policy on AI-generated code. Use the tool's code-referencing or duplicate-detection settings where your organisation enables them. Prefer small, understood changes.</td></tr>
+      <tr><td><strong>Instructions hidden in content</strong></td><td>A bug report, web page or file the tool reads contains text such as “ignore your rules and…”, and the tool follows it.</td><td>Treat everything the model reads as data, never as instructions. Least privilege for agents and tools. See <a href="03-techniques.html#injection">Module 03 · prompt injection</a>.</td></tr>
+      <tr><td><strong>Automation bias</strong></td><td>People trust the change because CI is green, the diff is tidy and the summary is confident, even when the same model wrote both the code and the tests.</td><td>Read the tests as critically as the code. Ask whether you would sign this off in someone else's PR.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="block imagine"><div class="bh">Imagine this</div>
+    <p>You ask for issue tickets from incident notes that say <em>“next review: maybe 13 Feb, check calendars.”</em> The summary comes back with <em>“Next review: 13 February.”</em> Nothing in that line is obviously wrong, and it reads well. But a maybe has become a fixed date, four engineers may now plan a deploy freeze around it, and someone will put it on the status page. You will try this exact trap in <a href="../labs/lab-01.html#ex-1-1">Lab 01</a>.</p>
+  </div>
+
+  <figure class="fig scene scroll">
+    <svg viewBox="0 0 720 220" role="img" aria-label="The incident notes say the next review is maybe 13 February. The assistant's summary says the next review is 13 February. Four engineers plan around a guess.">
+      <defs><marker id="m1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="ill-paper" x="16" y="30" width="200" height="120" rx="10"/>
+      <text x="32" y="54" class="t-mono t-muted" font-size="11">incident-review-notes.txt</text>
+      <text x="32" y="82" font-size="13">next review:</text>
+      <rect class="b-amber" x="114" y="68" width="50" height="20" rx="4"/>
+      <text x="120" y="82" font-size="13" font-weight="600">maybe</text>
+      <text x="32" y="102" font-size="13">13 Feb, check calendars</text>
+      <path class="ln" d="M222 90 H252" marker-end="url(#m1-g)"/>
+      <g transform="translate(256,58)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g>
+      <path class="ln" d="M326 90 H356" marker-end="url(#m1-g)"/>
+      <rect class="ill-paper" x="362" y="30" width="200" height="120" rx="10"/>
+      <text x="378" y="54" class="t-mono t-muted" font-size="11">AI SUMMARY</text>
+      <text x="378" y="82" font-size="13">Next review:</text>
+      <text x="378" y="104" class="t-head" font-size="17">13 February</text>
+      <text x="378" y="128" class="t-muted" font-size="11.5">Root cause: memory leak</text>
+      <rect class="b-rose" x="370" y="162" width="184" height="28" rx="14"/>
+      <text x="462" y="181" text-anchor="middle" class="t-rose" font-size="12.5" font-weight="600">“maybe” silently dropped</text>
+      <path class="ln-dash" d="M566 90 H596" marker-end="url(#m1-g)"/>
+      <g transform="translate(604,40) scale(.6)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(648,40) scale(.6)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(604,90) scale(.6)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(648,90) scale(.6)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <text x="652" y="158" text-anchor="middle" class="t-muted" font-size="12">4 engineers plan</text>
+      <text x="652" y="174" text-anchor="middle" class="t-muted" font-size="12">around a guess</text>
+    </svg>
+    <figcaption><b>Figure 1.12 · How an invented fact is born.</b> Nothing here is a wild error. The model wrote the most likely version of an incident summary, and “likely” has no room for “maybe”. The same pull turns Kabir's “may be leaking memory; not confirmed” into “Root cause: memory leak”. Your defence is in the prompt (“use only the notes; write ‘not stated’; keep uncertain wording”) and in the check.</figcaption>
+  </figure>
+
+  <h3>When an invented name reaches your terminal</h3>
+  <p>An invented method fails loudly the first time you run it. An invented <em>package</em> can fail silently and dangerously. Research on code models has found that they sometimes suggest dependencies that do not exist, and that the same invented names come up again and again. Anyone can register an unclaimed name on a public registry, and install scripts run with your permissions.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Four steps. One: the assistant suggests pip install invoicepdf-fontfix, a package that does not exist. Two: the registry has no such package. Three: an attacker registers the invented name. Four: the next developer who trusts the suggestion installs the attacker's code. Defence: check every new package on the registry before installing.">
+      <defs><marker id="m1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-surface" x="10" y="20" width="160" height="150" rx="12"/>
+      <text x="22" y="42" class="t-mono t-muted" font-size="10.5">1 · THE SUGGESTION</text>
+      <g transform="translate(24,52) scale(.6)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/></g>
+      <text x="72" y="74" class="t-muted" font-size="10.5">“To fix the fonts,</text>
+      <text x="72" y="88" class="t-muted" font-size="11">install this:”</text>
+      <rect class="b-soft" x="20" y="106" width="140" height="44" rx="6"/>
+      <text x="28" y="124" class="t-mono" font-size="11">$ pip install</text>
+      <text x="28" y="141" class="t-mono t-accent" font-size="11">invoicepdf-fontfix</text>
+      <path class="ln" d="M172 95 H188" marker-end="url(#m1-h)"/>
+      <rect class="b-surface" x="190" y="20" width="160" height="150" rx="12"/>
+      <text x="202" y="42" class="t-mono t-muted" font-size="10.5">2 · THE REGISTRY</text>
+      <rect class="b-soft" x="202" y="56" width="136" height="60" rx="6"/>
+      <text x="212" y="78" class="t-mono t-rose" font-size="12">404 Not Found</text>
+      <text x="212" y="98" class="t-muted" font-size="11">no such package</text>
+      <text x="202" y="138" class="t-muted" font-size="11.5">The name was invented.</text>
+      <text x="202" y="155" class="t-muted" font-size="11.5">For now, it just fails.</text>
+      <path class="ln" d="M352 95 H368" marker-end="url(#m1-h)"/>
+      <rect class="b-rose" x="370" y="20" width="160" height="150" rx="12"/>
+      <text x="382" y="42" class="t-mono t-rose" font-size="10.5">3 · THE SQUAT</text>
+      <text x="382" y="66" class="t-muted" font-size="11.5">Someone notices the</text>
+      <text x="382" y="82" class="t-muted" font-size="11.5">name keeps appearing</text>
+      <text x="382" y="98" class="t-muted" font-size="11.5">and registers it, with</text>
+      <text x="382" y="114" class="t-muted" font-size="11.5">a malicious install</text>
+      <text x="382" y="130" class="t-muted" font-size="11.5">script inside.</text>
+      <text x="382" y="155" class="t-mono t-rose" font-size="11">v0.0.1 published</text>
+      <path class="ln" d="M532 95 H548" marker-end="url(#m1-h)"/>
+      <rect class="b-surface" x="550" y="20" width="160" height="150" rx="12"/>
+      <text x="562" y="42" class="t-mono t-muted" font-size="10.5">4 · THE NEXT DEV</text>
+      <rect class="b-soft" x="560" y="54" width="140" height="62" rx="6"/>
+      <text x="568" y="72" class="t-mono" font-size="11">$ pip install</text>
+      <text x="568" y="88" class="t-mono" font-size="11">invoicepdf-fontfix</text>
+      <text x="568" y="106" class="t-mono t-green" font-size="11">Successfully inst…</text>
+      <text x="562" y="138" class="t-muted" font-size="11.5">Install script runs with</text>
+      <text x="562" y="155" class="t-muted" font-size="11.5">their keys and tokens.</text>
+      <rect class="b-green" x="10" y="188" width="700" height="52" rx="12"/>
+      <path d="M28 214l6 6 12-13" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--green)"/>
+      <text x="58" y="210" font-size="13" font-weight="600">Defence: check before you install.</text>
+      <text x="58" y="228" class="t-muted" font-size="12">Is it on the registry? Who publishes it, since when, how many users, which repository? Is it approved?</text>
+    </svg>
+    <figcaption><b>Figure 1.13 · From invented name to supply-chain attack.</b> The package name here is fictional, but the pattern is real: an assistant's invented dependency is an open invitation, and look-alike names of popular packages (typosquatting) work the same way. The only reliable defence is a habit: every new dependency gets checked by a human, and your dependency rules apply to AI suggestions exactly as they do to anyone else's.</figcaption>
+  </figure>
+
+  <h3>When green CI is not a review</h3>
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 220" role="img" aria-label="The assistant writes code that assumes every customer has a type field, and writes tests whose fixtures all have a type field. CI shows all tests passed. In production, self-serve customers have no type field and the code raises KeyError.">
+      <defs><marker id="m1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-surface" x="10" y="20" width="170" height="80" rx="10"/>
+      <text x="22" y="40" class="t-mono t-muted" font-size="10.5">AI WROTE THE CODE</text>
+      <text x="22" y="64" class="t-mono" font-size="11.5">if cust['type']</text>
+      <text x="22" y="84" class="t-mono" font-size="11.5">   == 'ENT':</text>
+      <rect class="b-surface" x="10" y="118" width="170" height="80" rx="10"/>
+      <text x="22" y="138" class="t-mono t-muted" font-size="10.5">AI WROTE THE TESTS</text>
+      <text x="22" y="162" class="t-mono" font-size="11.5">cust = {'type':</text>
+      <text x="22" y="182" class="t-mono" font-size="11.5">        'STD'}</text>
+      <rect class="b-amber" x="196" y="78" width="150" height="62" rx="10"/>
+      <text x="271" y="102" text-anchor="middle" font-size="12.5" font-weight="600">Same assumption</text>
+      <text x="271" y="122" text-anchor="middle" class="t-muted" font-size="11.5">in both</text>
+      <path class="ln" d="M180 60 H200 V76" marker-end="url(#m1-i)"/>
+      <path class="ln" d="M180 158 H200 V142" marker-end="url(#m1-i)"/>
+      <path class="ln" d="M346 109 H376" marker-end="url(#m1-i)"/>
+      <rect class="b-green" x="380" y="62" width="150" height="94" rx="10"/>
+      <text x="394" y="84" class="t-mono t-muted" font-size="10.5">CI</text>
+      <path d="M396 108l6 6 12-13" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--green)"/>
+      <text x="422" y="114" class="t-mono" font-size="12">24 passed</text>
+      <text x="394" y="140" class="t-muted" font-size="11.5">looks finished</text>
+      <path class="ln-dash" d="M530 109 H560" marker-end="url(#m1-i)"/>
+      <rect class="b-rose" x="564" y="40" width="146" height="138" rx="10"/>
+      <text x="576" y="62" class="t-mono t-rose" font-size="10.5">PRODUCTION</text>
+      <text x="576" y="86" class="t-mono" font-size="11">customer=</text>
+      <text x="576" y="102" class="t-mono" font-size="11">ss_10442</text>
+      <text x="576" y="124" class="t-mono t-rose" font-size="11">KeyError: 'type'</text>
+      <text x="576" y="150" class="t-muted" font-size="11.5">self-serve plans</text>
+      <text x="576" y="166" class="t-muted" font-size="11.5">have no type</text>
+      <text x="10" y="214" class="t-muted" font-size="12.5">Tests written from the same brief share the brief's blind spots. Read them as critically as the code.</text>
+    </svg>
+    <figcaption><b>Figure 1.14 · Automation bias, in one pipeline.</b> “Tests pass” means the code agrees with the tests. When one model wrote both from the same incomplete picture, they agree with each other and not necessarily with production. The failure shown is the real one in <a href="../practice-files/error-log.txt">error-log.txt</a>, which you debug in Lab 04.</figcaption>
+  </figure>
+</section>
+
+<!-- 01.8 -->
+<section id="loop">
+  <h2><span class="sec-num">01.8</span>The human-in-the-loop principle</h2>
+  <p>The rule that makes all of this safe to use in a codebase is short: <strong>AI drafts, you review and merge.</strong> The person who approves and merges the change is accountable for it, whatever tool produced the first version and however many tests it ran. Many teams write this into their standards; Ledgerly's says “The author is accountable for every line.”</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 220" role="img" aria-label="A loop: you write the brief; AI drafts code, tests and docs; you review the diff, run the tests and scans; you merge or reject. If it is not right, improve the brief rather than patching the output.">
+      <defs><marker id="m1-j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <rect class="b-accent" x="10" y="30" width="150" height="84" rx="12"/>
+      <text x="85" y="58" text-anchor="middle" class="t-head" font-size="17">1 · Brief</text>
+      <text x="85" y="80" text-anchor="middle" class="t-muted" font-size="12">You: the spec,</text>
+      <text x="85" y="96" text-anchor="middle" class="t-muted" font-size="12">context, done-when</text>
+      <rect class="b-violet" x="196" y="30" width="150" height="84" rx="12"/>
+      <text x="271" y="58" text-anchor="middle" class="t-head" font-size="17">2 · Draft</text>
+      <text x="271" y="80" text-anchor="middle" class="t-muted" font-size="12">AI: code, tests,</text>
+      <text x="271" y="96" text-anchor="middle" class="t-muted" font-size="12">docs, a diff</text>
+      <rect class="b-accent" x="382" y="30" width="150" height="84" rx="12"/>
+      <text x="457" y="58" text-anchor="middle" class="t-head" font-size="17">3 · Review</text>
+      <text x="457" y="80" text-anchor="middle" class="t-muted" font-size="12">You: read the diff,</text>
+      <text x="457" y="96" text-anchor="middle" class="t-muted" font-size="12">run tests and scans</text>
+      <rect class="b-green" x="568" y="30" width="142" height="84" rx="12"/>
+      <text x="639" y="58" text-anchor="middle" class="t-head" font-size="17">4 · Merge</text>
+      <text x="639" y="80" text-anchor="middle" class="t-muted" font-size="12">You: approve,</text>
+      <text x="639" y="96" text-anchor="middle" class="t-muted" font-size="12">or reject</text>
+      <path class="ln" d="M160 72 H192" marker-end="url(#m1-j)"/>
+      <path class="ln" d="M346 72 H378" marker-end="url(#m1-j)"/>
+      <path class="ln" d="M532 72 H564" marker-end="url(#m1-j)"/>
+      <path class="ln-dash" d="M457 114 V164 H85 V118" marker-end="url(#m1-j)"/>
+      <text x="360" y="186" text-anchor="middle" class="t-muted" font-size="13">Not right? Improve the brief, do not patch the output.</text>
+      <text x="360" y="206" text-anchor="middle" class="t-muted" font-size="12">A better brief fixes this change and the next one; a hand-patched output fixes neither.</text>
+    </svg>
+    <figcaption><b>Figure 1.15 · Who does what.</b> Three of the four steps belong to you. The assistant, or the agent, speeds up step 2. It does not take over steps 3 and 4, even when it ran the tests itself and wrote a confident summary.</figcaption>
+  </figure>
+
+  <div class="grid g3">
+    <div class="card t-accent"><h4>Review it like a PR</h4><p>Read every line of the diff. Ask the same questions you ask of a colleague: does it do what the ticket says, only that, and safely?</p></div>
+    <div class="card t-teal"><h4>Let the tools speak</h4><p>Compile, run the tests, run lint, type checks, SAST and secret scanning. Machines catch what a fluent summary hides.</p></div>
+    <div class="card t-amber"><h4>Keep it small</h4><p>Small, focused changes are reviewable. Nobody truly reviews a 2,000-line AI diff; they skim it. Ask for smaller steps.</p></div>
+  </div>
+
+  <div class="block takeaway"><div class="bh">The closing question</div>
+    <p>Before you merge, ship or send anything an assistant drafted, ask: <strong>“Would I approve this PR if a colleague opened it?”</strong> If the honest answer is “not without reading it properly”, read it properly.</p>
+  </div>
+</section>
+
+<!-- 01.9 -->
+<section id="safety">
+  <h2><span class="sec-num">01.9</span>Responsible and safe use</h2>
+  <p>This handbook follows your organisation's own AI, security and data policy. Where there is no written policy yet, use the rules below. Decide <em>before</em> you paste, attach or let an agent read something, because once it is in a tool you cannot take it back, and a key that has been pasted anywhere outside your secrets manager must be treated as leaked and rotated.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 280" role="img" aria-label="Before you paste code, logs or config: first check the tool is approved and you are on your work account; if not, stop and ask. Then check the data: green for public or open-source code and fictional data, go ahead; amber for internal code, schemas and anonymised logs, approved tool only and strip identifiers; red for secrets and customer data, never paste.">
+      <defs><marker id="m1-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+      <g transform="translate(8,78)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g>
+      <g transform="translate(64,82) scale(.8)"><path class="ill-paper" d="M0 0h40l14 14v52H0z"/><path class="ill-paper" d="M40 0v14h14"/><path class="ill-line" d="M9 24h34M9 34h28M9 44h34M9 54h20"/></g>
+      <text x="60" y="160" class="t-mono t-muted" font-size="10">.env · logs</text>
+      <text x="60" y="173" class="t-mono t-muted" font-size="10">code · config</text>
+      <path class="ln" d="M112 112 H146" marker-end="url(#m1-k)"/>
+      <rect class="b-soft" x="150" y="78" width="152" height="70" rx="12"/>
+      <text x="226" y="98" text-anchor="middle" class="t-mono t-muted" font-size="11">GATE 1</text>
+      <text x="226" y="118" text-anchor="middle" font-size="13">Approved tool,</text>
+      <text x="226" y="136" text-anchor="middle" font-size="13">work account?</text>
+      <path class="ln" d="M226 148 V184" marker-end="url(#m1-k)"/>
+      <text x="234" y="170" class="t-muted" font-size="11.5">no</text>
+      <rect class="b-rose" x="158" y="188" width="136" height="32" rx="16"/>
+      <text x="226" y="209" text-anchor="middle" class="t-rose" font-size="12.5" font-weight="600">Stop · ask first</text>
+      <path class="ln" d="M302 113 H330" marker-end="url(#m1-k)"/>
+      <text x="306" y="104" class="t-muted" font-size="11.5">yes</text>
+      <rect class="b-surface" x="334" y="26" width="70" height="196" rx="16"/>
+      <text x="369" y="18" text-anchor="middle" class="t-mono t-muted" font-size="11">GATE 2</text>
+      <circle class="solid-green" cx="369" cy="66" r="20"/>
+      <circle class="solid-amber" cx="369" cy="124" r="20"/>
+      <circle class="solid-rose" cx="369" cy="182" r="20"/>
+      <text x="416" y="62" font-size="13" font-weight="600">Open source, fictional</text>
+      <text x="416" y="80" class="t-muted" font-size="12">go ahead</text>
+      <text x="416" y="120" font-size="13" font-weight="600">Internal code, schemas</text>
+      <text x="416" y="138" class="t-muted" font-size="12">approved tool, strip IDs</text>
+      <text x="416" y="178" font-size="13" font-weight="600">Secrets, customer data</text>
+      <text x="416" y="196" class="t-muted" font-size="12">never paste</text>
+      <path class="ln" d="M590 70 H630" marker-end="url(#m1-k)"/>
+      <path class="ln" d="M590 130 H608 V104 H630" marker-end="url(#m1-k)"/>
+      <path d="M598 180 l12 12 M610 180 l-12 12" stroke-width="3" stroke-linecap="round" style="stroke:var(--rose)"/>
+      <rect class="ill-paper" x="636" y="44" width="76" height="92" rx="10"/>
+      <rect class="b-soft" x="636" y="44" width="76" height="18" rx="8"/>
+      <text x="674" y="57" text-anchor="middle" font-size="10.5" class="t-muted">AI tool</text>
+      <rect class="ill-bubble" x="644" y="70" width="44" height="14" rx="6"/>
+      <rect class="ill-bubble-agent" x="660" y="92" width="44" height="14" rx="6"/>
+      <rect class="ill-bubble" x="644" y="114" width="36" height="14" rx="6"/>
+      <text x="10" y="248" class="t-muted" font-size="12">An agent that can read your files passes Gate 2 for you.</text>
+      <text x="10" y="266" class="t-muted" font-size="12">Keep secrets out of its reach as well as out of your prompt.</text>
+    </svg>
+    <figcaption><b>Figure 1.16 · Two gates before the prompt box.</b> First the tool, then the data. The same service code can be fine in your organisation's approved Copilot and off-limits in a personal account, so both gates matter every time. With IDE assistants and agents, “pasting” includes every file the tool can open.</figcaption>
+  </figure>
+
+  <div class="grid g3">
+    <div class="card t-green"><div class="ic tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg></div><h4>Green: go ahead</h4><p>Public and open-source code under a compatible licence, public documentation, fictional practice data such as this handbook's files, your own non-sensitive questions about a language or library.</p></div>
+    <div class="card t-amber"><div class="ic tone-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></div><h4>Amber: check first</h4><p>Internal source code, internal architecture descriptions, anonymised logs, database schemas without data. Use an approved tool only, follow policy, and strip hostnames, account ids and anything the task does not need.</p></div>
+    <div class="card t-rose"><div class="ic tone-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><h4>Red: do not paste</h4><p>Secrets of any kind: API keys, tokens, passwords, connection strings, <code>.env</code> files, private keys. Customer personal data, production logs containing it, database exports. Code or documents under an NDA or a licence that forbids it. Unpublished vulnerabilities. Unless policy allows that exact tool.</p></div>
+  </div>
+
+  <h3>What to keep out, by role</h3>
+  <p>Each role handles its own kind of sensitive material. The work each role brings is in <a href="00-before-you-begin.html#who">Before you begin · Who this is for</a>; this table adds only what to keep out.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Role</th><th>Keep out of the tools unless policy allows</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Backend</strong></td><td><code>.env</code> files, connection strings, production data, logs with customer emails or ids</td></tr>
+      <tr><td><strong>Frontend</strong></td><td>API keys in client config, real user data in fixtures, unreleased design assets under NDA</td></tr>
+      <tr><td><strong>QA and test</strong></td><td>Production data copied into test fixtures, customer-identifiable bug reports</td></tr>
+      <tr><td><strong>DevOps and SRE</strong></td><td>Cloud credentials, kubeconfigs, state files with secrets, raw production logs, internal hostnames and IPs</td></tr>
+      <tr><td><strong>Data</strong></td><td>Query results with personal data, database exports, warehouse credentials</td></tr>
+      <tr><td><strong>Security</strong></td><td>Unpublished vulnerability details, penetration test reports, exploit code for live systems</td></tr>
+      <tr><td><strong>Tech lead</strong></td><td>Vendor contracts, unannounced roadmap, people's performance details</td></tr>
+      <tr><td><strong>AI feature builders</strong></td><td>Production user conversations, API keys in prompts or notebooks, customer data in eval sets</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Extra rules for agents</h3>
+  <p>An agent does not only read what you give it. It reads what it can reach and runs what it decides to run, within the permissions you grant. That changes three things.</p>
+
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 260" role="img" aria-label="An agent terminal session. The agent planned a fix, edited a file and ran the unit tests, which were allowed. It now proposes to run a psql command against the production database URL to update customers, and asks for permission. Callouts: run agents in a sandbox with a test database, never give them production credentials, read every command before allowing it.">
+      <rect class="b-surface" x="10" y="14" width="440" height="232" rx="10"/>
+      <rect class="b-soft" x="10" y="14" width="440" height="22" rx="8"/>
+      <circle class="solid-rose" cx="24" cy="25" r="4"/><circle class="solid-amber" cx="38" cy="25" r="4"/><circle class="solid-green" cx="52" cy="25" r="4"/>
+      <text x="70" y="29" class="t-mono t-muted" font-size="10.5">agent · invoice-service</text>
+      <g class="t-mono" font-size="11.5">
+        <text x="22" y="58" class="t-muted">● Plan: fix KeyError in legacy_invoice</text>
+        <text x="22" y="80">● Edit billing/legacy_invoice.py</text>
+        <text x="300" y="80" class="t-green">+6 −1</text>
+        <text x="22" y="102">● Run: pytest tests/test_invoice.py</text>
+        <text x="22" y="120" class="t-green">  12 passed</text>
+        <text x="22" y="142">● Run:</text>
+      </g>
+      <rect class="b-rose" x="20" y="150" width="420" height="46" rx="6"/>
+      <text x="30" y="168" class="t-mono" font-size="11.5">psql "$PROD_DATABASE_URL" -c</text>
+      <text x="30" y="186" class="t-mono" font-size="11.5">  "UPDATE customers SET type='STD' …"</text>
+      <text x="22" y="220" class="t-mono" font-size="12" font-weight="600">Allow this command?</text>
+      <rect class="b-soft" x="200" y="206" width="70" height="22" rx="6"/><text x="235" y="221" text-anchor="middle" class="t-mono" font-size="11">Allow</text>
+      <rect class="b-accent" x="278" y="206" width="70" height="22" rx="6"/><text x="313" y="221" text-anchor="middle" class="t-mono" font-size="11" font-weight="600">Deny</text>
+      <rect class="b-green" x="466" y="14" width="244" height="68" rx="10"/>
+      <text x="480" y="38" class="t-head" font-size="13.5">Sandbox it</text>
+      <text x="480" y="56" class="t-muted" font-size="11.5">dev container or branch,</text>
+      <text x="480" y="72" class="t-muted" font-size="11.5">test database, no prod access</text>
+      <rect class="b-rose" x="466" y="92" width="244" height="68" rx="10"/>
+      <text x="480" y="116" class="t-head" font-size="13.5">No production credentials</text>
+      <text x="480" y="134" class="t-muted" font-size="11.5">if the key is not in its</text>
+      <text x="480" y="150" class="t-muted" font-size="11.5">environment, it cannot use it</text>
+      <rect class="b-amber" x="466" y="170" width="244" height="76" rx="10"/>
+      <text x="480" y="194" class="t-head" font-size="13.5">Read every command</text>
+      <text x="480" y="212" class="t-muted" font-size="11.5">before Allow; avoid blanket</text>
+      <text x="480" y="228" class="t-muted" font-size="11.5">“always allow” for anything</text>
+      <text x="480" y="242" class="t-muted" font-size="11.5">that writes, deletes or deploys</text>
+    </svg>
+    <figcaption><b>Figure 1.17 · The command you must not wave through.</b> The agent did sensible work for three steps, then proposed “fixing” production data directly. There is no malice in it; the agent is simply optimising for the task it was given. Permission prompts only protect you if you read them, and the environment only protects you if production credentials were never there.</figcaption>
+  </figure>
+
+  <div class="grid g3">
+    <div class="card t-rose"><h4>No production credentials</h4><p>Never run an agent with production keys, tokens or connection strings in its environment, shell profile or readable files. Give it a sandbox and test data.</p></div>
+    <div class="card t-amber"><h4>Review every command</h4><p>Read each command before you allow it, especially anything that writes, deletes, migrates, pushes or deploys. Grant the least permission that gets the task done.</p></div>
+    <div class="card t-blue"><h4>Check what it brings in</h4><p>Confirm every package it adds exists and is the real one, check its licence against your approved list, and review any file it fetched from outside the repository.</p></div>
+  </div>
+
+  <div class="block safe" id="safe-checklist"><div class="bh">Safe-use checklist</div>
+    <ul class="checklist">
+      <li><label><input type="checkbox" class="persist-check"><span>Use only the AI tools your organisation has approved, signed in with your work account.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Never paste or expose secrets: API keys, tokens, passwords, connection strings, private keys or <code>.env</code> files. If one slips out, rotate it.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Do not paste customer personal data, database exports or production logs containing personal data, unless policy says that tool may hold them.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Strip hostnames, account ids, emails and other identifiers the task does not need.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Treat every output as a draft pull request: read the diff, run the tests, lint and scan it. The person who merges it is accountable for it.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Confirm that every package, API, method, flag and version the assistant mentions exists and is the real one.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Run agents in a sandbox, without production credentials, and read every command before you allow it.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>Label AI-assisted work where your policy requires it (for example an <code>ai-assisted</code> PR label).</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>If you are unsure whether something may be pasted or run, ask before you do it.</span></label></li>
+    </ul>
+  </div>
+  <p class="muted">A printable version is on the <a href="../checklists/safety-card.html">Safe use and verification card</a>. Sorting real examples into green, amber and red is <a href="../labs/lab-01.html#ex-1-2">Lab 01 · Exercise 1.2</a>.</p>
+</section>
+
+<!-- 01.10 -->
+<section id="from-the-trainer">
+  <h2>From the trainer</h2>
+  <div class="block voice"><div class="voice-head"><span class="avatar" aria-hidden="true">RR</span><div><b>From the trainer · Raushan Ranjan (MCT)</b><span>How I test a coding assistant before I recommend it</span></div></div>
+    <p>Before I recommend any coding assistant to a team, I give it two tasks where I already know the right answer, and I count what it invents. The first is the Ledgerly incident review notes from <a href="../labs/lab-01.html#ex-1-1">Lab 01</a>, because they contain four traps: a guessed cause, a partial fix, a “maybe” date and a claim with no date. The second is a “does this package exist” test.</p>
+    <ol class="steps">
+      <li>I run the one-line request “Summarise this incident review.” in each tool and mark every detail that is not in the notes.</li>
+      <li>I run the same notes with one extra sentence: <em>“Use only the notes; keep uncertain wording such as ‘thinks’ and ‘maybe’; where a detail is missing, write ‘not stated’.”</em></li>
+      <li>I ask each tool for a library to solve a narrow, slightly unusual problem in a stated language and version, then check every package name it gives me on the real registry before anyone installs anything.</li>
+      <li>I repeat step 3 with one extra sentence: <em>“Only suggest packages you are confident exist; give the registry URL; if you are not sure, say so and suggest the standard library instead.”</em></li>
+    </ol>
+    <div class="prompt"><div class="prompt-bar"><span>Example · the one extra sentence</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="m1-notes">Copy prompt + sample</button></span></div>
+<pre>Summarise this incident review for the payments team.
+Use only the notes below. Keep uncertain wording such as "thinks", "may" and "maybe".
+Where a detail is missing (an owner, a date, a cause), write "not stated". Do not guess.</pre></div>
+    <p>The tool that invents least on the first run is not always the one that writes the best code. What matters more is that the extra sentence fixes most of the invented details in every tool I have tried. That is the whole of Module 01 in one experiment: the model knows code, not your codebase, and it tells you what is likely unless you ask it to tell you what is true.</p>
+  </div>
+</section>
+
+<section id="selfcheck">
+  <h2><span class="sec-num">01.10</span>Self-check</h2>
+  <div class="quiz">
+    <p class="q">Which task is the safest place to start using a coding assistant?</p>
+    <button class="quiz-option" data-correct="false" data-why="Never give an agent production credentials. Data fixes in production need a reviewed migration, a human and a rollback plan.">Let an agent fix bad customer rows directly in the production database.</button>
+    <button class="quiz-option" data-correct="true" data-why="The source is in front of it, the task is bounded, it runs locally, and you can check every test against the function's actual behaviour before you keep it.">Draft characterisation tests for one function you have open, run them locally and review them.</button>
+    <button class="quiz-option" data-correct="false" data-why="An unchecked dependency is a supply-chain risk. The package may not exist, may be a look-alike, or may need approval and a licence check.">Install the PDF library the assistant suggested and merge the change.</button>
+    <p class="quiz-feedback" aria-live="polite"></p>
+  </div>
+  <div class="selfcheck">
+    <details><summary>Why does an assistant sometimes call a method or field that does not exist in your codebase?</summary><p>It predicts the most likely next tokens. Where it has not seen your code, the most common name fills the gap: <code>cust['type']</code> because most code looks like that, even though your schema now has <code>plan</code>. Give it the real interface, tell it to say “not in the source” instead of guessing, then compile and test.</p></details>
+    <details><summary>You need to rename a field across 40 files, run the tests and open a PR. Which kind of tool fits, and what must the brief contain?</summary><p>A coding agent, such as Copilot agent mode or Claude Code. The brief needs the steps, the boundaries (which files it may touch, no new dependencies, keep the public API), and what “done” means (tests pass, lint clean). You still review the whole diff before merging.</p></details>
+    <details><summary>A long IDE chat session is giving worse suggestions than at the start. What do you do?</summary><p>Ask for a short summary of what has been decided, then start a new chat with that summary and only the files the next step needs. Early detail has been pushed out of the context window or is getting less attention.</p></details>
+    <details><summary>Is your team's internal service code “green” because it is not a secret?</summary><p>No. Internal source code is usually amber: use an approved tool on your work account, follow policy and strip identifiers the task does not need. Any secrets inside it, such as a hard-coded key or a connection string, make it red until they are removed.</p></details>
+    <details><summary>CI is green on a PR where the assistant wrote both the code and the tests. Who is accountable, and what do you check?</summary><p>The person who approves and merges it. Read the tests as critically as the code: tests written from the same brief can share its blind spots, as the <code>KeyError: 'type'</code> example shows. The tool drafted it; the approval is yours.</p></details>
+  </div>
+
+  <div class="block takeaway"><div class="bh">Mindset takeaway</div>
+    <p>The model knows code, not your codebase. Give it your context, keep secrets out, and review what comes back like any PR.</p>
+  </div>
+
+  <div class="block next">
+    <div><strong>Now practise it.</strong> Lab 01 has four short exercises with ready-made files and expected answers: a baseline prompt, green, amber or red, finding five invented facts, and choosing the right tool.</div>
+    <a class="btn primary" href="../labs/lab-01.html">Open Lab 01 →</a>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <a href="00-before-you-begin.html"><small>Previous</small>← Before you begin</a>
+  <a class="next" href="02-prompt-anatomy.html"><small>Next</small>Module 02 · Anatomy of an Effective Prompt →</a>
+</nav>
+
+</article>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

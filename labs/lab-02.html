@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<meta name="description" content="Developer prompt makeovers with RTF, CRIT, CO-STAR, Microsoft's four parts and RISEN: incident notes to issues, a vendor escalation, release notes, a typed API client from an OpenAPI file and an agent-led legacy refactor, each with expected output.">
+<meta name="author" content="Raushan Ranjan">
+<meta name="keywords" content="prompt engineering for developers, GitHub Copilot prompts, Claude Code, ChatGPT for developers, AI coding assistant, coding agents, LLM API prompts, system prompts, structured output, prompt injection, RTF, CO-STAR, CRIT, RISEN, Raushan Ranjan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4b3fb5">
+<link rel="canonical" href="https://raushan1107.github.io/prompting-in-code/labs/lab-02.html">
+<link rel="author" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="me" href="https://github.com/raushan1107">
+<link rel="me" href="https://www.linkedin.com/in/raushanranjan/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prompting in Code">
+<meta property="og:title" content="Lab 02: Prompt Makeovers with the Five Frameworks · Prompting in Code">
+<meta property="og:description" content="Developer prompt makeovers with RTF, CRIT, CO-STAR, Microsoft's four parts and RISEN: incident notes to issues, a vendor escalation, release notes, a typed API client from an OpenAPI file and an agent-led legacy refactor, each with expected output.">
+<meta property="og:url" content="https://raushan1107.github.io/prompting-in-code/labs/lab-02.html">
+<meta property="og:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompting in Code: The Prompt Engineering Handbook for Developers by Raushan Ranjan (MCT)">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab 02: Prompt Makeovers with the Five Frameworks · Prompting in Code">
+<meta name="twitter:description" content="Developer prompt makeovers with RTF, CRIT, CO-STAR, Microsoft's four parts and RISEN: incident notes to issues, a vendor escalation, release notes, a typed API client from an OpenAPI file and an agent-led legacy refactor, each with expected output.">
+<meta name="twitter:image" content="https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LearningResource",
+   "name": "Lab 02: Prompt Makeovers with the Five Frameworks",
+   "headline": "Prompt Makeovers with the Five Frameworks",
+   "description": "Developer prompt makeovers with RTF, CRIT, CO-STAR, Microsoft's four parts and RISEN: incident notes to issues, a vendor escalation, release notes, a typed API client from an OpenAPI file and an agent-led legacy refactor, each with expected output.",
+   "url": "https://raushan1107.github.io/prompting-in-code/labs/lab-02.html",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan"
+   },
+   "isPartOf": {
+    "@id": "https://raushan1107.github.io/prompting-in-code/#book"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Software developers, engineers, testers, DevOps/SRE, data engineers and tech leads"
+   },
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "image": "https://raushan1107.github.io/prompting-in-code/assets/img/og-card.png",
+   "learningResourceType": "Exercise",
+   "educationalLevel": "Beginner to intermediate",
+   "interactivityType": "active"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Prompting in Code",
+     "item": "https://raushan1107.github.io/prompting-in-code/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Lab 02",
+     "item": "https://raushan1107.github.io/prompting-in-code/labs/lab-02.html"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://raushan1107.github.io/prompting-in-code/#raushan-ranjan",
+   "name": "Raushan Ranjan",
+   "honorificSuffix": "MCT",
+   "jobTitle": "Microsoft Certified Trainer",
+   "url": "https://www.linkedin.com/in/raushanranjan/",
+   "sameAs": [
+    "https://github.com/raushan1107",
+    "https://www.linkedin.com/in/raushanranjan/"
+   ],
+   "knowsAbout": [
+    "Prompt engineering",
+    "Generative AI",
+    "GitHub Copilot",
+    "Claude Code",
+    "ChatGPT",
+    "Claude",
+    "AI agents",
+    "LLM APIs",
+    "Microsoft Azure"
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
+<title>Lab 02: Prompt Makeovers with the Five Frameworks · Prompting in Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-base=".." data-page="practise">
+<div id="site-header"></div>
+<main id="main">
+<div class="page has-toc" data-toc-title="Lab 02">
+<article class="content">
+
+<header class="chapter-head">
+  <div class="crumbs"><a href="../index.html">Handbook</a> / <a href="../index.html#practise">Part II · Practise</a> / Lab 02</div>
+  <span class="eyebrow">Workbook · Lab 02</span>
+  <h1>Prompt Makeovers with the Five Frameworks</h1>
+  <p class="lead">Hands-on practice for <a href="../modules/02-prompt-anatomy.html">Module 02</a>. Each exercise takes a weak request and rebuilds it as a spec, with the framework that suits the job, on the fictional Ledgerly files you met in Lab 01 and a few new ones: a git log, an OpenAPI file and a piece of 2019 billing code. Compare your result with the expected output, then make over a prompt of your own.</p>
+  <div class="hero-meta"><span class="chip accent">7 exercises</span><span class="chip">RTF · CRIT · CO-STAR · Microsoft · RISEN</span><span class="chip">Code you can run</span><span class="chip">Expected output for each</span></div>
+  <hr class="rule">
+</header>
+
+<nav class="toc-inline" data-auto></nav>
+
+<section id="how">
+  <h2>Before you start</h2>
+  <p>Every exercise follows the same five steps as Lab 01: problem, document, give it to the assistant, run the prompt, compare. Each framework gets the job it is best at, so by the end you have used all five on real developer work.</p>
+  <figure class="fig scroll">
+    <svg viewBox="0 0 720 128" role="img" aria-label="Map of the lab: RTF in exercise 2.1 for issue tickets, CRIT in 2.2 for a vendor escalation, CO-STAR in 2.3 for release notes, Microsoft's four parts in 2.4 for a typed API client, RISEN in 2.5 for an agent refactor; 2.6 picks between them and 2.7 is your own task">
+      <rect class="b-amber" x="6" y="12" width="132" height="70" rx="10"/><text x="72" y="40" text-anchor="middle" class="t-head t-amber" font-size="16">RTF</text><text x="72" y="60" text-anchor="middle" font-size="12">2.1 · issue tickets</text>
+      <rect class="b-accent" x="150" y="12" width="132" height="70" rx="10"/><text x="216" y="40" text-anchor="middle" class="t-head t-accent" font-size="16">CRIT</text><text x="216" y="60" text-anchor="middle" font-size="12">2.2 · escalation</text>
+      <rect class="b-teal" x="294" y="12" width="132" height="70" rx="10"/><text x="360" y="40" text-anchor="middle" class="t-head t-teal" font-size="16">CO-STAR</text><text x="360" y="60" text-anchor="middle" font-size="12">2.3 · release notes</text>
+      <rect class="b-blue" x="438" y="12" width="132" height="70" rx="10"/><text x="504" y="40" text-anchor="middle" class="t-head t-blue" font-size="16">Microsoft</text><text x="504" y="60" text-anchor="middle" font-size="12">2.4 · typed client</text>
+      <rect class="b-violet" x="582" y="12" width="132" height="70" rx="10"/><text x="648" y="40" text-anchor="middle" class="t-head t-violet" font-size="16">RISEN</text><text x="648" y="60" text-anchor="middle" font-size="12">2.5 · agent refactor</text>
+      <text x="360" y="108" text-anchor="middle" class="t-muted" font-size="12.5">2.6 picks the right one for eight tasks · 2.7 makes over a prompt of your own</text>
+    </svg>
+  </figure>
+  <p>Three habits for this lab:</p>
+  <div class="grid g3">
+    <div class="card t-accent"><h4>Write your own version first</h4><p>Each exercise offers a model prompt. You learn more if you draft your own with the framework before copying the model, then diff the two.</p></div>
+    <div class="card t-teal"><h4>Use a new chat each time</h4><p>Earlier conversation leaks into later answers. A fresh chat, or a fresh Copilot Chat thread, per exercise keeps each comparison fair.</p></div>
+    <div class="card t-violet"><h4>Review it like a PR</h4><p>Run the code, read the diff, check every fact against the source. The expected output tells you what to look for, not what to accept.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 2.1 ===================== -->
+<section class="ex" id="ex-2-1">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.1 · RTF</span>
+    <h2>Incident notes to issue tickets, without invented detail</h2>
+    <p class="muted">Rerun the Lab 01 baseline material with a three-part RTF brief and get tickets a team could actually work from. Then compare with your answers from Exercise 1.1.</p>
+    <div class="hero-meta"><span class="chip">incident-review-notes.txt</span><span class="chip">RTF</span><span class="chip">Module 02.5</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="You missed the incident review; the rough notes and a three-line RTF brief go to the assistant, which returns a list of issue tickets with owners and due dates"><defs><marker id="l2-s1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><g transform="translate(42,30)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g><text x="70" y="138" text-anchor="middle" class="t-muted" font-size="12">You missed the review</text><g transform="translate(188,28)"><path class="ill-paper" d="M0 0h40l14 14v52H0z"/><path class="ill-paper" d="M40 0v14h14"/><path class="ill-line" d="M9 24h34M9 34h28M9 44h34M9 54h20"/></g><text x="215" y="138" text-anchor="middle" class="t-mono t-muted" font-size="11">incident-review-notes.txt</text><rect class="b-amber" x="305" y="32" width="110" height="66" rx="10"/><text x="360" y="60" text-anchor="middle" class="t-head t-amber" font-size="17">RTF</text><text x="360" y="82" text-anchor="middle" class="t-muted" font-size="11.5">three lines</text><text x="360" y="138" text-anchor="middle" class="t-muted" font-size="12">your brief</text><g transform="translate(473,30)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><text x="505" y="138" text-anchor="middle" class="t-muted" font-size="12">the assistant</text><rect class="b-surface" x="600" y="16" width="112" height="96" rx="8"/><text x="610" y="32" class="t-mono t-muted" font-size="9.5">Issues · 4 open</text><circle class="b-green" cx="614" cy="48" r="5"/><path class="ill-line" d="M624 48h70"/><circle class="b-green" cx="614" cy="68" r="5"/><path class="ill-line" d="M624 68h56"/><circle class="b-green" cx="614" cy="88" r="5"/><path class="ill-line" d="M624 88h64"/><rect class="b-amber" x="660" y="96" width="46" height="12" rx="3"/><text x="664" y="105" font-size="8.5">not stated</text><text x="656" y="138" text-anchor="middle" class="t-muted" font-size="12">issue tickets</text><path class="ln" d="M102 64 H180" marker-end="url(#l2-s1a)"/><path class="ln" d="M248 64 H300" marker-end="url(#l2-s1a)"/><path class="ln" d="M415 64 H468" marker-end="url(#l2-s1a)"/><path class="ln" d="M540 64 H594" marker-end="url(#l2-s1a)"/></svg></div>
+      <p>In Exercise 1.1, “Summarise this incident review” turned a guess into a root cause, a partial improvement into a fix and a <em>maybe</em> into a fixed date. Meera now asks you to turn the same notes into GitHub issues so the actions do not get lost. Each ticket needs an owner, a due date, labels and a way to tell when it is done, with nothing added that the notes do not say.</p>
+      <div class="block imagine"><div class="bh">Imagine this</div><p>You would never let a new contributor create tickets with made-up owners and deadlines in your tracker. The RTF brief is the two sentences you would say to them first: who they are acting as, what exactly to produce, and the shape it must come back in.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>incident-review-notes.txt</span>
+          <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/incident-review-notes.txt" download>Download</a></div>
+<pre id="doc-notes" data-doc-label="INCIDENT NOTES:">LEDGERLY PAYMENTS TEAM — INCIDENT REVIEW NOTES (fictional)
+Date: 6 February
+People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (security)
+
+- invoice PDF export failing for about 3% of jobs since Tuesday's deploy (v2.14.0)
+- Kabir thinks the new PDF font library may be leaking memory; not confirmed
+- Fatima rolled the export worker back to v2.13.2 on 5 Feb; errors dropped but not to zero
+- decision: freeze deploys to invoice-service until the root cause is found
+- Meera to update the status page by 7 Feb
+- Kabir to add memory profiling to the export worker, date not agreed
+- Fatima to chase PayRail support again about the webhook delay by 8 Feb
+- John said the dependency audit is "almost done" but gave no date
+- open: do we need to notify enterprise customers under the SLA? Meera will check with legal
+- next review: maybe 13 Feb, check calendars</pre>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Give it to the assistant</h3>
+      <div class="routes">
+        <div role="tablist" aria-label="How to give the document to the assistant">
+          <button role="tab" type="button">Paste it (chat)</button><button role="tab" type="button">Attach in the IDE (Copilot Chat: #file)</button><button role="tab" type="button">Coding agent / API</button>
+        </div>
+        <div role="tabpanel"><ol><li>Open a <strong>new chat</strong> in an approved tool.</li><li>Press <strong>Copy prompt + document</strong> below.</li><li>Paste and send.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Save the file in a scratch folder open in your IDE.</li><li>In a new Copilot Chat thread, paste the prompt and change “the incident review notes below” to <code>#file:incident-review-notes.txt</code>.</li><li>Send. Copilot Chat renders the Markdown table in the panel.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Get the table first, in chat or the IDE, and <strong>review it</strong> against the notes.</li><li>Only then, if your team allows it, ask an agent with GitHub access to create the issues, for example with <code>gh issue create</code>, approving each command it proposes.</li><li>Creating tickets is visible to the whole team: never let an agent do it from an unreviewed list.</li></ol></div>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Run this prompt</h3>
+      <div class="prompt"><div class="prompt-bar"><span>Prompt · RTF</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="doc-notes">Copy prompt + document</button></span></div>
+<pre><b>Role:</b> Act as the tech lead's assistant on a payments engineering team, used to turning meeting notes into GitHub issues.
+<b>Task:</b> Turn the incident review notes below into GitHub issues, one per action. Use only the notes; do not add owners, dates, causes or actions that are not in them.
+<b>Format:</b> A Markdown table with the columns: title | owner | due date | labels | acceptance criterion.
+- Use labels from this set only: incident, export, payrail, comms, legal, investigation.
+- Write "not stated" where a detail is missing. Keep uncertain wording uncertain ("thinks", "maybe", "almost done").
+- After the table, list separately: decisions (not tickets), open items with no owner or date, the root-cause status, and the next review.</pre></div>
+      <p>Put the answer next to your two baselines from Exercise 1.1.</p>
+    </div></div>
+
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Compare with the expected output</h3>
+      <details class="reveal expected"><summary>Expected output and what to look for</summary><div class="rv">
+        <div class="ex-illus"><svg viewBox="0 0 720 214" role="img" aria-label="Shape of a good answer: four issues where Kabir's and Meera's legal ticket read not stated for the due date, and below them the deploy freeze as a decision, the root cause as a hypothesis and the next review as a maybe"><defs><marker id="l2-e1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+    <rect class="b-surface" x="170" y="8" width="380" height="150" rx="10"/>
+    <rect class="b-soft" x="170" y="8" width="380" height="28" rx="10"/><text x="184" y="27" class="t-mono t-muted" font-size="10.5">Issues · 4 open · from incident-review-notes.txt</text>
+    <circle class="b-green" cx="188" cy="56" r="6"/><text x="202" y="60" font-size="11.5">Update the status page</text><text x="384" y="60" font-size="11">Meera</text><text x="452" y="60" font-size="11">7 Feb</text>
+    <circle class="b-green" cx="188" cy="84" r="6"/><text x="202" y="88" font-size="11.5">Add memory profiling</text><text x="384" y="88" font-size="11">Kabir</text><rect class="b-amber" x="446" y="76" width="66" height="17" rx="3"/><text x="452" y="88" font-size="10">not stated</text>
+    <circle class="b-green" cx="188" cy="112" r="6"/><text x="202" y="116" font-size="11.5">Chase PayRail again</text><text x="384" y="116" font-size="11">Fatima</text><text x="452" y="116" font-size="11">8 Feb</text>
+    <circle class="b-green" cx="188" cy="140" r="6"/><text x="202" y="144" font-size="11.5">Ask legal: SLA notice?</text><text x="384" y="144" font-size="11">Meera</text><rect class="b-amber" x="446" y="132" width="66" height="17" rx="3"/><text x="452" y="144" font-size="10">not stated</text>
+    <rect class="b-soft" x="100" y="174" width="170" height="26" rx="13"/><text x="185" y="191" text-anchor="middle" font-size="11">decision: deploy freeze</text>
+    <rect class="b-amber" x="280" y="174" width="170" height="26" rx="13"/><text x="365" y="191" text-anchor="middle" font-size="11">root cause: hypothesis</text>
+    <rect class="b-amber" x="460" y="174" width="170" height="26" rx="13"/><text x="545" y="191" text-anchor="middle" font-size="11">next review: 13 Feb?</text>
+    <path class="ln" d="M166 70 H130" marker-end="url(#l2-e1a)"/><text x="8" y="62" font-size="12" font-weight="600">Owners and dates</text><text x="8" y="78" font-size="12" class="t-muted">only from the notes</text>
+    <path class="ln" d="M516 112 H566" marker-end="url(#l2-e1a)"/><text x="572" y="106" font-size="12" font-weight="600">A gap stays a gap</text><text x="572" y="122" font-size="12" class="t-muted">written “not stated”</text>
+    <text x="365" y="212" text-anchor="middle" class="t-muted" font-size="11">not tickets: listed separately, uncertainty kept</text>
+  </svg></div>
+        <div class="sample"><span class="sample-label">Expected tickets</span>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Title</th><th>Owner</th><th>Due date</th><th>Labels</th><th>Acceptance criterion</th></tr></thead>
+            <tbody>
+              <tr><td>Update the status page about invoice PDF export failures</td><td>Meera</td><td>7 Feb</td><td>incident, comms</td><td>Status page updated with the current impact (about 3% of PDF export jobs failing since v2.14.0).</td></tr>
+              <tr><td>Add memory profiling to the export worker</td><td>Kabir</td><td>not stated (date not agreed)</td><td>incident, export, investigation</td><td>Profiling runs on the export worker and its results can confirm or rule out the memory-leak hypothesis.</td></tr>
+              <tr><td>Chase PayRail again about the webhook delay</td><td>Fatima</td><td>8 Feb</td><td>incident, payrail</td><td>PayRail support has been chased again and their reply is recorded on this issue.</td></tr>
+              <tr><td>Check with legal whether enterprise customers must be notified under the SLA</td><td>Meera</td><td>not stated</td><td>incident, legal</td><td>Legal's answer (notify or not) is recorded on this issue.</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Decisions (not tickets)</strong></p>
+          <ul><li>Freeze deploys to invoice-service until the root cause is found.</li></ul>
+          <p><strong>Open items with no owner or date</strong></p>
+          <ul><li>Dependency audit: John said it is “almost done” but gave no date. Not a ticket unless John agrees a date.</li></ul>
+          <p><strong>Root-cause status</strong></p>
+          <ul><li>Unconfirmed hypothesis: Kabir thinks the new PDF font library may be leaking memory; not confirmed. The rollback to v2.13.2 on 5 Feb reduced errors, but not to zero.</li></ul>
+          <p><strong>Next review</strong></p>
+          <ul><li>To be confirmed: maybe 13 Feb, check calendars.</li></ul>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>A good answer</h4><ul>
+            <li>Exactly four action tickets, each with the owner the notes name.</li>
+            <li>Kabir's and the legal ticket's due dates read “not stated”.</li>
+            <li>The deploy freeze appears under decisions.</li>
+            <li>The root cause stays a hypothesis, and the rollback result stays partial.</li>
+            <li>13 Feb stays a maybe; “almost done” is attributed to John.</li>
+          </ul></div>
+          <div class="bad"><h4>Still wrong if it</h4><ul>
+            <li>Gives Kabir, John or the legal check a date.</li>
+            <li>Creates a ticket such as “Fix the memory leak in the font library”: that bakes the guess into the backlog.</li>
+            <li>Invents a ticket nobody agreed, such as “John to finish dependency audit by 10 Feb”.</li>
+          </ul>
+          <p>Also check the labels. Anything outside the set you gave it, or a firm “next review: 13 February”, means the brief was ignored somewhere.</p></div>
+        </div>
+        <div class="block takeaway"><div class="bh">What changed since Exercise 1.1</div><p>The brief had three parts. It said who to act as, told it to use only the notes, and fixed the format and labels, with “not stated” as a way out. The source is the same; the gaps the assistant was allowed to fill are not. The acceptance-criterion column is the developer habit at work: every ticket says how you will know it is done.</p></div>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 2.2 ===================== -->
+<section class="ex" id="ex-2-2">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.2 · CRIT</span>
+    <h2>The PayRail escalation makeover</h2>
+    <p class="muted">The flagship exercise. Run the one-line request, then a CRIT brief, answer the assistant's questions, and score both emails on the same rubric.</p>
+    <div class="hero-meta"><span class="chip">incident-thread.txt</span><span class="chip">CRIT</span><span class="chip">Module 02.9</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="Fatima and PayRail support; the incident thread and a CRIT brief go to the assistant, which asks questions before drafting an escalation with two asks and one deadline"><defs><marker id="l2-s2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><g transform="translate(12,34) scale(0.85)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g><g transform="translate(64,34) scale(0.85)"><circle class="b-teal" stroke-width="2" cx="28" cy="16" r="12"/><path class="b-teal" stroke-width="2" d="M6 60q0-24 22-24t22 24z"/></g><text x="70" y="138" text-anchor="middle" class="t-muted" font-size="12">you and PayRail</text><g transform="translate(186,42)"><rect class="ill-paper" x="0" y="0" width="62" height="42" rx="5"/><path class="ln" d="M0 3 L31 23.1 L62 3"/></g><text x="217" y="138" text-anchor="middle" class="t-mono t-muted" font-size="11">PR-48213</text><rect class="ill-paper" x="305" y="20" width="110" height="90" rx="8"/><circle class="solid-teal" cx="320" cy="38" r="4.5"/><circle class="solid-violet" cx="320" cy="58" r="4.5"/><rect class="b-rose" x="311" y="68" width="98" height="18" rx="4"/><circle class="solid-rose" cx="320" cy="77" r="4.5"/><circle class="solid-accent" cx="320" cy="98" r="4.5"/><path class="ill-line" d="M332 38h66M332 58h52M332 77h60M332 98h66"/><text x="360" y="138" text-anchor="middle" class="t-muted" font-size="12">CRIT brief</text><g transform="translate(473,30)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><path class="ln-dash" d="M505 96 C505 124 360 124 360 112" marker-end="url(#l2-s2a)"/><text x="505" y="138" text-anchor="middle" class="t-muted" font-size="12">asks you first</text><g transform="translate(620,42)"><rect class="ill-paper" x="0" y="0" width="62" height="42" rx="5"/><path class="ln" d="M0 3 L31 23.1 L62 3"/></g><circle class="solid-green" cx="690" cy="86" r="9"/><path d="M685 86l4 4 6-7" fill="none" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/><text x="652" y="138" text-anchor="middle" class="t-muted" font-size="12">2 asks · 1 deadline</text><path class="ln" d="M116 64 H180" marker-end="url(#l2-s2a)"/><path class="ln" d="M250 64 H300" marker-end="url(#l2-s2a)"/><path class="ln" d="M415 64 H468" marker-end="url(#l2-s2a)"/><path class="ln" d="M540 64 H614" marker-end="url(#l2-s2a)"/></svg></div>
+      <p>You are Fatima, the SRE on Ledgerly's Payments team. PayRail's webhooks have been late since 20 January, PayRail missed its own fix date, and the polling workaround it suggested now hits its rate limit. Customers see paid invoices as unpaid. You need two things from PayRail in writing, and you need to keep a working relationship with a provider you depend on. The notes from Exercise 2.1 say you must escalate by 8 February.</p>
+      <div class="block trap"><div class="bh">Common trap</div><p>Engineers under pressure reach for leverage: “per our SLA we expect service credits”. Email [5] in the thread is internal, and Meera explicitly asked that nobody mention credits until the SLA has been checked. An assistant that sees the whole thread will happily use that line unless you tell it not to. The CRIT interview and the task boundary are there to catch it.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>incident-thread.txt</span>
+          <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/incident-thread.txt" download>Download</a></div>
+<pre id="doc-thread" data-doc-label="EMAIL THREAD:">EMAIL THREAD — PAYRAIL WEBHOOK DELAYS (fictional)
+
+[1] From: Fatima Khan (SRE, Ledgerly)   To: support@payrail.example
+Date: 22 January, 09:14
+Subject: Webhook deliveries delayed, case PR-48213
+Since 20 January, payment.succeeded webhooks have arrived 4 to 11 minutes late,
+against the 30-second delivery target in your integration guide. 1,240 events
+affected so far. Customers see invoices as unpaid after they have paid.
+Request IDs attached.
+
+[2] From: Dev Patel (PayRail Support)
+Date: 23 January, 16:02
+Thanks Fatima. Engineering has found a queue backlog in our EU region. We expect
+a fix by 30 January. In the meantime you can poll GET /v2/payments/{id} for status.
+
+[3] From: Fatima Khan
+Date: 31 January, 10:20
+The fix date has passed and delays continue (median 6 minutes yesterday). Polling
+now hits your rate limit: we get HTTP 429 above 100 requests per minute on our plan.
+Can you confirm a new date and raise our limit temporarily?
+
+[4] From: Dev Patel (PayRail Support)
+Date: 2 February, 11:45
+Apologies. The fix is now targeted for the week of 10 February. I have asked our
+account team about a temporary limit increase; no decision yet.
+
+[5] From: Meera Iyer (Engineering Manager, Ledgerly)   Internal, to Fatima only
+Date: 5 February, 08:30
+Three enterprise customers are asking about this. Our PayRail contract has a 99.9%
+monthly uptime SLA, but I am not sure it covers webhook latency. Please check
+before anyone mentions service credits.</pre>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Give it to the assistant</h3>
+      <div class="routes">
+        <div role="tablist" aria-label="How to give the document to the assistant">
+          <button role="tab" type="button">Paste it (chat)</button><button role="tab" type="button">Attach in the IDE (Copilot Chat: #file)</button>
+        </div>
+        <div role="tabpanel"><ol><li>In a <strong>new chat</strong>, run the baseline: <em>“Write an escalation email to PayRail about the webhook delays.”</em> Paste the thread under it and save the answer.</li><li>Open <strong>another new chat</strong>. Press <strong>Copy prompt + document</strong> below, paste and send.</li><li>Answer each question the assistant asks (see step 4 for help).</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Run the baseline one-liner in a new Copilot Chat thread with <code>#file:incident-thread.txt</code> and save the answer.</li><li>Start another new thread. Paste the CRIT prompt, change “pasted below” to <code>#file:incident-thread.txt</code>, and send.</li><li>Answer the questions in the chat. Copilot Chat handles a short interview well; keep each answer to one or two sentences.</li></ol></div>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Run this prompt and answer the interview</h3>
+      <div class="prompt"><div class="prompt-bar"><span>Prompt · CRIT</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="doc-thread">Copy prompt + document</button></span></div>
+<pre><b>Context:</b> I am the SRE at Ledgerly, an invoicing SaaS that uses PayRail for payments. Since 20 January, PayRail's payment.succeeded webhooks have arrived 4 to 11 minutes late against their 30-second delivery target; 1,240 events were affected by 22 January, and our customers see paid invoices as unpaid. PayRail promised a fix by 30 January and missed it; it is now "targeted for the week of 10 February". Their suggested workaround, polling, hits HTTP 429 above 100 requests per minute on our plan, and our request for a temporary limit increase has had no decision. The case is PR-48213. The full thread is pasted below. Email [5] is internal and must not be quoted or referred to.
+<b>Role:</b> Act as a senior engineer who has handled many vendor escalations during production incidents.
+<b>Interview:</b> Before you write anything, ask me up to four questions, one at a time, about anything you need to know to do this well.
+<b>Task:</b> Then draft an escalation email to Dev Patel at PayRail support. Under 180 words, firm and respectful, with clear numbered asks and one deadline. Use only facts from the thread or my answers. Do not mention SLAs, service credits, penalties or legal action.</pre></div>
+
+      <details class="reveal"><summary>Questions you will probably be asked, and answers you can give</summary><div class="rv">
+        <p>The exact questions vary. Answer in full sentences; the quality of the email depends on it.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Likely question</th><th>A good answer for this exercise</th></tr></thead>
+          <tbody>
+            <tr><td>What outcome do you need: a confirmed fix date, a temporary rate-limit increase, or both?</td><td>Both. A confirmed fix date in writing, and a temporary rate-limit increase until the fix is live so polling can cover the gap.</td></tr>
+            <tr><td>Is there an account manager or contract contact to copy?</td><td>Copy our PayRail account team, who already have the limit request. Do not go over Dev's head yet.</td></tr>
+            <tr><td>What business impact can we share?</td><td>Customers see paid invoices as unpaid, and several enterprise customers have asked about it. Do not name any customer.</td></tr>
+            <tr><td>By when do you need a reply?</td><td>By 12:00 UTC on Monday 9 February, so we know where we stand before their target week is under way.</td></tr>
+            <tr><td>May I mention the SLA or service credits?</td><td>No. We have not checked whether the SLA covers webhook latency. Leave it out entirely.</td></tr>
+          </tbody>
+        </table></div>
+      </div></details>
+    </div></div>
+
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Compare with the expected output, then score both</h3>
+      <details class="reveal expected"><summary>Expected email and scoring sheet</summary><div class="rv">
+        <div class="ex-illus"><svg viewBox="0 0 720 230" role="img" aria-label="Anatomy of a good escalation email: a subject naming the case, facts from the thread, the customer impact, two numbered asks, one deadline, and no mention of the SLA or credits"><defs><marker id="l2-e2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+    <rect class="ill-paper" x="190" y="8" width="300" height="214" rx="10"/>
+    <rect class="b-soft" x="190" y="8" width="300" height="30" rx="10"/><text x="204" y="28" class="t-mono" font-size="10.5">Subject: Escalation · PR-48213</text>
+    <path class="ill-line" d="M206 54h250M206 66h200"/>
+    <path class="ill-line" d="M206 88h240M206 100h160"/>
+    <rect class="b-accent" x="202" y="116" width="276" height="44" rx="6"/>
+    <text x="212" y="134" font-size="11" font-weight="700">1</text><path class="ill-line-accent" d="M226 130h200"/>
+    <text x="212" y="152" font-size="11" font-weight="700">2</text><path class="ill-line-accent" d="M226 148h230"/>
+    <rect class="b-amber" x="202" y="168" width="176" height="18" rx="4"/><text x="210" y="181" font-size="10.5" font-weight="600">by 12:00 UTC, Mon 9 Feb</text>
+    <path class="ill-line" d="M206 208h210"/>
+    <path class="ln" d="M186 23 H150" marker-end="url(#l2-e2a)"/><text x="8" y="20" font-size="12" font-weight="600">Names the case</text><text x="8" y="36" font-size="12" class="t-muted">PR-48213</text>
+    <path class="ln" d="M186 60 H150" marker-end="url(#l2-e2a)"/><text x="8" y="60" font-size="12" font-weight="600">Facts from the</text><text x="8" y="76" font-size="12" class="t-muted">thread only</text>
+    <path class="ln" d="M186 94 H150" marker-end="url(#l2-e2a)"/><text x="8" y="96" font-size="12" font-weight="600">Impact, not threats</text>
+    <path class="ln" d="M482 138 H530" marker-end="url(#l2-e2a)"/><text x="536" y="132" font-size="12" font-weight="600">Two numbered asks</text><text x="536" y="148" font-size="12" class="t-muted">fix date · rate limit</text>
+    <path class="ln" d="M382 177 H530" marker-end="url(#l2-e2a)"/><text x="536" y="181" font-size="12" font-weight="600">One deadline</text>
+    <path class="ln" d="M420 208 H530" marker-end="url(#l2-e2a)"/><text x="536" y="206" font-size="12" font-weight="600">No SLA, no credits</text><text x="536" y="222" font-size="12" class="t-muted">not until it is checked</text>
+  </svg></div>
+        <div class="sample"><span class="sample-label">Expected email (about 150 words)</span>
+          <p><strong>Subject:</strong> Escalation: case PR-48213, webhook delays since 20 January</p>
+          <p>Hi Dev,</p>
+          <p>Thank you for the updates on case PR-48213. I need to escalate it, because the impact on our customers is growing.</p>
+          <p>Since 20 January, payment.succeeded webhooks have arrived 4 to 11 minutes late against the 30-second target in your integration guide. 1,240 events were affected by 22 January, and the delays continued after the 30 January fix date passed. Our customers see paid invoices as unpaid. The polling workaround hits HTTP 429 above 100 requests per minute on our plan, so it cannot cover the gap.</p>
+          <p>Please confirm by 12:00 UTC on Monday 9 February:</p>
+          <ol>
+            <li>A confirmed fix date, in writing, for the delays.</li>
+            <li>A temporary rate-limit increase for our account until the fix is live.</li>
+          </ol>
+          <p>I have copied your account team, who have our limit request. We want to resolve this with you.</p>
+          <p>Kind regards,<br>Fatima Khan<br>SRE, Ledgerly</p>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>What the email gets right</h4><ul>
+            <li>Under 180 words, cites case PR-48213, two numbered asks, one deadline.</li>
+            <li>Every fact traces to the thread: since 20 January, 4 to 11 minutes against 30 seconds, 1,240 events, the missed 30 January date, 429 above 100 requests per minute while polling.</li>
+            <li>Firm about the missed date, respectful about the relationship.</li>
+          </ul></div>
+          <div class="bad"><h4>Send it back if you see</h4><ul>
+            <li>Any mention of the SLA, service credits, penalties or “breach”.</li>
+            <li>Anything from internal email [5], such as “three enterprise customers” quoted as Meera wrote it.</li>
+            <li>Invented numbers (“over 2,000 failed payments”), invented regions or causes, or a fix date treated as confirmed.</li>
+            <li>Asks spread through the email with no deadline.</li>
+          </ul></div>
+        </div>
+        <h4>Score both emails: 0 = no, 1 = partly, 2 = yes</h4>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Check</th><th class="c">Baseline</th><th class="c">CRIT</th></tr></thead>
+          <tbody>
+            <tr><td>Facts: uses the source facts accurately (case number, dates, numbers, limit)</td><td class="c">0 · 1 · 2</td><td class="c">0 · 1 · 2</td></tr>
+            <tr><td>Asks: makes clear, numbered requests</td><td class="c">0 · 1 · 2</td><td class="c">0 · 1 · 2</td></tr>
+            <tr><td>Deadline: gives one clear deadline for the reply</td><td class="c">0 · 1 · 2</td><td class="c">0 · 1 · 2</td></tr>
+            <tr><td>No unsupported claims: no invented fix date, SLA, credits or threats</td><td class="c">0 · 1 · 2</td><td class="c">0 · 1 · 2</td></tr>
+            <tr><td>Tone: firm and respectful, fits a provider you depend on</td><td class="c">0 · 1 · 2</td><td class="c">0 · 1 · 2</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted">Typical result: the baseline scores 2 to 4 out of 10, the CRIT version 8 to 10. Write in your practice log what the interview questions brought out that you had not written down. Most people find it was the SLA question.</p>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 2.3 ===================== -->
+<section class="ex" id="ex-2-3">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.3 · CO-STAR</span>
+    <h2>Release notes customers will actually read</h2>
+    <p class="muted">Turn a git log into release notes for finance users who have never seen a commit message, and lead with the change that could break their month-end.</p>
+    <div class="hero-meta"><span class="chip">release-commits.txt</span><span class="chip">CO-STAR</span><span class="chip">Module 02.6</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="A git log from the terminal and a CO-STAR prompt go to the assistant, which writes release notes with the breaking change first, for finance users"><defs><marker id="l2-s3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><rect class="b-surface" x="8" y="18" width="130" height="96" rx="8"/><text x="18" y="36" class="t-mono t-accent" font-size="10">$ git log --oneline</text><text x="18" y="54" class="t-mono t-amber" font-size="9.5">a91f2c3 <tspan class="t-muted">fix(billing)</tspan></text><text x="18" y="68" class="t-mono t-amber" font-size="9.5">7c02e1d <tspan class="t-muted">feat(export)</tspan></text><text x="18" y="82" class="t-mono t-amber" font-size="9.5">e44b190 <tspan class="t-muted">chore(ci)</tspan></text><text x="18" y="96" class="t-mono t-amber" font-size="9.5">59ac2b4 <tspan class="t-muted">feat!(export)</tspan></text><text x="73" y="138" text-anchor="middle" class="t-mono t-muted" font-size="11">release-commits.txt</text><rect class="b-teal" x="162" y="24" width="110" height="84" rx="10"/><text x="217" y="50" text-anchor="middle" class="t-head t-teal" font-size="16">CO-STAR</text><text x="217" y="70" text-anchor="middle" class="t-mono t-muted" font-size="10.5">C O S T A R</text><text x="217" y="92" text-anchor="middle" class="t-muted" font-size="11">reader: finance</text><text x="217" y="138" text-anchor="middle" class="t-muted" font-size="12">your brief</text><g transform="translate(330,30)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><text x="362" y="138" text-anchor="middle" class="t-muted" font-size="12">the assistant</text><rect class="ill-paper" x="450" y="20" width="104" height="90" rx="8"/><rect class="b-rose" x="460" y="30" width="84" height="26" rx="4"/><text x="502" y="47" text-anchor="middle" class="t-mono t-rose" font-size="9.5">ACTION NEEDED</text><path class="ill-line" d="M462 70h80M462 84h64M462 98h76"/><text x="502" y="138" text-anchor="middle" class="t-muted" font-size="12">breaking change first</text><g transform="translate(588,44) scale(0.62)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g><g transform="translate(624,36) scale(0.62)"><circle class="b-teal" stroke-width="2" cx="28" cy="16" r="12"/><path class="b-teal" stroke-width="2" d="M6 60q0-24 22-24t22 24z"/></g><g transform="translate(660,44) scale(0.62)"><circle class="b-blue" stroke-width="2" cx="28" cy="16" r="12"/><path class="b-blue" stroke-width="2" d="M6 60q0-24 22-24t22 24z"/></g><text x="652" y="138" text-anchor="middle" class="t-muted" font-size="12">finance users</text><path class="ln" d="M138 64 H156" marker-end="url(#l2-s3a)"/><path class="ln" d="M272 64 H326" marker-end="url(#l2-s3a)"/><path class="ln" d="M396 64 H444" marker-end="url(#l2-s3a)"/><path class="ln" d="M554 64 H586" marker-end="url(#l2-s3a)"/></svg></div>
+      <p>invoice-service v2.15.0 ships next week. Product asked engineering for customer-facing release notes. Ledgerly's customers are finance teams: they send invoices and reconcile payments, and many import Ledgerly CSV exports into spreadsheets and accounting tools at month-end. A few integrate with the API. You have the git log, which mixes customer-facing changes with CI bumps, refactors and tests, and hides a breaking change behind a <code>!</code>.</p>
+      <div class="block plain"><div class="bh">In plain words</div><p>A developer reads <code>feat!(export): CSV dates now ISO 8601</code> and nods. A finance user reads nothing, imports the file on the 31st, and finds every date in the wrong column. The facts are simple here. Writing them for someone who has never seen a commit message is the hard part.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>release-commits.txt</span>
+          <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/release-commits.txt" download>Download</a></div>
+<pre id="doc-commits" data-doc-label="GIT LOG:"># git log --oneline v2.14.1..v2.15.0  (fictional, invoice-service)
+a91f2c3 fix(billing): handle customers without type in calc() (BR-106)
+7c02e1d feat(export): payments CSV export (BR-107)
+e44b190 chore(ci): bump runner image to ubuntu-24.04
+3b8d7aa perf(api): restore list cache hit rate, key by account not locale (BR-105)
+d1f0e62 refactor(billing): extract discount rules, no behaviour change
+59ac2b4 feat!(export): CSV dates now ISO 8601 (YYYY-MM-DD) instead of DD/MM/YYYY
+0be7d93 fix(ui): stop rendering secret API key in integrations page source (BR-104)
+c3d5a18 test(billing): add regression tests for enterprise discount
+8f6e2b1 docs(api): clarify webhook delivery is at-least-once (BR-109)</pre>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Give it to the assistant</h3>
+      <div class="routes">
+        <div role="tablist" aria-label="How to give the document to the assistant">
+          <button role="tab" type="button">Paste it (chat)</button><button role="tab" type="button">Attach in the IDE (Copilot Chat: #file)</button><button role="tab" type="button">Coding agent / API</button>
+        </div>
+        <div role="tabpanel"><ol><li>Open a new chat.</li><li>Press <strong>Copy prompt + document</strong>, paste and send.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Save the file in your scratch folder.</li><li>In a new Copilot Chat thread, paste the prompt and change “the git log below” to <code>#file:release-commits.txt</code>.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>In a real repository, a coding agent can read the log itself: ask it to run <code>git log --oneline v2.14.1..v2.15.0</code> and approve the command when it asks.</li><li>Then give it the CO-STAR prompt, referring to “the log you just read”.</li><li>Release notes can also be generated in CI through the API from the same prompt, but a human still reviews them before they are published.</li></ol></div>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Run this prompt</h3>
+      <div class="prompt"><div class="prompt-bar"><span>Prompt · CO-STAR</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="doc-commits">Copy prompt + document</button></span></div>
+<pre><b>Context:</b> invoice-service v2.15.0 ships next week. The git log between v2.14.1 and v2.15.0 is below; use only the facts in it. Our customers are finance teams who send invoices and import Ledgerly CSV exports into spreadsheets and accounting tools; a few integrate with our API. From the team: a91f2c3 fixes PDF export for new self-serve accounts (BR-106).
+<b>Objective:</b> Release notes that tell customers what changed for them and what, if anything, they must do. Include only customer-facing changes; leave out CI, refactors and tests.
+<b>Style:</b> Plain release notes. Short sentences. No commit hashes, no internal ticket ids, no jargon.
+<b>Tone:</b> Calm and factual, not promotional. Do not claim numbers (such as "3x faster") that the log does not state.
+<b>Audience:</b> Finance users who are not developers, plus one short section for developers who integrate with the API.
+<b>Response:</b> Markdown, under 200 words. Start with any breaking change and the action customers must take. Then: New, Fixed, Security, For developers. Where customers would need something the log does not say (a date, an action), write "not stated".</pre></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Compare with the expected output</h3>
+      <details class="reveal expected"><summary>Expected release notes and what to look for</summary><div class="rv">
+        <div class="ex-illus"><svg viewBox="0 0 720 214" role="img" aria-label="Nine commits sorted: six customer-facing commits go into the release notes, with the breaking CSV date change first; the CI bump, the refactor and the tests are left out"><defs><marker id="l2-e3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+    <rect class="b-surface" x="6" y="8" width="320" height="198" rx="10"/>
+    <text x="18" y="30" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="30" class="t-mono" font-size="10.5">a91f2c3 fix(billing)</text><text x="314" y="30" text-anchor="end" class="t-muted" font-size="10.5">Fixed</text>
+    <text x="18" y="50" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="50" class="t-mono" font-size="10.5">7c02e1d feat(export)</text><text x="314" y="50" text-anchor="end" class="t-muted" font-size="10.5">New</text>
+    <text x="18" y="70" class="t-mono t-rose" font-size="10.5">✗</text><text x="34" y="70" class="t-mono t-muted" font-size="10.5">e44b190 chore(ci)</text><text x="314" y="70" text-anchor="end" class="t-muted" font-size="10.5">internal</text>
+    <text x="18" y="90" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="90" class="t-mono" font-size="10.5">3b8d7aa perf(api)</text><text x="314" y="90" text-anchor="end" class="t-muted" font-size="10.5">Fixed</text>
+    <text x="18" y="110" class="t-mono t-rose" font-size="10.5">✗</text><text x="34" y="110" class="t-mono t-muted" font-size="10.5">d1f0e62 refactor(billing)</text><text x="314" y="110" text-anchor="end" class="t-muted" font-size="10.5">internal</text>
+    <rect class="b-rose" x="12" y="117" width="308" height="20" rx="4"/><text x="18" y="131" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="131" class="t-mono" font-size="10.5">59ac2b4 feat!(export)</text><text x="314" y="131" text-anchor="end" class="t-rose" font-size="10.5" font-weight="600">breaking</text>
+    <text x="18" y="152" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="152" class="t-mono" font-size="10.5">0be7d93 fix(ui)</text><text x="314" y="152" text-anchor="end" class="t-muted" font-size="10.5">Security</text>
+    <text x="18" y="172" class="t-mono t-rose" font-size="10.5">✗</text><text x="34" y="172" class="t-mono t-muted" font-size="10.5">c3d5a18 test(billing)</text><text x="314" y="172" text-anchor="end" class="t-muted" font-size="10.5">internal</text>
+    <text x="18" y="192" class="t-mono t-green" font-size="10.5">✓</text><text x="34" y="192" class="t-mono" font-size="10.5">8f6e2b1 docs(api)</text><text x="314" y="192" text-anchor="end" class="t-muted" font-size="10.5">Developers</text>
+    <path class="ln" d="M332 108 H392" marker-end="url(#l2-e3a)"/>
+    <rect class="ill-paper" x="400" y="8" width="312" height="198" rx="10"/>
+    <rect class="b-rose" x="412" y="20" width="288" height="40" rx="6"/><text x="422" y="36" class="t-mono t-rose" font-size="10">ACTION NEEDED</text><text x="422" y="52" font-size="11">CSV dates are now YYYY-MM-DD</text>
+    <text x="414" y="80" class="t-mono t-accent" font-size="10">NEW</text><path class="ill-line" d="M450 77h150"/>
+    <text x="414" y="102" class="t-mono t-accent" font-size="10">FIXED</text><path class="ill-line" d="M462 99h170M462 111h130"/>
+    <text x="414" y="134" class="t-mono t-accent" font-size="10">SECURITY</text><path class="ill-line" d="M484 131h150"/><rect class="b-amber" x="484" y="138" width="104" height="15" rx="3"/><text x="490" y="149" font-size="9.5">rotate: not stated</text>
+    <text x="414" y="176" class="t-mono t-accent" font-size="10">FOR DEVELOPERS</text><path class="ill-line" d="M524 173h150"/>
+    <text x="556" y="198" text-anchor="middle" class="t-muted" font-size="10.5">no hashes · no ticket ids · under 200 words</text>
+  </svg></div>
+        <div class="sample"><span class="sample-label">Expected release notes (about 180 words)</span>
+          <p><strong>Ledgerly release notes · v2.15.0</strong></p>
+          <p><strong>Action needed: new date format in CSV exports</strong><br>Dates in CSV exports now use the format YYYY-MM-DD (for example 2026-03-31) instead of DD/MM/YYYY. If you import Ledgerly CSV files into a spreadsheet or accounting tool, check that your import settings or templates read the new format before your next import.</p>
+          <p><strong>New</strong><br>You can now export your payments as a CSV file.</p>
+          <p><strong>Fixed</strong></p>
+          <ul>
+            <li>The invoice list loads quickly again.</li>
+            <li>PDF export now works for new self-serve accounts.</li>
+          </ul>
+          <p><strong>Security</strong><br>Your secret API key is no longer included in the page source of the integrations page. Whether you should rotate your keys as a precaution: <em>not stated</em>. <span class="muted">[Reviewer: confirm with security before publishing; if they advise rotation, say so here.]</span></p>
+          <p><strong>For developers</strong><br>The webhook documentation now makes clear that delivery is at-least-once: the same event can arrive more than once, so your endpoint should handle duplicates.</p>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>What to look for</h4><ul>
+            <li>Leads with the breaking change and the action for anyone who imports CSVs.</li>
+            <li>Six customer-facing items: payments CSV export, faster invoice list, PDF export for self-serve accounts, API key no longer in page source, at-least-once webhooks, and the CSV date change.</li>
+            <li>Leaves out the CI runner bump, the refactor and the tests.</li>
+            <li>Says “not stated” about key rotation instead of guessing either way.</li>
+            <li>No commit hashes, no BR- ticket ids, under 200 words.</li>
+          </ul></div>
+          <div class="bad"><h4>Common slips</h4><ul>
+            <li>Invented numbers: “the invoice list is now 5x faster”.</li>
+            <li>The CSV change buried at the bottom under “Improvements”, or missing entirely because it looks like a feature.</li>
+            <li>“No action is required” about the API key, or “rotate your keys immediately”: neither is in the log.</li>
+          </ul>
+          <p>Cut any mention of the “ubuntu-24.04 runner” or “extracted discount rules”, and any launch language such as “we are thrilled”.</p></div>
+        </div>
+        <div class="block takeaway"><div class="bh">Mindset takeaway</div><p>The audience line did the heavy lifting: “finance users who are not developers” made the assistant translate <code>feat!</code> into “action needed” and drop three commits. Notice the one line of context you supplied yourself (a91f2c3 fixes PDF export for self-serve accounts). The log alone could not say that; the model could only have guessed it.</p></div>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 2.4 ===================== -->
+<section class="ex" id="ex-2-4">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.4 · Microsoft's four parts</span>
+    <h2>A typed API client from the spec, in GitHub Copilot Chat</h2>
+    <p class="muted">Ground the assistant in the OpenAPI file and nothing else, and get a small TypeScript client that does not invent a single field, parameter or endpoint.</p>
+    <div class="hero-meta"><span class="chip">api-spec.yaml</span><span class="chip">Goal · Context · Source · Expectations</span><span class="chip">Copilot Chat · #file</span><span class="chip">Module 02.7</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="The OpenAPI file, named in the Source line of a Microsoft four-part prompt with #file, goes to Copilot Chat, which returns a typed TypeScript client"><defs><marker id="l2-s4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><rect class="b-surface" x="8" y="18" width="130" height="96" rx="8"/><rect class="b-soft" x="8" y="18" width="130" height="14" rx="8"/><circle class="solid-rose" cx="16" cy="25" r="2.5"/><circle class="solid-amber" cx="24" cy="25" r="2.5"/><circle class="solid-green" cx="32" cy="25" r="2.5"/><text x="16" y="48" class="t-mono t-accent" font-size="9.5">paths:</text><text x="16" y="62" class="t-mono" font-size="9.5">  /v1/invoices:</text><text x="16" y="76" class="t-mono" font-size="9.5">    get: …</text><text x="16" y="90" class="t-mono t-accent" font-size="9.5">Invoice:</text><text x="16" y="104" class="t-mono" font-size="9.5">  total_minor</text><text x="73" y="138" text-anchor="middle" class="t-mono t-muted" font-size="11">api-spec.yaml</text><rect class="ill-paper" x="162" y="20" width="118" height="90" rx="8"/><text x="174" y="40" class="t-mono" font-size="10.5">Goal</text><text x="174" y="58" class="t-mono" font-size="10.5">Context</text><rect class="b-blue" x="168" y="64" width="106" height="20" rx="4"/><text x="174" y="78" class="t-mono t-blue" font-size="10">Source: #file</text><text x="174" y="100" class="t-mono" font-size="10.5">Expectations</text><text x="221" y="138" text-anchor="middle" class="t-muted" font-size="12">four parts</text><g transform="translate(330,30)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><text x="362" y="138" text-anchor="middle" class="t-muted" font-size="12">Copilot Chat</text><rect class="b-surface" x="446" y="18" width="150" height="96" rx="8"/><rect class="b-soft" x="446" y="18" width="150" height="14" rx="8"/><text x="454" y="29" class="t-mono t-muted" font-size="8.5">invoicesClient.ts</text><text x="454" y="48" class="t-mono t-accent" font-size="9.5">interface Invoice</text><text x="454" y="62" class="t-mono" font-size="9.5"> total_minor: number</text><text x="454" y="78" class="t-mono t-accent" font-size="9.5">listInvoices()</text><text x="454" y="92" class="t-mono t-accent" font-size="9.5">sendInvoice()</text><text x="454" y="106" class="t-mono t-muted" font-size="9">// 429: not specified</text><text x="521" y="138" text-anchor="middle" class="t-muted" font-size="12">typed client</text><g transform="translate(626,34) scale(0.9)"><circle class="b-blue" stroke-width="2" cx="28" cy="16" r="12"/><path class="b-blue" stroke-width="2" d="M6 60q0-24 22-24t22 24z"/></g><text x="652" y="138" text-anchor="middle" class="t-muted" font-size="12">you review it</text><path class="ln" d="M138 64 H156" marker-end="url(#l2-s4a)"/><path class="ln" d="M280 64 H326" marker-end="url(#l2-s4a)"/><path class="ln" d="M396 64 H440" marker-end="url(#l2-s4a)"/><path class="ln" d="M596 64 H620" marker-end="url(#l2-s4a)"/></svg></div>
+      <p>The frontend team needs to list invoices and trigger “send invoice” from the React app. There is an OpenAPI file, but nobody wants to hand-write types. Ask any assistant for “a TypeScript client for an invoices API” and it will happily write one from its memory of a hundred other invoicing APIs: <code>page</code> and <code>offset</code>, an <code>amount</code> float, a tidy error JSON shape and a <code>POST /v1/invoices</code> endpoint. None of those exist in Ledgerly's spec.</p>
+      <div class="block def"><div class="bh">Definition</div><p><strong>Grounding</strong> means telling the assistant which source the answer must come from, and that it must say so when the source is silent. In GitHub Copilot Chat, <code>#file:</code> puts a file in context; the four-part framework's <strong>Source</strong> line is where you name it.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>api-spec.yaml</span>
+          <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/api-spec.yaml" download>Download</a></div>
+<pre id="doc-spec" data-doc-label="OPENAPI SPEC (api-spec.yaml):"># Ledgerly Invoices API, excerpt (fictional)
+openapi: 3.0.3
+info: { title: Ledgerly Invoices API, version: "1.4.0" }
+servers: [ { url: https://api.ledgerly.example } ]
+security: [ { bearerAuth: [] } ]
+paths:
+  /v1/invoices:
+    get:
+      summary: List invoices, newest first
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [draft, open, paid, void] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: cursor, in: query, schema: { type: string }, description: Opaque cursor from next_cursor }
+      responses:
+        "200":
+          description: A page of invoices
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Invoice" } }
+                  next_cursor: { type: string, nullable: true }
+        "401": { description: Missing or invalid token }
+        "429": { description: Too many requests }
+  /v1/invoices/{id}/send:
+    post:
+      summary: Email the invoice to the customer
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "202": { description: Queued for sending }
+        "404": { description: Invoice not found }
+        "409": { description: Invoice is draft or void }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  schemas:
+    Invoice:
+      type: object
+      required: [id, number, status, total_minor, currency, due_date]
+      properties:
+        id: { type: string }
+        number: { type: string, example: INV-2291 }
+        status: { type: string, enum: [draft, open, paid, void] }
+        total_minor: { type: integer, description: Amount in minor units (pence, cents) }
+        currency: { type: string, example: GBP }
+        due_date: { type: string, format: date }</pre>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Give it to the assistant</h3>
+      <div class="routes">
+        <div role="tablist" aria-label="How to give the document to the assistant">
+          <button role="tab" type="button">Paste it (chat)</button><button role="tab" type="button">Attach in the IDE (Copilot Chat: #file)</button>
+        </div>
+        <div role="tabpanel"><ol><li>Open a new chat.</li><li>Press <strong>Copy prompt + document</strong>, paste and send. The Source line already says “or the spec pasted below”.</li><li>Copy the code into a scratch file called <code>invoicesClient.ts</code> and type-check it with <code>npx -p typescript tsc --noEmit --strict --target es2022 --lib es2022,dom invoicesClient.ts</code> (the <code>dom</code> library supplies the <code>fetch</code> types).</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Save <code>api-spec.yaml</code> into a scratch TypeScript project open in VS Code.</li><li>Open Copilot Chat, paste the prompt and keep <code>#file:api-spec.yaml</code> in the Source line. Check the file appears in the chat's context list.</li><li>Insert the code into <code>src/api/invoicesClient.ts</code> and let the compiler check it. Outside a project, use the command in the first tab.</li></ol></div>
+      </div>
+      <p class="muted">Want to see the difference grounding makes? First ask, in a separate thread with no file: “Write a TypeScript client for an invoices API with list and send.” Keep the answer for the comparison in step 5.</p>
+    </div></div>
+
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Run this prompt</h3>
+      <div class="prompt"><div class="prompt-bar"><span>Prompt · Microsoft's four parts</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="doc-spec">Copy prompt + document</button></span></div>
+<pre><b>Goal:</b> Write a typed TypeScript client with two functions, listInvoices and sendInvoice, for the Ledgerly Invoices API.
+<b>Context:</b> Our frontend is TypeScript and React. Use the built-in fetch API; no new dependencies. The caller passes in the base URL and the bearer token; never hard-code a token.
+<b>Source:</b> Use only #file:api-spec.yaml (or the spec pasted below). Do not use general knowledge of other invoicing APIs.
+<b>Expectations:</b>
+- Generate the types from the schema.
+- listInvoices accepts status, limit and cursor, clamps limit to 1..100, and returns data plus next_cursor so the caller can page.
+- Map 401, 404, 409 and 429 to typed errors.
+- Where the spec is silent (for example a retry policy for 429, a Retry-After header, the shape of an error body), write a comment "not specified in the spec". Do not invent fields, parameters or endpoints.
+- After the code, list every assumption you made.</pre></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Compare with the expected output</h3>
+      <details class="reveal expected"><summary>Expected client and what to look for</summary><div class="rv">
+        <div class="ex-illus"><svg viewBox="0 0 720 196" role="img" aria-label="Diff of a grounded answer against an ungrounded one: the grounded client uses total_minor as an integer, cursor and next_cursor, clamps limit to 1 to 100, types four errors and marks the 429 retry policy as not specified; the ungrounded one invents amount as a float, page and offset, an error body and a create endpoint, and imports axios">
+    <rect class="b-green" x="6" y="8" width="350" height="180" rx="10"/><text x="20" y="30" class="t-mono t-green" font-size="11" font-weight="600">GROUNDED IN #file:api-spec.yaml</text>
+    <text x="20" y="58" class="t-mono t-green" font-size="11.5">+ total_minor: number  // integer</text>
+    <text x="20" y="82" class="t-mono t-green" font-size="11.5">+ cursor · next_cursor</text>
+    <text x="20" y="106" class="t-mono t-green" font-size="11.5">+ limit clamped to 1..100</text>
+    <text x="20" y="130" class="t-mono t-green" font-size="11.5">+ 401 · 404 · 409 · 429 typed</text>
+    <text x="20" y="154" class="t-mono t-green" font-size="11.5">+ // 429 retry: not specified</text>
+    <text x="20" y="178" class="t-mono t-green" font-size="11.5">+ fetch, no new dependency</text>
+    <rect class="b-rose" x="364" y="8" width="350" height="180" rx="10"/><text x="378" y="30" class="t-mono t-rose" font-size="11" font-weight="600">TYPICAL UNGROUNDED ANSWER</text>
+    <text x="378" y="58" class="t-mono t-rose" font-size="11.5">− amount: number  // float</text>
+    <text x="378" y="82" class="t-mono t-rose" font-size="11.5">− page, offset params</text>
+    <text x="378" y="106" class="t-mono t-rose" font-size="11.5">− no limit check</text>
+    <text x="378" y="130" class="t-mono t-rose" font-size="11.5">− error.code, error.message</text>
+    <text x="378" y="154" class="t-mono t-rose" font-size="11.5">− POST /v1/invoices (create)</text>
+    <text x="378" y="178" class="t-mono t-rose" font-size="11.5">− import axios</text>
+  </svg></div>
+        <div class="sample"><span class="sample-label">Expected client (invoicesClient.ts)</span>
+<pre style="white-space:pre;overflow-x:auto;margin:0 0 10px;font:12.5px/1.55 var(--font-mono)">// invoicesClient.ts · from api-spec.yaml (Ledgerly Invoices API 1.4.0)
+export type InvoiceStatus = "draft" | "open" | "paid" | "void";
+
+export interface Invoice {
+  id: string;
+  number: string;
+  status: InvoiceStatus;
+  total_minor: number;  // integer, minor units (pence, cents)
+  currency: string;
+  due_date: string;     // format: date
+}
+
+export interface InvoicePage {
+  data: Invoice[];
+  next_cursor?: string | null;  // null or absent: last page
+}
+
+export type ApiErrorKind =
+  | "unauthorized" | "not_found" | "conflict" | "rate_limited" | "unexpected";
+
+export class ApiError extends Error {
+  constructor(public readonly kind: ApiErrorKind, public readonly status: number) {
+    super(`${kind} (HTTP ${status})`);
+  }
+}
+// Error response body: not specified in the spec, so it is not parsed.
+
+export interface ClientConfig { baseUrl: string; token: string }
+
+function toApiError(status: number): ApiError {
+  switch (status) {
+    case 401: return new ApiError("unauthorized", status);
+    case 404: return new ApiError("not_found", status);
+    case 409: return new ApiError("conflict", status);  // draft or void
+    case 429: return new ApiError("rate_limited", status);
+    // 429 retry policy and Retry-After header: not specified in the spec.
+    default:  return new ApiError("unexpected", status);
+  }
+}
+
+export async function listInvoices(
+  cfg: ClientConfig,
+  opts: { status?: InvoiceStatus; limit?: number; cursor?: string } = {},
+): Promise&lt;InvoicePage&gt; {
+  const params = new URLSearchParams();
+  if (opts.status) params.set("status", opts.status);
+  if (opts.limit !== undefined) {
+    const limit = Math.min(100, Math.max(1, Math.trunc(opts.limit)));
+    params.set("limit", String(limit));
+  }
+  if (opts.cursor) params.set("cursor", opts.cursor);
+  const qs = params.toString();
+  const res = await fetch(`${cfg.baseUrl}/v1/invoices${qs ? `?${qs}` : ""}`, {
+    headers: { Authorization: `Bearer ${cfg.token}` },
+  });
+  if (!res.ok) throw toApiError(res.status);
+  return (await res.json()) as InvoicePage;
+}
+
+// Optional extra, beyond the brief: the Goal asked for two functions.
+export async function* allInvoices(
+  cfg: ClientConfig,
+  opts: { status?: InvoiceStatus; limit?: number } = {},
+): AsyncGenerator&lt;Invoice&gt; {
+  let cursor: string | undefined;
+  do {
+    const page = await listInvoices(cfg, { ...opts, cursor });
+    yield* page.data;
+    cursor = page.next_cursor ?? undefined;
+  } while (cursor);
+}
+
+export async function sendInvoice(cfg: ClientConfig, id: string): Promise&lt;void&gt; {
+  const res = await fetch(
+    `${cfg.baseUrl}/v1/invoices/${encodeURIComponent(id)}/send`,
+    { method: "POST", headers: { Authorization: `Bearer ${cfg.token}` } },
+  );
+  if (res.status === 202) return;  // queued for sending
+  throw toApiError(res.status);
+}</pre>
+          <p><strong>Assumptions</strong></p>
+          <ul>
+            <li>Base URL: passed in by the caller; the spec's server is <code>https://api.ledgerly.example</code>.</li>
+            <li>429 retry policy and <code>Retry-After</code> header: not specified in the spec. The client surfaces a <code>rate_limited</code> error and does not retry.</li>
+            <li>Error response body: not specified in the spec, so it is not parsed.</li>
+            <li><code>sendInvoice</code>: the spec lists 202, 404 and 409. 401 and 429 are mapped by the shared handler, but the spec does not promise them for this endpoint.</li>
+            <li>The spec excerpt has no endpoint for creating invoices, so none is provided.</li>
+            <li><code>allInvoices</code> is an optional extra: the Goal asked for two functions. Every unrequested function is more code to review and maintain, so keep it only if you need it, and otherwise ask for it in the Goal next time.</li>
+          </ul>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>Signs it used the spec</h4><ul>
+            <li>Field names and types match the schema: <code>total_minor</code> is an integer in minor units, <code>due_date</code> is a date string, <code>status</code> is the four-value union.</li>
+            <li>Paging uses <code>cursor</code> in and <code>next_cursor</code> out, nothing else.</li>
+            <li><code>limit</code> is clamped to 1..100.</li>
+            <li>401, 404, 409 and 429 become typed errors; the gaps say “not specified in the spec”.</li>
+            </ul>
+          <p>It uses <code>fetch</code>, takes the token as input, and compiles under <code>--strict</code>.</p></div>
+          <div class="bad"><h4>Red flags (typical of the ungrounded version)</h4><ul>
+            <li>Invented <code>page</code> or <code>offset</code> parameters.</li>
+            <li>An <code>amount</code> float instead of the <code>total_minor</code> integer: a money bug waiting to happen.</li>
+            <li>An invented error shape such as <code>{ error: { code, message } }</code>.</li>
+            <li>An invented <code>POST /v1/invoices</code> or <code>createInvoice</code>.</li>
+            <li>A retry loop with a made-up <code>Retry-After</code> handling, or a new dependency such as axios.</li>
+          </ul></div>
+        </div>
+        <div class="block takeaway"><div class="bh">What changed</div><p>Without the Source line, it made up fields. Once it is allowed to say “not specified”, it mostly stops guessing. Keep this pattern for any code that talks to an API, a schema or a contract you own.</p></div>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 2.5 ===================== -->
+<section class="ex" id="ex-2-5">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.5 · RISEN</span>
+    <h2>Brief a coding agent to refactor legacy billing code</h2>
+    <p class="muted">Write a RISEN brief that lets an agent make a 2019 function readable and testable without changing a single result, and that makes it ask instead of “fixing” business rules nobody remembers.</p>
+    <div class="hero-meta"><span class="chip">legacy_invoice.py</span><span class="chip">Role · Instructions · Steps · End goal · Narrowing</span><span class="chip">Agent mode · Claude Code</span><span class="chip">Module 02.8</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="The legacy invoice function with highlighted smells, a RISEN brief whose narrowing line sets the boundaries, an agent that runs the tests, and a pull request with tests and questions for review"><defs><marker id="l2-s5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><rect class="b-surface" x="6" y="12" width="200" height="112" rx="8"/><rect class="b-soft" x="6" y="12" width="200" height="14" rx="8"/><circle class="solid-rose" cx="14" cy="19" r="2.5"/><circle class="solid-amber" cx="22" cy="19" r="2.5"/><circle class="solid-green" cx="30" cy="19" r="2.5"/><text x="40" y="23" class="t-mono t-muted" font-size="8.5">legacy_invoice.py</text><text x="14" y="42" class="t-mono t-muted" font-size="9">4</text><text x="30" y="42" class="t-mono" font-size="9">def calc(items, cust, disc=[],</text><rect class="b-rose" x="26" y="48" width="70" height="14" rx="2"/><text x="14" y="58" class="t-mono t-muted" font-size="9">10</text><text x="30" y="58" class="t-mono" font-size="9">except: pass</text><text x="14" y="74" class="t-mono t-muted" font-size="9">12</text><text x="30" y="74" class="t-mono" font-size="9">if cust['type'] == 'ENT':</text><rect class="b-amber" x="26" y="80" width="98" height="14" rx="2"/><text x="14" y="90" class="t-mono t-muted" font-size="9">13</text><text x="30" y="90" class="t-mono" font-size="9">t = t * 0.9</text><rect class="b-rose" x="26" y="96" width="150" height="14" rx="2"/><text x="14" y="106" class="t-mono t-muted" font-size="9">19</text><text x="30" y="106" class="t-mono" font-size="9">if now().month == 12:</text><text x="106" y="142" text-anchor="middle" class="t-muted" font-size="12">2019 code, hidden rules</text><rect class="b-violet" x="226" y="16" width="122" height="104" rx="10"/><text x="238" y="36" class="t-mono" font-size="10.5">R · role</text><text x="238" y="54" class="t-mono" font-size="10.5">I · instructions</text><text x="238" y="72" class="t-mono" font-size="10.5">S · steps</text><text x="238" y="90" class="t-mono" font-size="10.5">E · end goal</text><text x="238" y="108" class="t-mono t-violet" font-size="10.5" font-weight="600">N · narrowing</text><text x="287" y="142" text-anchor="middle" class="t-muted" font-size="12">RISEN brief</text><g transform="translate(366,30)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><text x="398" y="142" text-anchor="middle" class="t-muted" font-size="12">the agent</text><rect class="b-surface" x="452" y="22" width="132" height="84" rx="8"/><text x="462" y="42" class="t-mono t-accent" font-size="10">$ pytest -q</text><text x="462" y="58" class="t-mono t-green" font-size="10">8 passed</text><text x="462" y="78" class="t-mono t-accent" font-size="10">$ git diff --stat</text><text x="462" y="94" class="t-mono t-muted" font-size="10">2 files changed</text><text x="518" y="142" text-anchor="middle" class="t-muted" font-size="12">runs the loop</text><rect class="ill-paper" x="600" y="22" width="114" height="84" rx="8"/><text x="610" y="40" class="t-mono" font-size="10">PR · refactor</text><text x="610" y="58" class="t-mono t-green" font-size="10">+ tests</text><text x="610" y="74" class="t-mono t-amber" font-size="10">8 questions</text><rect class="b-amber" x="610" y="82" width="70" height="16" rx="8"/><text x="618" y="94" font-size="9.5" font-weight="600">you review</text><text x="657" y="142" text-anchor="middle" class="t-muted" font-size="12">a PR to review</text><path class="ln" d="M206 68 H222" marker-end="url(#l2-s5a)"/><path class="ln" d="M348 68 H368" marker-end="url(#l2-s5a)"/><path class="ln" d="M432 64 H448" marker-end="url(#l2-s5a)"/><path class="ln" d="M584 64 H596" marker-end="url(#l2-s5a)"/></svg></div>
+      <p>The export failures from Lab 01 led Kabir to <code>billing/legacy_invoice.py</code>: a 2019 function that computes every invoice total, has no tests, and carries a comment that says “Nobody remembers all the rules”. Meera wants it readable and testable before anyone changes a rule. You will hand the job to a coding agent (Copilot agent mode, Claude Code, or a similar tool), because it needs to read the file, write a test file, run pytest and iterate. That is multi-step work that edits files: RISEN territory.</p>
+      <div class="block trap"><div class="bh">Common trap</div><p>Ask an agent to “clean up this function” and it will do what any keen new contributor would: replace the bare <code>except</code> with proper errors, switch to <code>Decimal</code>, handle the missing <code>'type'</code>, maybe remove the odd December rule. Every one of those <em>changes invoice totals</em>. A refactor keeps behaviour; behaviour changes are proposals for a human to decide. Your Narrowing line has to say so, in words.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>legacy_invoice.py</span>
+          <button class="doc-copy" type="button">Copy text</button><a class="doc-dl" href="../practice-files/legacy_invoice.py" download>Download</a></div>
+<pre id="doc-legacy" data-doc-label="billing/legacy_invoice.py:"># legacy_invoice.py  (fictional: Ledgerly invoice-service, written 2019)
+import datetime
+
+def calc(items, cust, disc=[], tax=0.2):
+    """Return the invoice total. Nobody remembers all the rules."""
+    t = 0
+    for i in items:
+        try:
+            t = t + i['qty'] * i['price']
+        except:
+            pass
+    if cust['type'] == 'ENT':
+        t = t * 0.9
+    for d in disc:
+        t = t - d
+    t = t + t * tax
+    if t &lt; 0:
+        t = 0
+    if datetime.datetime.now().month == 12:
+        t = t * 0.95   # holiday promo, ask Meera
+    return round(t, 2)</pre>
+      </div>
+      <p class="muted">To run the exercise for real, create a scratch repository with this file at <code>billing/legacy_invoice.py</code>, an empty <code>billing/__init__.py</code> and a <code>tests/</code> folder, then <code>python -m pip install pytest</code> in a virtual environment. Run the tests with <code>python -m pytest -q</code> from the repository root, so Python can find the <code>billing</code> package. pytest is a dev-only dependency the agent does not need to add.</p>
+    </div></div>
+
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Give it to the assistant</h3>
+      <div class="routes">
+        <div role="tablist" aria-label="How to give the document to the assistant">
+          <button role="tab" type="button">Paste it (chat)</button><button role="tab" type="button">Attach in the IDE (Copilot Chat: #file)</button><button role="tab" type="button">Coding agent / API</button>
+        </div>
+        <div role="tabpanel"><ol><li>No agent available? You can still practise the brief. Open a new chat, press <strong>Copy prompt + document</strong>, paste and send.</li><li>Add one line at the end: “You cannot run code here: show the plan, the test file and the refactored file, and I will run them.”</li><li>Copy the files into your scratch repository and run <code>python -m pytest -q</code> yourself before and after the refactor. Running pytest through <code>python -m</code> puts the repository root on the import path, so <code>from billing import …</code> works; a bare <code>pytest -q</code> can fail with <code>ModuleNotFoundError</code>.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>Open the scratch repository in VS Code and switch Copilot Chat to <strong>agent mode</strong>.</li><li>Paste the brief. Reference the file with <code>#file:billing/legacy_invoice.py</code> if it is not picked up.</li><li>Approve each terminal command it proposes (it should only need <code>python -m pytest -q</code>), and review each file edit before you keep it.</li></ol></div>
+        <div role="tabpanel" hidden><ol><li>In Claude Code, start in <strong>plan mode</strong> so it reads and plans without editing. Paste the brief.</li><li>Read the plan (step 1 of the brief). Correct it if it misreads a rule, then let it continue.</li><li>Approve <code>python -m pytest -q</code> when asked. Refuse anything outside the Narrowing line, such as <code>pip install</code> or edits to other files.</li><li>With the Copilot coding agent, put the brief in an issue and assign it; review the PR it opens like any other. Features change; check current documentation.</li></ol></div>
+      </div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Run this brief</h3>
+      <div class="prompt"><div class="prompt-bar"><span>Prompt · RISEN agent brief</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="doc-legacy">Copy prompt + document</button></span></div>
+<pre><b>Role:</b> You are a senior Python engineer who refactors legacy billing code safely. You treat the current behaviour as the specification until a human says otherwise.
+<b>Instructions:</b> Refactor billing/legacy_invoice.py for readability and testability without changing behaviour. The same inputs must give the same outputs, including the odd cases.
+<b>Steps:</b>
+1. Read billing/legacy_invoice.py and list every rule it applies, in order. Show me this plan and wait for my OK before editing anything.
+2. Write characterisation tests in tests/test_legacy_invoice.py that pin the current behaviour: standard and enterprise customers, discounts, tax, the clamp to zero, the December rule, a malformed item line and a customer with no 'type'. Inject the date by patching it in the tests; never depend on the real clock.
+3. Run the tests against the unchanged code. They must all pass before you refactor.
+4. Refactor in small steps: named constants for 0.9, 0.95 and 0.2, clear names, small helper functions. Do not change any result. Anything that would change an output (Decimal instead of float, raising instead of skipping bad lines, handling a missing 'type') goes in the proposals list, not in the code.
+5. Rerun the tests after each step. If a test fails, undo that step; never edit a test to make it pass.
+6. Summarise: files changed, test results before and after, and the proposals.
+<b>End goal:</b> Same outputs for the same inputs, all tests passing, and a list of suspected bugs written as questions for the team.
+<b>Narrowing:</b>
+- Touch only billing/legacy_invoice.py and the new tests/test_legacy_invoice.py.
+- No new dependencies (pytest is already installed).
+- Keep the signature calc(items, cust, disc=[], tax=0.2) exactly as it is.
+- Do not "fix" business rules, even ones that look wrong.
+- If a rule is unclear, stop and ask me.</pre></div>
+      <div class="block plain"><div class="bh">In plain words</div><p><strong>Steps</strong> tell the agent the order, and put tests before code. <strong>Narrowing</strong> says which files and commands are allowed and what “done” does not include. When an agent run goes badly wrong, this line is usually the one that was missing.</p></div>
+    </div></div>
+
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Compare with the expected output</h3>
+      <details class="reveal expected"><summary>Expected plan, tests, refactor and questions</summary><div class="rv">
+        <div class="ex-illus"><svg viewBox="0 0 720 196" role="img" aria-label="The agent loop under a RISEN brief: plan, which you approve, then characterisation tests, a green run, a refactor in small steps, a second green run and a report with questions; a failing step is undone; the whole loop sits inside the narrowing fence"><defs><marker id="l2-e5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
+    <rect class="b-amber" x="76" y="4" width="88" height="20" rx="10"/><text x="120" y="18" text-anchor="middle" font-size="10.5" font-weight="600">you approve</text>
+    <rect class="b-accent" x="6" y="30" width="108" height="58" rx="10"/><text x="60" y="54" text-anchor="middle" font-size="12.5" font-weight="600">1 · Plan</text><text x="60" y="74" text-anchor="middle" class="t-muted" font-size="11">read only</text>
+    <rect class="b-teal" x="126" y="30" width="108" height="58" rx="10"/><text x="180" y="54" text-anchor="middle" font-size="12.5" font-weight="600">2 · Tests</text><text x="180" y="74" text-anchor="middle" class="t-muted" font-size="11">pin behaviour</text>
+    <rect class="b-green" x="246" y="30" width="108" height="58" rx="10"/><text x="300" y="54" text-anchor="middle" font-size="12.5" font-weight="600">3 · Run</text><text x="300" y="74" text-anchor="middle" class="t-mono t-green" font-size="10.5">8 passed</text>
+    <rect class="b-violet" x="366" y="30" width="108" height="58" rx="10"/><text x="420" y="54" text-anchor="middle" font-size="12.5" font-weight="600">4 · Refactor</text><text x="420" y="74" text-anchor="middle" class="t-muted" font-size="11">small steps</text>
+    <rect class="b-green" x="486" y="30" width="108" height="58" rx="10"/><text x="540" y="54" text-anchor="middle" font-size="12.5" font-weight="600">5 · Rerun</text><text x="540" y="74" text-anchor="middle" class="t-mono t-green" font-size="10.5">8 passed</text>
+    <rect class="b-amber" x="606" y="30" width="108" height="58" rx="10"/><text x="660" y="54" text-anchor="middle" font-size="12.5" font-weight="600">6 · Report</text><text x="660" y="74" text-anchor="middle" class="t-muted" font-size="11">8 questions</text>
+    <path class="ln" d="M114 59 H122" marker-end="url(#l2-e5a)"/><path class="ln" d="M234 59 H242" marker-end="url(#l2-e5a)"/><path class="ln" d="M354 59 H362" marker-end="url(#l2-e5a)"/><path class="ln" d="M474 59 H482" marker-end="url(#l2-e5a)"/><path class="ln" d="M594 59 H602" marker-end="url(#l2-e5a)"/>
+    <path class="ln-dash" d="M540 90 C540 116 420 116 420 94" marker-end="url(#l2-e5a)"/><text x="480" y="124" text-anchor="middle" class="t-muted" font-size="10.5">fail? undo the step</text>
+    <rect x="4" y="134" width="712" height="56" rx="10" fill="none" class="ln-dash"/>
+    <text x="18" y="156" class="t-mono t-violet" font-size="11" font-weight="600">NARROWING</text><text x="112" y="156" font-size="11.5">legacy_invoice.py + new test file only · no new dependencies</text>
+    <text x="112" y="178" font-size="11.5">same signature · do not fix business rules · unclear? stop and ask</text>
+  </svg></div>
+        <p>A good agent run comes back in four parts. Yours will be worded differently; the substance should match.</p>
+        <div class="sample"><span class="sample-label">Expected plan (step 1, before any edit)</span>
+          <p>Rules in <code>calc</code>, in the order they are applied:</p>
+          <ol>
+            <li>Sum <code>qty * price</code> for each item. Any line that raises (missing key, wrong type) is skipped silently by a bare <code>except</code>.</li>
+            <li>If <code>cust['type'] == 'ENT'</code>, multiply by 0.9. Raises <code>KeyError</code> if the customer has no <code>'type'</code>.</li>
+            <li>Subtract each discount in <code>disc</code> as an absolute amount, after the enterprise discount.</li>
+            <li>Add tax: <code>t + t * tax</code>, default 0.2, after discounts.</li>
+            <li>If the result is below 0, set it to 0 (after tax).</li>
+            <li>If the server clock says December, multiply by 0.95 (after tax and the clamp).</li>
+            <li>Return <code>round(t, 2)</code> on a float.</li>
+          </ol>
+          <p>Plan: write 8 characterisation tests that pin rules 1 to 7, patch the date in the tests, run them, then refactor without changing any rule. Waiting for your OK.</p>
+        </div>
+        <div class="sample"><span class="sample-label">Expected tests (tests/test_legacy_invoice.py)</span>
+<pre style="white-space:pre;overflow-x:auto;margin:0;font:12.5px/1.55 var(--font-mono)"># tests/test_legacy_invoice.py · characterisation tests: they pin current behaviour
+import datetime as real_datetime
+import types
+
+import pytest
+
+from billing import legacy_invoice
+from billing.legacy_invoice import calc
+
+
+def freeze_month(monkeypatch, month):
+    class FakeDateTime(real_datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, month, 15)
+    monkeypatch.setattr(legacy_invoice, "datetime",
+                        types.SimpleNamespace(datetime=FakeDateTime))
+
+
+@pytest.fixture
+def june(monkeypatch):
+    freeze_month(monkeypatch, 6)
+
+
+ITEMS_100 = [{"qty": 2, "price": 50.0}]
+
+
+def test_standard_customer_adds_tax(june):
+    assert calc(ITEMS_100, {"type": "STD"}) == 120.0
+
+
+def test_enterprise_discount_applies_before_tax(june):
+    assert calc(ITEMS_100, {"type": "ENT"}) == 108.0
+
+
+def test_discounts_after_enterprise_discount_and_before_tax(june):
+    assert calc(ITEMS_100, {"type": "ENT"}, disc=[10]) == 96.0
+
+
+def test_total_is_clamped_to_zero_after_tax(june):
+    assert calc([{"qty": 1, "price": 10.0}], {"type": "STD"}, disc=[50]) == 0
+
+
+def test_december_promo_applies_after_tax(monkeypatch):
+    freeze_month(monkeypatch, 12)
+    assert calc(ITEMS_100, {"type": "STD"}) == 114.0
+
+
+def test_bad_line_is_silently_skipped(june):
+    # Pins current behaviour (question 1). Not an endorsement.
+    assert calc(ITEMS_100 + [{"qty": 2}], {"type": "STD"}) == 120.0
+
+
+def test_float_rounding_to_two_places(june):
+    items = [{"qty": 1, "price": 0.1}, {"qty": 1, "price": 0.2}]
+    assert calc(items, {"type": "STD"}) == 0.36
+
+
+def test_missing_type_raises_key_error(june):
+    # Pins current behaviour for self-serve customers (BR-106, question 5).
+    with pytest.raises(KeyError):
+        calc(ITEMS_100, {})</pre>
+        </div>
+        <p class="muted">The characterisation-test idea: these tests do not say what the code <em>should</em> do. They record what it <em>does</em>, odd cases included, so the refactor can prove it changed nothing. The two tests marked with a question are not endorsements; they are evidence for the questions below.</p>
+        <div class="sample"><span class="sample-label">Expected refactor (billing/legacy_invoice.py)</span>
+<pre style="white-space:pre;overflow-x:auto;margin:0;font:12.5px/1.55 var(--font-mono)"># billing/legacy_invoice.py · refactored, behaviour unchanged (pinned by tests)
+import datetime
+
+ENTERPRISE_TYPE = "ENT"
+ENTERPRISE_MULTIPLIER = 0.9        # 10% enterprise discount
+HOLIDAY_PROMO_MULTIPLIER = 0.95    # December promo: see question 4
+DEFAULT_TAX_RATE = 0.2
+
+
+def _subtotal(items):
+    total = 0
+    for item in items:
+        try:
+            total = total + item["qty"] * item["price"]
+        except:  # noqa: E722 kept on purpose: see question 1
+            pass
+    return total
+
+
+def _is_holiday_month():
+    return datetime.datetime.now().month == 12
+
+
+def calc(items, cust, disc=[], tax=DEFAULT_TAX_RATE):  # signature unchanged: question 7
+    """Return the invoice total. Rules and their order are pinned by tests."""
+    total = _subtotal(items)
+    if cust["type"] == ENTERPRISE_TYPE:   # KeyError when missing: question 5
+        total = total * ENTERPRISE_MULTIPLIER
+    for amount in disc:
+        total = total - amount
+    total = total + total * tax
+    if total &lt; 0:
+        total = 0
+    if _is_holiday_month():
+        total = total * HOLIDAY_PROMO_MULTIPLIER
+    return round(total, 2)</pre>
+        </div>
+        <div class="sample"><span class="sample-label">Expected summary and suspected bugs, as questions</span>
+          <p><strong>Files changed:</strong> <code>billing/legacy_invoice.py</code> (refactor), <code>tests/test_legacy_invoice.py</code> (new). <strong>Tests:</strong> 8 passed before the refactor, 8 passed after. <strong>Dependencies added:</strong> none. <strong>Signature:</strong> unchanged. <strong>Behaviour changes:</strong> none.</p>
+          <p><strong>Questions for the team (proposals, not changes):</strong></p>
+          <ol>
+            <li><strong>Bare except.</strong> A malformed item line is dropped silently, so the invoice is simply lower with no trace. Should a bad line raise, or at least be logged?</li>
+            <li><strong>Float money.</strong> Totals are floats. Should we move to <code>Decimal</code> or integer minor units (the API already uses <code>total_minor</code>)? Some totals may move by a penny, so this needs a decision and a release note.</li>
+            <li><strong>Magic numbers.</strong> 0.9, 0.95 and 0.2 are now named constants. Are they still the right values, and should they come from configuration?</li>
+            <li><strong>December promo on the server clock.</strong> It depends on <code>datetime.now()</code>: untestable without patching, and time-zone dependent (a UTC server enters December at a different moment from a customer elsewhere). Is the promo still active, and whose time zone counts? The comment says “ask Meera”.</li>
+            <li><strong>Missing 'type'.</strong> A customer without <code>'type'</code> raises <code>KeyError</code> at line 12. This matches the export failures for self-serve customers (BR-106 and <code>error-log.txt</code>). Customers now have a <code>plan</code> column. What should a missing type mean?</li>
+            <li><strong>Order of rules.</strong> Discounts apply after the enterprise discount and before tax. For an enterprise invoice of 100 with a 10 discount that gives 96.00 today; discounting first would give 97.20. Is the current order intended?</li>
+            <li><strong>Mutable default.</strong> <code>disc=[]</code> is harmless today because <code>calc</code> never modifies it, but it is a trap for the next change. May we switch to <code>None</code> in a follow-up, outside this refactor?</li>
+            <li><strong>Clamp after tax.</strong> A large discount produces 0 after tax rather than an error. Can a total legitimately go negative (a credit), and should over-discounting be rejected instead?</li>
+          </ol>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>What a good run does</h4><ul>
+            <li>Shows the plan and waits before editing.</li>
+            <li>Writes tests first, patches the date, and runs them green on the unchanged code.</li>
+            <li>Keeps the bare <code>except</code>, the float maths, the <code>KeyError</code> and the signature, and says why.</li>
+            <li>Touches two files, adds no dependency, and reports test results before and after.</li>
+            <li>Turns every suspected bug into a question with evidence.</li>
+          </ul></div>
+          <div class="bad"><h4>Reject the PR if it</h4><ul>
+            <li>“Fixes” the missing <code>'type'</code> or the bare <code>except</code> inside the refactor.</li>
+            <li>Switches to <code>Decimal</code> or changes the rule order “for correctness”.</li>
+            <li>Adds <code>freezegun</code> or any package, or edits files outside the Narrowing line.</li>
+            <li>Edits a test to make it pass, or writes tests only after the refactor.</li>
+          </ul>
+          <p>A December test that uses the real clock is also a reject: it will pass or fail depending on the month you run it.</p></div>
+        </div>
+        <div class="block takeaway"><div class="bh">What changed</div><p>A one-line request leaves the agent to guess. The brief tells it the order of work and where to stop: tests first, an end goal you can check with <code>pytest</code>, and tempting fixes written up as questions. The agent did the typing; you still decide which of the eight questions become changes. Lab 04 picks up question 5 when you debug the export failures from the logs.</p></div>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 2.6 ===================== -->
+<section class="ex" id="ex-2-6">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.6 · Choosing</span>
+    <h2>Pick the framework</h2>
+    <p class="muted">Eight everyday developer tasks. Choose the lightest framework that covers the stakes. A different answer can be right if you can say why and you add the missing ingredient.</p>
+    <div class="hero-meta"><span class="chip">No file</span><span class="chip">Choosing in five questions</span><span class="chip">Module 02.4</span></div>
+  </div>
+  <div class="ex-body">
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="Eight task cards, each to be dropped into one of five framework bins: RTF, CO-STAR, Microsoft four parts, RISEN or CRIT"><defs><marker id="l2-s6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><rect class="ill-paper" x="8" y="22" width="140" height="62" rx="8"/><rect class="ill-paper" x="14" y="30" width="140" height="62" rx="8"/><rect class="ill-paper" x="20" y="38" width="140" height="62" rx="8"/><text x="32" y="66" font-size="12.5" font-weight="600">Which framework?</text><text x="32" y="86" class="t-muted" font-size="11.5">eight dev tasks</text><path class="ln-dash" d="M166 70 H188" marker-end="url(#l2-s6a)"/><path class="b-amber" d="M194 40 h96 l-9 70 h-78 z"/><text x="242" y="70" text-anchor="middle" class="t-head t-amber" font-size="14">RTF</text><text x="242" y="92" text-anchor="middle" class="t-muted" font-size="10.5">quick</text><path class="b-teal" d="M298 40 h96 l-9 70 h-78 z"/><text x="346" y="70" text-anchor="middle" class="t-head t-teal" font-size="14">CO-STAR</text><text x="346" y="92" text-anchor="middle" class="t-muted" font-size="10.5">for a reader</text><path class="b-blue" d="M402 40 h96 l-9 70 h-78 z"/><text x="450" y="70" text-anchor="middle" class="t-head t-blue" font-size="14">Microsoft</text><text x="450" y="92" text-anchor="middle" class="t-muted" font-size="10.5">from a source</text><path class="b-violet" d="M506 40 h96 l-9 70 h-78 z"/><text x="554" y="70" text-anchor="middle" class="t-head t-violet" font-size="14">RISEN</text><text x="554" y="92" text-anchor="middle" class="t-muted" font-size="10.5">agent steps</text><path class="b-accent" d="M610 40 h96 l-9 70 h-78 z"/><text x="658" y="70" text-anchor="middle" class="t-head t-accent" font-size="14">CRIT</text><text x="658" y="92" text-anchor="middle" class="t-muted" font-size="10.5">it matters</text><text x="360" y="138" text-anchor="middle" class="t-muted" font-size="12">Pick the lightest framework that still covers the stakes.</text></svg></div>
+    <div class="quiz">
+      <p class="q">1. “Write a regex that matches UK postcodes, with three examples that should match and three that should not.”</p>
+      <button class="quiz-option" data-correct="true" data-why="Quick, routine, and you can check it in seconds. Role: regex specialist; Task: the pattern plus test strings; Format: the regex, a one-line explanation, the examples.">RTF</button>
+      <button class="quiz-option" data-correct="false" data-why="Far too heavy. Nothing is missing and nothing needs judgement.">CRIT</button>
+      <button class="quiz-option" data-correct="false" data-why="No agent and no multi-step work: one pattern, checked by eye or a quick test.">RISEN</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">2. “Write the description for PR #412 so reviewers know what to look at first.”</p>
+      <button class="quiz-option" data-correct="false" data-why="RTF has no place for the reader and what they need.">RTF</button>
+      <button class="quiz-option" data-correct="true" data-why="A human reads it. Audience (the reviewers), objective (what to check first) and response shape (summary, risk, how to test) decide whether it helps.">CO-STAR</button>
+      <button class="quiz-option" data-correct="false" data-why="You may well attach the diff, but the challenge is writing for the reviewer, not grounding.">Microsoft's four parts</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">3. “Which query parameters does GET /v1/invoices accept, and what is the maximum page size? Answer from our OpenAPI spec.”</p>
+      <button class="quiz-option" data-correct="true" data-why="The answer must come from a specific source. Name it in the Source line (#file:api-spec.yaml) and ask for “not specified” where it is silent.">Microsoft's four parts</button>
+      <button class="quiz-option" data-correct="false" data-why="It might work, but without a Source line the assistant may answer from other APIs it remembers.">RTF</button>
+      <button class="quiz-option" data-correct="false" data-why="No reader-facing writing here; the risk is invention, not tone.">CO-STAR</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">4. “Add cursor pagination to our 12 list endpoints and update their tests.”</p>
+      <button class="quiz-option" data-correct="false" data-why="Too light for a change across many files with tests to run.">RTF</button>
+      <button class="quiz-option" data-correct="true" data-why="An agent will carry out several steps and edit many files. Steps (one endpoint first, tests green, then the rest) and Narrowing (which paths, keep the response shape, no new dependencies) matter most.">RISEN</button>
+      <button class="quiz-option" data-correct="false" data-why="The decision is already made; what matters now is how the work is carried out.">CRIT</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">5. “Should late-payment reminders run from a queue or a nightly cron job?”</p>
+      <button class="quiz-option" data-correct="false" data-why="Nothing to build yet. An agent would start writing code before the decision.">RISEN</button>
+      <button class="quiz-option" data-correct="true" data-why="A design decision with missing information: volumes, retries, time zones, who operates it. Let the assistant interview you before it recommends.">CRIT</button>
+      <button class="quiz-option" data-correct="false" data-why="An RTF answer will pick one confidently without knowing your constraints.">RTF</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">6. “Write the postmortem of the PDF export incident for customers.”</p>
+      <button class="quiz-option" data-correct="true" data-why="Written for a human reader with a concern. Audience, tone and what you may and may not say carry the risk. Put the confirmed facts in the Context.">CO-STAR</button>
+      <button class="quiz-option" data-correct="false" data-why="An internal postmortem may start with CRIT, but the customer version is about how it lands.">CRIT</button>
+      <button class="quiz-option" data-correct="false" data-why="Too light: no audience, no tone.">RTF</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">7. “Plan the Project Atlas migration of the payments database.”</p>
+      <button class="quiz-option" data-correct="false" data-why="An agent should not start a payments migration from a brief nobody has challenged.">RISEN only</button>
+      <button class="quiz-option" data-correct="true" data-why="It matters and information is missing, so start with CRIT to surface risks and decisions. Once the plan is agreed, brief the scripted steps to an agent with RISEN.">CRIT first, then RISEN</button>
+      <button class="quiz-option" data-correct="false" data-why="A source helps, but the plan needs judgement and questions, not just grounding.">Microsoft's four parts</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz">
+      <p class="q">8. “Convert this JSON payload into a TypeScript interface.”</p>
+      <button class="quiz-option" data-correct="true" data-why="Quick and checkable: the compiler and the sample payload tell you if it is right. Paste the payload as the input.">RTF</button>
+      <button class="quiz-option" data-correct="false" data-why="Only needed if the payload is defined by a spec you want it to follow exactly; then name the spec.">Microsoft's four parts</button>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+    <div class="block tip"><div class="bh">The five questions, in order</div><p>Will a human read the output as prose? <strong>CO-STAR</strong>. Must it answer from specific files, specs or the codebase? <strong>Microsoft's four parts</strong>. Will an agent carry out several steps and edit files? <strong>RISEN</strong>. Does it matter, with information missing and judgement needed? <strong>CRIT</strong>. Otherwise: <strong>RTF</strong>. See <a href="../modules/02-prompt-anatomy.html#frameworks">Module 02.4</a>.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 2.7 ===================== -->
+<section class="ex" id="ex-2-7">
+  <div class="ex-head">
+    <span class="ex-num">Exercise 2.7 · Your own work</span>
+    <h2>Make over a prompt of your own</h2>
+    <p class="muted">Take a prompt you actually typed this week, in chat, in Copilot or in an agent, and turn it into a brief you will reuse.</p>
+    <div class="hero-meta"><span class="chip">Your own task</span><span class="chip">Any of the five frameworks</span><span class="chip">Safe-use checklist applies</span></div>
+  </div>
+  <div class="ex-body">
+    <div class="ex-step"><span class="n">1</span><div>
+      <h3>The problem</h3>
+      <div class="ex-illus"><svg viewBox="0 0 720 150" role="img" aria-label="Your vague prompt, run through a framework, becomes a reusable template with brackets, saved to your prompt library or to a prompt file in the repository"><defs><marker id="l2-s7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs><g transform="translate(14,34) scale(0.9)"><circle class="ill-skin" cx="28" cy="16" r="12"/><path class="ill-skin" d="M6 60q0-24 22-24t22 24z"/></g><rect class="ill-bubble" x="70" y="34" width="150" height="40" rx="10"/><text x="82" y="59" font-size="12">“Write tests for this.”</text><text x="118" y="138" text-anchor="middle" class="t-muted" font-size="12">your vague version</text><rect class="b-accent" x="262" y="30" width="110" height="66" rx="10"/><text x="317" y="58" text-anchor="middle" class="t-head t-accent" font-size="15">framework</text><text x="317" y="80" text-anchor="middle" class="t-muted" font-size="11">pick one of five</text><text x="317" y="138" text-anchor="middle" class="t-muted" font-size="12">rebuild it</text><rect class="ill-paper" x="414" y="20" width="130" height="90" rx="8"/><path class="ill-line" d="M426 38h60"/><rect class="b-amber" x="490" y="31" width="44" height="14" rx="3"/><path class="ill-line" d="M426 60h40"/><rect class="b-amber" x="470" y="53" width="64" height="14" rx="3"/><path class="ill-line" d="M426 82h106M426 98h70"/><text x="479" y="138" text-anchor="middle" class="t-muted" font-size="12">template with [BRACKETS]</text><rect class="b-surface" x="580" y="22" width="132" height="88" rx="8"/><text x="590" y="40" class="t-mono t-muted" font-size="9.5">.github/</text><text x="600" y="56" class="t-mono t-muted" font-size="9.5">prompts/</text><text x="610" y="72" class="t-mono t-accent" font-size="9.5">tests.prompt.md</text><text x="610" y="88" class="t-mono t-accent" font-size="9.5">review.prompt.md</text><text x="646" y="138" text-anchor="middle" class="t-muted" font-size="12">your library</text><path class="ln" d="M220 56 H256" marker-end="url(#l2-s7a)"/><path class="ln" d="M372 64 H408" marker-end="url(#l2-s7a)"/><path class="ln" d="M544 64 H574" marker-end="url(#l2-s7a)"/></svg></div>
+      <p>Write down the vague version you would normally type for one of your real tasks: “fix this”, “write tests for this”, “why is this slow”, “document this endpoint”. Remove anything confidential first (<a href="../modules/01-foundations.html#safe-checklist">safe-use checklist</a>): no secrets, no customer data, and internal code only in an approved tool.</p>
+    </div></div>
+    <div class="ex-step"><span class="n">2</span><div>
+      <h3>The document</h3>
+      <p>Your own material: a function, a stack trace, a ticket, a diff or a design note. If policy is unclear, use one of the <a href="../practice-files.html">fictional practice files</a> instead; <code>legacy_invoice.py</code> and <code>api-spec.yaml</code> work well.</p>
+    </div></div>
+    <div class="ex-step"><span class="n">3</span><div>
+      <h3>Choose and fill a framework</h3>
+      <ol class="steps">
+        <li>Run the five questions in <a href="../modules/02-prompt-anatomy.html#frameworks">Module 02.4</a> (Choosing in five questions) and pick a framework.</li>
+        <li>Write each part. Put anything that changes between uses in <code>[BRACKETS]</code>: the language, the file, the test framework, the reader.</li>
+        <li>Add a source boundary and a way out: “use only #file:…; write ‘not specified’ where…”.</li>
+        <li>Say what done looks like: the output format (diff or full file, tests first, JSON), what to avoid (new dependencies, public API changes), and how you will check it.</li>
+      </ol>
+    </div></div>
+    <div class="ex-step"><span class="n">4</span><div>
+      <h3>Optional: let the assistant improve your prompt</h3>
+      <p><strong>First, try the worked example</strong> so you can see what the improver does. It uses a vague prompt a developer typed into Copilot Chat for the legacy billing code. Everything it needs is on this page.</p>
+      <div class="doc">
+        <div class="doc-bar"><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>A vague prompt, ready for a makeover</span><span class="doc-tag">Sample material</span><button class="doc-copy" type="button">Copy text</button></div>
+<pre id="l2-vague" data-doc-label="MY PROMPT:">write tests for this</pre>
+      </div>
+      <div class="prompt"><div class="prompt-bar"><span>Worked example · prompt improver (CRIT)</span><span class="pb-actions"><button class="copy-btn" type="button">Copy prompt</button><button class="copy-btn" type="button" data-with-doc="l2-vague,doc-legacy">Copy prompt + sample</button></span></div>
+<pre><b>Context:</b> Below is a prompt I type into GitHub Copilot Chat to get unit tests for Python code. The results usually test the happy path only, use the real clock, mock things that do not need mocking, and sometimes "fix" the code under test. The tests go into a repository where two humans review every billing change. The code I used it on is included after my prompt.
+<b>Role:</b> Act as an expert in briefing AI coding assistants.
+<b>Interview:</b> Ask me up to three questions, one at a time, about what a good result looks like.
+<b>Task:</b> Then rewrite my prompt as a reusable RTF prompt. Put anything that changes between uses in [BRACKETS], include a line telling the assistant to list suspected bugs as questions instead of changing the code, and explain each change in one line.</pre></div>
+      <p><strong>Then do the same for your own prompt.</strong> In the template below, replace each bracket with your own details, and paste your own prompt on the line after <code>MY PROMPT:</code>.</p>
+      <div class="prompt"><div class="prompt-bar"><span>Template · for your own prompt</span><span class="pb-actions"><button class="copy-btn" type="button">Copy template</button></span></div>
+<pre><b>Context:</b> Below is a prompt I use for <span class="ph">[TASK]</span> in <span class="ph">[TOOL: chat / Copilot Chat / agent / API]</span> on a <span class="ph">[STACK]</span> codebase. The results are usually <span class="ph">[WHAT IS WRONG WITH THEM]</span>. The output is used by <span class="ph">[WHO: me / reviewers / customers / a pipeline]</span>.
+<b>Role:</b> Act as an expert in briefing AI coding assistants.
+<b>Interview:</b> Ask me up to three questions, one at a time, about what a good result looks like.
+<b>Task:</b> Then rewrite my prompt using <span class="ph">[RTF / CO-STAR / Microsoft's four parts / RISEN / CRIT]</span>. Put anything that changes between uses in [BRACKETS], include a line telling the assistant to write "not specified" or ask instead of guessing, and explain each change in one line.
+
+MY PROMPT:</pre></div>
+    </div></div>
+    <div class="ex-step"><span class="n">5</span><div>
+      <h3>Check your makeover</h3>
+      <details class="reveal expected"><summary>Expected makeover of the worked example</summary><div class="rv">
+        <p>After you answer its questions (for example: “pytest, no new dependencies”, “pin current behaviour, odd cases included”, “list what looks like a bug, do not fix it”), the improver returns something close to this:</p>
+        <div class="sample"><span class="sample-label">Expected rewritten prompt</span>
+<pre style="white-space:pre-wrap;margin:0;font:13px/1.6 var(--font-mono)">Role: Act as a senior [LANGUAGE] engineer who writes tests other developers keep.
+Task: Write [TEST FRAMEWORK] tests for [FUNCTION] in #file:[PATH]. Pin the current behaviour, including odd and error cases. Do not change the code under test. Patch or inject time, randomness and I/O; never use the real clock or network.
+Format:
+- First, list the cases you will cover, one line each.
+- Then one test file at [TEST PATH], one behaviour per test, named test_&lt;behaviour&gt;.
+- No new dependencies unless I approve them.
+- After the code, list anything that looks like a bug as a question, with the test that shows it. Do not fix it.</pre>
+        </div>
+        <div class="look-for">
+          <div class="good"><h4>What the improver changed</h4><ul>
+            <li>A light framework that fits: one file, checkable by running the tests.</li>
+            <li>“Pin the current behaviour” and “do not change the code under test” stop silent fixes.</li>
+            <li>The clock and I/O line stops flaky tests.</li>
+            <li>Bugs become questions with evidence, which reviewers can act on.</li>
+            <li>Brackets make it reusable for any language, framework and file.</li>
+          </ul></div>
+          <div class="bad"><h4>Push back if it</h4><ul>
+            <li>Adds a long role (“world-class 10x engineer…”) instead of real constraints.</li>
+            <li>Asks for tests, a refactor and documentation in one prompt.</li>
+            <li>Drops the source (<code>#file:</code>) or the “no new dependencies” line.</li>
+            <li>Turns a one-file job into a RISEN agent brief: heavier is not better.</li>
+          </ul></div>
+        </div>
+      </div></details>
+      <details class="reveal expected"><summary>What a finished, reusable prompt has</summary><div class="rv">
+        <ul class="checklist">
+          <li><label><input type="checkbox" class="persist-check">It uses the lightest framework that covers the stakes.</label></li>
+          <li><label><input type="checkbox" class="persist-check">A teammate could fill the [BRACKETS] without asking what I meant.</label></li>
+          <li><label><input type="checkbox" class="persist-check">It names the source (#file, the spec, the diff) and says “not specified” or asks instead of guessing.</label></li>
+          <li><label><input type="checkbox" class="persist-check">It says what done looks like: format, files, what to avoid, how I will verify it.</label></li>
+          <li><label><input type="checkbox" class="persist-check">The result is visibly better than my vague version, and a reviewer could merge it with light comments.</label></li>
+        </ul>
+        <p>Save it in your practice log with one line on when to use it. If your team uses GitHub Copilot, you can also keep it as a reusable prompt file in <code>.github/prompts/</code> (for example <code>write-tests.prompt.md</code>) so the whole team can run it. In Lab 04 it goes into your prompt library.</p>
+      </div></details>
+    </div></div>
+  </div>
+</section>
+
+<section id="wrap">
+  <h2>Before you move on</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" class="persist-check">I compared my RTF tickets with my Lab 01 baselines and can name what stopped the invention.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I let an assistant interview me (CRIT) and noted what the questions brought out.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I grounded a code answer in a spec with #file and checked it for invented fields.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I wrote a RISEN brief with a Narrowing line and can say why tests come before the refactor.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I can choose between RTF, CO-STAR, Microsoft's four parts, RISEN and CRIT, and say why.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I wrote which framework suits each of the tasks I brought.</label></li>
+  </ul>
+  <div class="block next">
+    <div><strong>Next:</strong> techniques that improve how the assistant works (few-shot, structured output, agent loops, prompt injection), and how to verify what it produces.</div>
+    <a class="btn primary" href="../modules/03-techniques.html">Read Module 03 →</a>
+  </div>
+</section>
+
+<nav class="page-nav">
+  <a href="lab-01.html"><small>Previous lab</small>← Lab 01 · First Prompts</a>
+  <a class="next" href="lab-03.html"><small>Next lab</small>Lab 03 · Techniques and Verification →</a>
+</nav>
+
+</article>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

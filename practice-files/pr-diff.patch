@@ -1,0 +1,26 @@
+# PR #412 "Add invoice search" by kabir  (fictional)
+--- a/app/api/invoices.py
++++ b/app/api/invoices.py
+@@ -1,6 +1,7 @@
+ from fastapi import APIRouter, Depends
+ from app.db import get_conn
+ from app.auth import current_account
++import logging
+ 
+ router = APIRouter()
+ 
+@@ -40,3 +41,18 @@ def get_invoice(invoice_id: str, account=Depends(current_account)):
+     ...
++
++@router.get("/v1/invoices/search")
++def search_invoices(q: str, account=Depends(current_account)):
++    logging.info(f"search by {account.email} for {q}")
++    conn = get_conn()
++    rows = conn.execute(
++        f"SELECT id, number, status, total_minor FROM invoices "
++        f"WHERE account_id = '{account.id}' AND number LIKE '%{q}%'"
++    ).fetchall()
++    results = []
++    for r in rows:
++        results.append({"id": r[0], "number": r[1], "status": r[2], "total_minor": r[3]})
++    return {"data": results}

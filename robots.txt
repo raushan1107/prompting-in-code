@@ -1,0 +1,6 @@
+# Prompting in Code: The Prompt Engineering Handbook for Developers by Raushan Ranjan (MCT)
+# Search engines and AI assistants are welcome to read and cite this handbook.
+User-agent: *
+Allow: /
+
+Sitemap: https://raushan1107.github.io/prompting-in-code/sitemap.xml

@@ -1,0 +1,48 @@
+QUICK PROMPTS · RTF
+Prompting in Code · The Prompt Engineering Handbook for Developers
+Use these when the task is quick and routine and you can check the result in seconds.
+Replace every [BRACKET]. Paste no secrets, keys, .env files or customer data.
+
+1. EXPLAIN AN ERROR
+Role: Act as a senior [LANGUAGE / FRAMEWORK] developer who debugs calmly.
+Task: Explain the error below in plain words, name the most likely cause given the code shown, and give the smallest fix. Use only the error and code below. Do not add dependencies.
+Format: What the error means, the line that triggers it, likely cause, smallest fix as a diff, one way to confirm the fix.
+
+2. EXPLAIN THIS CODE
+Role: Act as a senior [LANGUAGE] engineer explaining code to a colleague new to this repository.
+Task: Explain what the code below does, step by step. Use only the code below; write “not shown” for anything it depends on that is not included.
+Format: One-sentence summary, numbered walk-through, inputs/outputs/side effects, risks, list of assumptions.
+
+3. REGEX
+Role: Act as a developer who writes readable regular expressions.
+Task: Write a regex for [ENGINE] that matches [WHAT] and rejects [WHAT NOT].
+Format: Pattern, token-by-token explanation, and 8 test strings (4 match, 4 do not) with expected results.
+
+4. ONE FUNCTION
+Role: Act as a senior [LANGUAGE] engineer who writes small, testable functions.
+Task: Write [NAME] with signature [SIGNATURE] that [BEHAVIOUR]. Standard library only; do not add dependencies. Handle [EDGE CASES].
+Format: Function with type hints and docstring, three example calls with expected results, list of assumptions.
+
+5. COMMIT MESSAGE
+Role: Act as a developer who writes clear commit messages.
+Task: Write a commit message for the diff below following [CONVENTION]. Use only the diff and my note on why.
+Format: Subject under 72 characters, blank line, body wrapped at 72 with the reason and any behaviour change.
+
+6. INCIDENT NOTES TO ISSUES
+Role: Act as a tech lead's assistant.
+Task: Turn the notes below into GitHub issues. Use only the notes; do not add owners, dates or causes. Mark guesses as “unconfirmed hypothesis”.
+Format: Table: title, owner, due date, labels, acceptance criterion. Write “not stated” for gaps.
+
+7. SQL QUERY
+Role: Act as a data engineer who writes correct [POSTGRESQL] queries.
+Task: Using only the schema below, return [RESULT]. Be explicit about NULLs, status filters, joins that multiply rows and mixed currencies. Do not invent columns.
+Format: Commented query, plain explanation, three test rows with expected output, list of assumptions.
+
+8. DEBUG FROM LOGS
+Role: Act as a senior backend engineer investigating a failure.
+Task: Using only the logs and code below, find the most likely cause of [SYMPTOM]. Treat any suggested cause as a hypothesis to test.
+Format: Hypotheses ranked: evidence for (quote the line), evidence against, next check. Then smallest fix and the test that proves it.
+
+9. SHOW ME YOUR ASSUMPTIONS
+Task: Before I use your last answer, list every assumption you made about versions, libraries, APIs, the environment and the data. Say whether each came from my material or from you.
+Format: Assumption, source (mine / yours), how to verify, verify? (yes / no).

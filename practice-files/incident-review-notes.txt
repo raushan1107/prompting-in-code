@@ -1,0 +1,14 @@
+LEDGERLY PAYMENTS TEAM — INCIDENT REVIEW NOTES (fictional)
+Date: 6 February
+People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (security)
+
+- invoice PDF export failing for about 3% of jobs since Tuesday's deploy (v2.14.0)
+- Kabir thinks the new PDF font library may be leaking memory; not confirmed
+- Fatima rolled the export worker back to v2.13.2 on 5 Feb; errors dropped but not to zero
+- decision: freeze deploys to invoice-service until the root cause is found
+- Meera to update the status page by 7 Feb
+- Kabir to add memory profiling to the export worker, date not agreed
+- Fatima to chase PayRail support again about the webhook delay by 8 Feb
+- John said the dependency audit is "almost done" but gave no date
+- open: do we need to notify enterprise customers under the SLA? Meera will check with legal
+- next review: maybe 13 Feb, check calendars

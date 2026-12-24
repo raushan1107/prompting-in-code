@@ -1,0 +1,38 @@
+GITHUB COPILOT CHAT PROMPTS · SLASH COMMANDS AND CONTEXT
+Prompting in Code · The Prompt Engineering Handbook for Developers
+Use these in Copilot Chat in your IDE. A slash command sets the job; your extra words set the rules.
+#file, #selection and #codebase decide what Copilot reads. Features change; check current documentation.
+
+1. EXPLAIN THE SELECTION
+/explain #selection
+Explain this for a developer new to the repository. Walk through it step by step, list inputs, outputs and side effects, and point out anything risky. If it depends on code not in the selection, say “not shown” rather than guess.
+
+2. FIX WITH THE SMALLEST CHANGE
+/fix #selection
+The error is: [PASTE ERROR]. Give the smallest fix that keeps the public signature. Do not add dependencies. Explain the cause in two lines and show how to confirm the fix with a test.
+
+3. TESTS YOU WOULD KEEP
+/tests #selection
+Use [pytest / Jest / JUnit] and our existing fixtures in #file:[TEST HELPERS PATH]. Test current behaviour, one behaviour per test, descriptive names. Freeze time and inject I/O. Where behaviour looks like a bug, test what the code does now and add a comment “QUESTION: intended?”. No new dependencies.
+
+4. DOCUMENT A FUNCTION
+/doc #selection
+Write a docstring in [STYLE, e.g. Google / NumPy / JSDoc]. Describe parameters, return value, errors raised and one example. Use only what the code does; do not describe behaviour it does not have.
+
+5. TYPED CLIENT FROM THE SPEC (MICROSOFT FOUR PARTS)
+Goal: Write typed [TypeScript] functions [NAMES] for the endpoints in the spec.
+Context: Frontend in [FRAMEWORK], built-in fetch, no new dependencies.
+Source: #file:[SPEC FILE] only.
+Expectations: Exact field names and types from the schema, pagination as the spec defines it, documented status codes mapped to typed errors. Where the spec is silent, add a comment “not specified in the spec”. Do not invent endpoints or fields.
+
+6. WHERE DOES THIS CHANGE GO
+#codebase I need to [CHANGE]. Show how a request flows through the relevant modules, with file paths. Tell me which files I would change, which tests cover them, and which conventions to follow. Mark anything you inferred rather than read.
+
+7. ANSWER FROM OUR STANDARDS
+#file:[STANDARDS FILE] Using only this file, answer: [QUESTION]. Give a direct answer, then the clause numbers and exact wording that support it. If the file is silent, write “not stated” and say who to ask.
+
+8. REVIEW BEFORE I COMMIT
+#file:[PATH] (or #selection) Review this change as a senior reviewer. Correctness, security and personal data in logs first; style nits last. Table: severity, file and line, why it matters, fix. End with whether you would approve it.
+
+9. SAVE A TEAM PROMPT FILE
+Save any prompt above as .github/prompts/[NAME].prompt.md so the whole team can reuse it. Put repository-wide rules (test command, style, things never to do) in .github/copilot-instructions.md instead of repeating them in every prompt.

@@ -1,0 +1,23 @@
+# invoice-service logs, 3 to 5 February (fictional, trimmed)
+2026-02-03T09:55:02Z INFO  signup-service v1.8.0 deployed: self-serve plans (build 3312)
+2026-02-03T10:02:11Z INFO  invoice-service v2.14.0 deployed: new PDF font library (build 8841)
+2026-02-03T10:15:42Z ERROR export_worker job=exp-50311 customer=ss_10442
+Traceback (most recent call last):
+  File "/app/export/worker.py", line 88, in run_job
+    total = calc(invoice.items, invoice.customer, invoice.discounts)
+  File "/app/billing/legacy_invoice.py", line 12, in calc
+    if cust['type'] == 'ENT':
+KeyError: 'type'
+2026-02-03T10:15:42Z WARN  export_worker job=exp-50311 retry 1/3
+2026-02-03T10:16:02Z WARN  export_worker job=exp-50311 failed after 3 retries
+2026-02-03T10:20:17Z INFO  export_worker job=exp-50320 customer=std_04102 ok 402ms
+2026-02-03T11:30:05Z WARN  export_worker rss=1.62GB (threshold 1.5GB)
+2026-02-03T11:30:09Z INFO  export_worker job=exp-50377 customer=ent_00213 ok 412ms
+2026-02-04T09:12:55Z ERROR export_worker job=exp-51020 customer=ss_10519 KeyError: 'type' (legacy_invoice.py:12)
+2026-02-04T09:31:40Z INFO  export_worker job=exp-51051 customer=std_04388 ok 395ms
+2026-02-04T09:40:13Z ERROR export_worker job=exp-51066 customer=ss_10533 KeyError: 'type' (legacy_invoice.py:12)
+2026-02-05T08:00:00Z INFO  export_worker rolled back to v2.13.2 (Fatima)
+2026-02-05T08:47:31Z ERROR export_worker job=exp-51410 customer=ss_10601 KeyError: 'type' (legacy_invoice.py:12)
+2026-02-05T09:05:02Z INFO  export_worker job=exp-51422 customer=std_04410 ok 388ms
+2026-02-05T14:22:47Z WARN  export_worker rss=1.58GB (threshold 1.5GB)
+2026-02-05T14:22:50Z INFO  export_worker job=exp-51698 customer=ent_00187 ok 455ms

@@ -1,0 +1,10 @@
+# git log --oneline v2.14.1..v2.15.0  (fictional, invoice-service)
+a91f2c3 fix(billing): handle customers without type in calc() (BR-106)
+7c02e1d feat(export): payments CSV export (BR-107)
+e44b190 chore(ci): bump runner image to ubuntu-24.04
+3b8d7aa perf(api): restore list cache hit rate, key by account not locale (BR-105)
+d1f0e62 refactor(billing): extract discount rules, no behaviour change
+59ac2b4 feat!(export): CSV dates now ISO 8601 (YYYY-MM-DD) instead of DD/MM/YYYY
+0be7d93 fix(ui): stop rendering secret API key in integrations page source (BR-104)
+c3d5a18 test(billing): add regression tests for enterprise discount
+8f6e2b1 docs(api): clarify webhook delivery is at-least-once (BR-109)

@@ -1,0 +1,47 @@
+AGENT BRIEFS · RISEN
+Prompting in Code · The Prompt Engineering Handbook for Developers
+Use these when a coding agent (Copilot agent mode or coding agent, Claude Code, Cursor agent) will carry out several steps and edit files.
+Role · Instructions · Steps · End goal · Narrowing. The Narrowing line is your guardrail: never skip it.
+Never give an agent production credentials. Review every command it proposes and every line of the diff.
+
+1. REFACTOR LEGACY CODE SAFELY
+Role: Act as a senior [LANGUAGE] engineer who refactors legacy code without changing behaviour.
+Instructions: Refactor [FILE] for readability and testability. Behaviour must stay exactly the same.
+Steps: 1 Write characterisation tests for current behaviour (inject the date and I/O). 2 Run them. 3 Refactor in small steps. 4 Rerun tests after each step. 5 Summarise changes and list suspected bugs as questions.
+End goal: Same outputs for the same inputs, all tests pass, a list of questions for the owner.
+Narrowing: Touch only [FILE] and [TEST FILE]. No new dependencies. Keep the public signature. Do not “fix” business rules. Stop and ask if a rule is unclear.
+
+2. ADD A FEATURE ACROSS FILES
+Role: Act as a senior [LANGUAGE] engineer working in this repository.
+Instructions: Implement [FEATURE] as described in [ISSUE / SPEC].
+Steps: 1 Read [PATHS] and propose a plan; wait for approval. 2 Write failing tests for the acceptance criteria. 3 Implement the smallest change that passes. 4 Run [TEST COMMAND] and [LINT COMMAND]. 5 Summarise the diff and the commands you ran.
+End goal: [ACCEPTANCE CRITERIA] met; tests and lint pass; diff ready for review.
+Narrowing: Touch only [PATHS]. No new dependencies. Public APIs unchanged. No changes to migrations or CI. Ask before any command that writes outside the repository.
+
+3. WRITE A TEST SUITE
+Role: Act as a test engineer working in this repository.
+Instructions: Raise test coverage for [MODULE] to protect the behaviour in [SPEC].
+Steps: 1 List untested behaviours. 2 Propose cases; wait for approval. 3 Write tests with our framework and fixtures. 4 Run [TEST COMMAND] and report coverage of changed lines.
+End goal: Every listed behaviour has a passing test; no flaky tests; production code unchanged.
+Narrowing: Touch only [TEST PATHS]. No new dependencies. If a test reveals a bug, mark it as an expected failure and tell me; do not fix production code.
+
+4. RENAME ACROSS THE CODEBASE
+Role: Act as a careful engineer doing a mechanical change.
+Instructions: Rename [OLD NAME] to [NEW NAME] across the repository.
+Steps: 1 Search and list every occurrence, including strings, docs and config. 2 Propose which to change and which to leave (public API, stored data, external contracts). 3 Change the approved ones. 4 Run [TEST COMMAND]. 5 Report the list of files changed and anything left as is.
+End goal: Tests pass, no remaining references except those agreed, a PR-ready summary.
+Narrowing: Do not change database columns, API field names or serialised formats unless listed. No other refactoring.
+
+5. DEPENDENCY UPGRADE
+Role: Act as a maintainer upgrading [PACKAGE] from [OLD VERSION] to [NEW VERSION].
+Instructions: Upgrade and fix only what the upgrade breaks.
+Steps: 1 Read the changelog I pasted (or the official one) and list breaking changes that affect us, with file paths. 2 Update the lock file. 3 Fix breakages. 4 Run [TEST COMMAND]. 5 Summarise.
+End goal: Tests pass on the new version, a list of behaviour changes for reviewers.
+Narrowing: Upgrade only [PACKAGE]. Add no other dependencies. Confirm every package name and version exists on the registry; do not guess.
+
+6. MIGRATION SCRIPT
+Role: Act as a database engineer.
+Instructions: Write a migration that [CHANGE] on [TABLE].
+Steps: 1 Read [SCHEMA FILE] and existing migrations. 2 Write the forward and backward migration. 3 Write a test that applies and reverses it on a fixture database. 4 Estimate lock time for [ROW COUNT] rows.
+End goal: Reversible migration, passing test, a note on locking and run time.
+Narrowing: Never connect to a shared or production database. Touch only [MIGRATIONS PATH] and tests. No data deletion without asking.

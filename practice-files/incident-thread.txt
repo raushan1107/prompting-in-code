@@ -1,0 +1,31 @@
+EMAIL THREAD — PAYRAIL WEBHOOK DELAYS (fictional)
+
+[1] From: Fatima Khan (SRE, Ledgerly)   To: support@payrail.example
+Date: 22 January, 09:14
+Subject: Webhook deliveries delayed, case PR-48213
+Since 20 January, payment.succeeded webhooks have arrived 4 to 11 minutes late,
+against the 30-second delivery target in your integration guide. 1,240 events
+affected so far. Customers see invoices as unpaid after they have paid.
+Request IDs attached.
+
+[2] From: Dev Patel (PayRail Support)
+Date: 23 January, 16:02
+Thanks Fatima. Engineering has found a queue backlog in our EU region. We expect
+a fix by 30 January. In the meantime you can poll GET /v2/payments/{id} for status.
+
+[3] From: Fatima Khan
+Date: 31 January, 10:20
+The fix date has passed and delays continue (median 6 minutes yesterday). Polling
+now hits your rate limit: we get HTTP 429 above 100 requests per minute on our plan.
+Can you confirm a new date and raise our limit temporarily?
+
+[4] From: Dev Patel (PayRail Support)
+Date: 2 February, 11:45
+Apologies. The fix is now targeted for the week of 10 February. I have asked our
+account team about a temporary limit increase; no decision yet.
+
+[5] From: Meera Iyer (Engineering Manager, Ledgerly)   Internal, to Fatima only
+Date: 5 February, 08:30
+Three enterprise customers are asking about this. Our PayRail contract has a 99.9%
+monthly uptime SLA, but I am not sure it covers webhook latency. Please check
+before anyone mentions service credits.

@@ -1,0 +1,17 @@
+date,endpoint,requests,p50_ms,p95_ms,error_rate_pct,cache_hit_pct,release
+2026-02-02,GET /v1/invoices,41200,62,180,0.1,92,v2.13.2
+2026-02-02,GET /v1/invoices/{id},88300,35,95,0.1,95,v2.13.2
+2026-02-02,POST /v1/webhooks/payrail,6100,240,9800,0.4,n/a,v2.13.2
+2026-02-03,GET /v1/invoices,40900,64,190,0.1,91,v2.14.0
+2026-02-03,GET /v1/invoices/{id},87900,36,97,0.1,95,v2.14.0
+2026-02-03,POST /v1/webhooks/payrail,6050,250,10100,0.5,n/a,v2.14.0
+2026-02-04,GET /v1/invoices,41500,410,1420,0.3,31,v2.14.1
+2026-02-04,GET /v1/invoices/{id},88800,37,99,0.1,94,v2.14.1
+2026-02-04,POST /v1/webhooks/payrail,6200,245,9900,0.4,n/a,v2.14.1
+2026-02-05,GET /v1/invoices,40700,395,1380,0.3,33,v2.14.1
+2026-02-05,GET /v1/invoices/{id},88100,36,98,0.1,95,v2.14.1
+2026-02-05,POST /v1/webhooks/payrail,6150,255,10300,0.5,n/a,v2.14.1
+2026-02-06,GET /v1/invoices,41100,405,1450,0.3,30,v2.14.1
+2026-02-06,GET /v1/invoices/{id},88500,35,96,0.1,95,v2.14.1
+2026-02-06,POST /v1/webhooks/payrail,6080,248,10050,0.4,n/a,v2.14.1
+# release notes: v2.14.1 (4 Feb) "list cache key now includes user locale"
