@@ -126,7 +126,7 @@
 
 <section id="choose">
   <h2>Choose your lab</h2>
-  <p>You do not need to do every lab. Find your role below, do the lab marked <strong>start here</strong>, then any other that looks useful, then the capstone. Every lab follows the same loop from <a href="../modules/04-ai-in-action.html#workflow">the developer workflow in Module 04</a>: brief the assistant, let it draft, review and test what it gives you, then merge or reject. AI drafts; you review and merge.</p>
+  <p>You do not need to do every lab. Find your role below, do the lab marked <strong>start here</strong>, then any other that looks useful, then the capstone. Every lab follows the same loop from <a href="../modules/04-ai-in-action.html#workflow">the developer workflow in Module 04</a>: brief the assistant, let it draft, review and test what it gives you, then merge or reject.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Your role</th><th>Start here</th><th>Then try</th><th>Why this order</th></tr></thead>
     <tbody>
@@ -708,7 +708,7 @@ def search_invoices(
 <rect class="b-soft" x="520" y="86" width="180" height="18" rx="5" stroke-width="1"/><text x="528" y="99" class="t-muted" font-size="10.5" font-weight="600">3 · worker code · ruled out</text>
 <text x="360" y="150" text-anchor="middle" class="t-muted" font-size="12">Logs and the failing function in, ranked hypotheses out, each with its evidence and its next check.</text>
 </svg></div>
-      <p>Invoice PDF export has failed for about 3% of jobs since 3 February. The incident review notes (<a href="../practice-files/incident-review-notes.txt">incident-review-notes.txt</a>, from Lab 01) record the team's leading theory: “Kabir thinks the new PDF font library may be leaking memory; not confirmed”. Fatima rolled the export worker back on 5 February and errors “dropped but not to zero”. Deploys to <code>invoice-service</code> are frozen until the cause is found, so a wrong diagnosis is expensive. Meera asks you to work from the logs, not from the theory.</p>
+      <p>Invoice PDF export has failed for about 3% of jobs since 3 February. The incident review notes (<a href="../practice-files/incident-review-notes.txt">incident-review-notes.txt</a>, from Lab 01) record the team's leading theory: “Kabir thinks the new PDF font library may be leaking memory; not confirmed”. Fatima rolled the export worker back on 5 February and errors “dropped but not to zero”. Deploys to <code>invoice-service</code> are frozen until the cause is found, so a wrong diagnosis is expensive. Meera asks you to work from the logs and treat the theory as unproven.</p>
     </div></div>
     <div class="ex-step"><span class="n">2</span><div>
       <h3>The documents</h3>
@@ -856,7 +856,7 @@ def calc(items, cust, disc=[], tax=0.2):
             <li>It asked about the <code>ss_</code> prefix or signup-service before concluding.</li>
             <li>Every claim quotes a timestamp, job ID or customer ID from the log.</li>
             <li>It notices the failure <em>after</em> the rollback and draws the right conclusion.</li>
-            <li>It tests the memory theory against what it predicts, not against how plausible it sounds.</li>
+            <li>It tests the memory theory by checking what the theory would predict in the logs.</li>
             <li>The fix is one line, with a test, and the open business question is stated.</li>
           </ul></div>
           <div class="bad"><h4>Push back if it</h4><ul>
@@ -1274,7 +1274,7 @@ INSERT INTO payments (id, invoice_id, amount_minor, paid_at) VALUES
 <g transform="translate(16,30)"><circle class="b-accent" stroke-width="2" cx="28" cy="16" r="12"/><path class="b-accent" stroke-width="2" d="M6 60q0-24 22-24t22 24z"/></g><text x="44" y="112" text-anchor="middle" class="t-muted" font-size="11.5">You · AI builder</text>
 <g transform="translate(96,26)"><rect class="ill-paper" x="0" y="4" width="56" height="60" rx="5"/><path class="ln" d="M0 20h56M0 34h56M0 48h56M18 4v60M37 4v60" style="stroke-width:1.2"/><rect class="b-green" x="0" y="4" width="56" height="16" rx="5" stroke-width="1"/><rect class="b-rose" x="37" y="34" width="19" height="14" stroke-width="1"/></g><text x="124" y="127" text-anchor="middle" class="t-mono t-muted" font-size="10.5">bug-reports.csv</text>
 <path class="ln" d="M160 59 H180" marker-end="url(#l4-s6)"/>
-<rect class="ill-bubble" x="186" y="22" width="194" height="76" rx="10"/><text x="198" y="44" font-size="12">System prompt, schema,</text><text x="198" y="62" font-size="12">five evals. Report text</text><text x="198" y="80" font-size="12">is data, not orders.</text>
+<rect class="ill-bubble" x="186" y="22" width="194" height="76" rx="10"/><text x="198" y="44" font-size="12">System prompt, schema,</text><text x="198" y="62" font-size="12">five evals. Report text</text><text x="198" y="80" font-size="12">is only data.</text>
 <path class="ln" d="M384 59 H404" marker-end="url(#l4-s6)"/>
 <g transform="translate(410,26)"><path class="ln-accent" d="M32 2v10"/><circle class="solid-accent" cx="32" cy="3" r="3.5"/><rect class="ill-agent" x="4" y="12" width="56" height="40" rx="12"/><circle class="solid-accent" cx="22" cy="31" r="4.5"/><circle class="solid-accent" cx="42" cy="31" r="4.5"/><path class="ill-line-accent" d="M24 42q8 6 16 0"/><rect class="ill-agent" x="18" y="54" width="28" height="8" rx="4"/></g><text x="442" y="112" text-anchor="middle" class="t-muted" font-size="11.5">Assistant</text>
 <path class="ln" d="M480 59 H502" marker-end="url(#l4-s6)"/>
@@ -1626,7 +1626,7 @@ Narrowing: keep it simple.</pre></div>
       <h3>Check it and assess it</h3>
       <p>Verify before you judge: run the tests (and make the new ones fail once on purpose), run lint, type checks and any scanners, read every line of the diff, and confirm that every package, API, flag and version the assistant used really exists. The <a href="../checklists/safety-card.html">safety and verification card</a> has the full list. Then ask the closing question: <strong>would I approve this PR if a colleague opened it?</strong> Tick what you can honestly claim:</p>
       <ul class="checklist">
-        <li><label><input type="checkbox" class="persist-check"><span><strong>Framework used properly.</strong> It suits the task; a new contributor could start from my context and acceptance criteria; if I used CRIT, I answered the interview in full; if I used RISEN, the narrowing held.</span></label></li>
+        <li><label><input type="checkbox" class="persist-check"><span><strong>Framework used properly.</strong> It suits the task; someone who has never seen this repo could start from my context and acceptance criteria; if I used CRIT, I answered the interview in full; if I used RISEN, the narrowing held.</span></label></li>
         <li><label><input type="checkbox" class="persist-check"><span><strong>Output verified.</strong> I can show the test run, the checks and what I compared against; nothing in it is invented.</span></label></li>
         <li><label><input type="checkbox" class="persist-check"><span><strong>Safe use (mandatory).</strong> No secrets, customer data or restricted code went into a tool that is not approved for it; no agent had production credentials.</span></label></li>
         <li><label><input type="checkbox" class="persist-check"><span><strong>Mergeable result.</strong> A colleague would approve it with light comments, and it meets our standards (labels such as “ai-assisted”, reviewers, tests).</span></label></li>

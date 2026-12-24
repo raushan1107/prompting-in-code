@@ -222,7 +222,7 @@
 <li class="tn-leaf" id="c-genai"><details>
   <summary><span class="tn-plus" aria-hidden="true"></span><span class="tn-dot"></span><span class="tn-name">Generative AI</span><span class="tn-hint">a branch that creates</span></summary>
   <div class="tn-card">
-    <p class="tn-what">The branch of deep learning that builds models which create new content (text, code, images, audio) from patterns learnt in very large amounts of existing content. A field of study and engineering, not a single product.</p>
+    <p class="tn-what">The branch of deep learning that builds models which create new content (text, code, images, audio) from patterns learnt in very large amounts of existing content. The term covers a whole field of study and engineering.</p>
     <div class="tn-rows"><div class="tn-row use"><b>Use it when</b>Talking about the whole area: its models, its tools and the kinds of output they make.</div><div class="tn-row avoid"><b>Watch out</b>Saying “the AI wrote it”. A specific tool wrote it, using a specific model, from a specific prompt.</div></div>
     
     <div class="tn-links"><a class="tn-link" href="modules/01-foundations.html#genai">Module 01 · Field, model, application →</a><a class="tn-link" href="glossary.html#g-generative-ai">Glossary →</a></div>
@@ -249,7 +249,7 @@
 <li class="tn-leaf" id="c-journey"><details>
   <summary><span class="tn-plus" aria-hidden="true"></span><span class="tn-dot"></span><span class="tn-name">From AI to agents, and the AGI horizon</span><span class="tn-hint">why communication must mature</span></summary>
   <div class="tn-card">
-    <p class="tn-what">Rules → machine learning → deep learning → generative AI → assistants → agents that act. AGI (broad, human-level ability) is a debated horizon, not a product you can use today. Each step made the tools more capable and our instructions more important.</p>
+    <p class="tn-what">Rules → machine learning → deep learning → generative AI → assistants → agents that act. AGI (broad, human-level ability) is still a debated horizon that no product you can use today delivers. Each step made the tools more capable and our instructions more important.</p>
     <div class="tn-rows"><div class="tn-row use"><b>Use it when</b>Explaining why prompting moved from a curiosity to a prerequisite: the more a tool can do, the more a vague instruction costs.</div><div class="tn-row avoid"><b>Watch out</b>Planning around AGI claims, or assuming a stronger model removes the need for a clear spec.</div></div>
     <div class="tn-cues"><b>Say it like this</b><span>“Before you write code, restate the task, the constraints and what done looks like.”</span></div>
     <div class="tn-links"><a class="tn-link" href="modules/01-foundations.html#journey">Module 01 · The journey from AI to agents →</a><a class="tn-link" href="glossary.html#g-agi">Glossary →</a></div>
@@ -431,7 +431,7 @@
 <li class="tn-leaf" id="c-hitl"><details>
   <summary><span class="tn-plus" aria-hidden="true"></span><span class="tn-dot"></span><span class="tn-name">AI drafts, you review and merge</span><span class="tn-hint">human in the loop</span></summary>
   <div class="tn-card">
-    <p class="tn-what">Brief → draft → review and test → merge or reject. The person who merges is accountable for every line, whoever or whatever wrote it. The closing question: would I approve this PR if a colleague opened it?</p>
+    <p class="tn-what">Brief → draft → review and test → merge or reject. The person who merges is accountable for every line, whoever or whatever wrote it.</p>
     <div class="tn-rows"><div class="tn-row use"><b>Use it when</b>Every output that reaches a branch, a customer or production.</div><div class="tn-row avoid"><b>Watch out</b>Letting an agent merge, deploy or reply to customers without a human decision.</div></div>
     
     <div class="tn-links"><a class="tn-link" href="modules/01-foundations.html#loop">Module 01 · The human in the loop →</a><a class="tn-link" href="glossary.html#g-human-in-the-loop">Glossary →</a></div>
@@ -450,7 +450,7 @@
 <li class="tn-leaf" id="c-spec"><details>
   <summary><span class="tn-plus" aria-hidden="true"></span><span class="tn-dot"></span><span class="tn-name">A prompt is a spec</span><span class="tn-hint">a ticket, not a wish</span></summary>
   <div class="tn-card">
-    <p class="tn-what">Write the prompt the way you would write a good ticket for a new contributor: the goal, the constraints, the material and how you will judge the result.</p>
+    <p class="tn-what">Write the prompt the way you would write a good ticket for a teammate who has never seen this code: the goal, the constraints, the material and how you will judge the result.</p>
     <div class="tn-rows"><div class="tn-row use"><b>Use it when</b>Any task where the first answer matters, or that an agent will act on.</div><div class="tn-row avoid"><b>Watch out</b>“Fix this” or “make it better” with no definition of done.</div></div>
     <div class="tn-cues"><b>Say it like this</b><span>“Done means: the tests in test_invoice.py pass, no new dependencies, public signatures unchanged.”</span></div>
     <div class="tn-links"><a class="tn-link" href="modules/02-prompt-anatomy.html#brief">Module 02 · A prompt is a spec →</a><a class="tn-link" href="labs/lab-02.html#ex-2-7">Practise: Lab 02 · Exercise 2.7 →</a><a class="tn-link" href="glossary.html#g-prompt">Glossary →</a></div>
@@ -827,7 +827,7 @@
 <li class="tn-leaf" id="c-characterisation"><details>
   <summary><span class="tn-plus" aria-hidden="true"></span><span class="tn-dot"></span><span class="tn-name">Characterisation tests</span><span class="tn-hint">pin today’s behaviour</span></summary>
   <div class="tn-card">
-    <p class="tn-what">Tests that record what legacy code does today, right or wrong, before you change it. Disagreements with the intended behaviour become questions for the owner, not silent fixes.</p>
+    <p class="tn-what">Tests that record what legacy code does today, right or wrong, before you change it. Where it disagrees with the intended behaviour, raise a question with the owner before fixing anything.</p>
     <div class="tn-rows"><div class="tn-row use"><b>Use it when</b>Refactoring old code with no tests, such as a 2019 billing function.</div><div class="tn-row avoid"><b>Watch out</b>Letting an assistant “fix” business rules while it writes the tests.</div></div>
     
     <div class="tn-links"><a class="tn-link" href="modules/03-techniques.html#verification">Module 03 · Verification →</a><a class="tn-link" href="labs/lab-02.html#ex-2-5">Practise: Lab 02 · Exercise 2.5 →</a><a class="tn-link" href="labs/lab-04.html#ex-4-1">Practise: Lab 04 · Exercise 4.1 →</a><a class="tn-link" href="glossary.html#g-characterisation-test">Glossary →</a></div>
@@ -1029,7 +1029,7 @@
 <text x="272" y="140" class="t-muted" font-size="11.5">why the spec needs a source</text>
 <a href="#c-traffic"><rect class="b-green" x="10" y="272" width="530" height="40" rx="8"/>
 <text x="275" y="290" text-anchor="middle" font-size="12.5" font-weight="600">Safe use runs under both tracks</text>
-<text x="275" y="305" text-anchor="middle" class="t-muted" font-size="11">01 decide before you paste · no secrets · AI drafts, you review and merge</text></a>
+<text x="275" y="305" text-anchor="middle" class="t-muted" font-size="11">01 decide before you paste · no secrets · human review before merge</text></a>
 </svg>
     <figcaption><b>Figure C.2 · The learning sequence.</b> Click any box to open its card. If you are teaching only part of the path, check that learners have met the boxes to the left of where you start.</figcaption>
   </figure>

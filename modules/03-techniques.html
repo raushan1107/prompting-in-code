@@ -998,7 +998,7 @@ Start: next sprint.</pre>
     <li><strong>Say “return only JSON”.</strong> No prose before it, no explanation after it, no Markdown code fences. Give it a value to use when it does not know (<code>null</code>, or a label such as <code>"Question"</code>), so it does not invent one.</li>
     <li><strong>Validate, and retry once.</strong> Parse it, check it against the schema, and if it fails, send the error back once and ask again. If it fails twice, fail loudly: log it and send the item to a person. Never pass unvalidated model output to another system.</li>
   </ul>
-  <p>Many LLM APIs (the Claude API, the OpenAI API, Azure OpenAI) now offer a structured-output or JSON mode, or let you define the output as a tool whose parameters are a schema, which makes malformed JSON much rarer. It does not make the <em>content</em> right: a perfectly valid object can still carry the wrong label. Features change; check current documentation for your provider.</p>
+  <p>Many LLM APIs (the Claude API, the OpenAI API, Azure OpenAI) now offer a structured-output or JSON mode, or let you define the output as a tool whose parameters are a schema, which makes malformed JSON much rarer. It does not make the <em>content</em> right: a perfectly valid object can still carry the wrong label. Your provider's API reference lists the exact parameter and which models support it.</p>
 
   <figure class="fig scroll">
     <svg viewBox="0 0 720 250" role="img" aria-label="Structured output pipeline: the prompt and a JSON schema go to the model; the JSON it returns is parsed and validated; valid output goes on to your code; invalid output is retried once with the error, and a second failure goes to a person">
@@ -1265,7 +1265,7 @@ Prompt version: triage-v3</pre></div>
   </figure>
 
   <h3>Agent loops in the tools you use</h3>
-  <p>In <strong>Copilot agent mode</strong> in VS Code, the agent can edit several files, run terminal commands and tests, and iterate on errors, asking for confirmation before running commands by default. The <strong>Copilot coding agent</strong> can be assigned an issue, work in its own environment and open a pull request for you to review. <strong>Claude Code</strong> reads your repository and its <code>CLAUDE.md</code>, has a plan mode, and asks permission before editing files or running commands unless you allow them. Many agents also read an <code>AGENTS.md</code> file, and Cursor has project rules. The names and defaults change often; check current documentation, and <a href="04-ai-in-action.html#agents">Module 04</a> covers repository instruction files in detail.</p>
+  <p>In <strong>Copilot agent mode</strong> in VS Code, the agent can edit several files, run terminal commands and tests, and iterate on errors, asking for confirmation before running commands by default. The <strong>Copilot coding agent</strong> can be assigned an issue, work in its own environment and open a pull request for you to review. <strong>Claude Code</strong> reads your repository and its <code>CLAUDE.md</code>, has a plan mode, and asks permission before editing files or running commands unless you allow them. Many agents also read an <code>AGENTS.md</code> file, and Cursor has project rules. Names and defaults differ between tools and versions; <a href="04-ai-in-action.html#agents">Module 04</a> covers repository instruction files in detail.</p>
 
   <figure class="fig scroll">
     <svg viewBox="0 0 720 290" role="img" aria-label="A coding agent session in a terminal: it proposes a plan that you approve, reads and edits one file, runs the tests, fixes one failure, asks to install a new dependency which you deny because of the brief, and stops when the tests pass with a summary">
@@ -1392,7 +1392,7 @@ attempts at the same test.</pre></div>
 
   <h3>Indirect injection: the instruction you never saw</h3>
   <p>BR-109 is <em>direct</em>: the attacker wrote the text you pasted. <strong>Indirect injection</strong> arrives through content an agent fetches or reads for you: a web page with hidden text, a README or a code comment in a dependency, a GitHub issue or pull request comment, an email or support ticket, a PDF, the output of another tool or API. You may never read the text yourself. An agent with web access, repository access and a terminal reads all of it.</p>
-  <p><strong>MCP servers</strong> widen this. The Model Context Protocol is a standard way to give an assistant extra tools and data: an issue tracker, a database, a browser, your cloud account. Each server you add is a tool with its own permissions, so treat it like one. Grant the least privilege it needs (a read-only database user, one project rather than the whole organisation), install only servers from sources you trust, and treat both the tool descriptions a server publishes and the results it returns as untrusted input: either can carry injected instructions. How servers are configured and approved differs between tools and changes often; check current documentation for yours.</p>
+  <p><strong>MCP servers</strong> widen this. The Model Context Protocol is a standard way to give an assistant extra tools and data: an issue tracker, a database, a browser, your cloud account. Each server you add is a tool with its own permissions, so treat it like one. Grant the least privilege it needs (a read-only database user, one project rather than the whole organisation), install only servers from sources you trust, and treat both the tool descriptions a server publishes and the results it returns as untrusted input: either can carry injected instructions. How servers are configured and approved differs from one tool to the next.</p>
 
   <figure class="fig scroll">
     <svg viewBox="0 0 720 276" role="img" aria-label="Sources of indirect prompt injection around an agent: web pages, README files and code comments, GitHub issues and PR comments, emails and tickets, PDFs and documents, and tool or API results. Below, what an injected agent with broad permissions could do: leak secrets, run commands, push code, send messages.">
@@ -1586,7 +1586,7 @@ attempts at the same test.</pre></div>
 <!-- 03.13 -->
 <section id="verification">
   <h2><span class="sec-num">03.13</span>The developer verification checklist</h2>
-  <p>Run this before any AI-assisted change is merged, whether it came from an autocomplete, a chat answer or an agent's pull request. On a small change it takes a few minutes, and skipping it is how teams end up writing an incident report about code nobody read. It is the same review you would give a fast, well-read new contributor on their first day in your repo.</p>
+  <p>Run this before any AI-assisted change is merged, whether it came from an autocomplete, a chat answer or an agent's pull request. On a small change it takes a few minutes, and skipping it is how teams end up writing an incident report about code nobody read. Give it the scrutiny you would give a pull request from someone sharp who has never opened this repo.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Check</th><th>What to do</th></tr></thead>
     <tbody>
@@ -1612,7 +1612,7 @@ attempts at the same test.</pre></div>
       <li><label><input type="checkbox" class="persist-check"><span>Every behaviour change is listed in the PR description.</span></label></li>
       <li><label><input type="checkbox" class="persist-check"><span>It matches the acceptance criteria, and does nothing extra.</span></label></li>
       <li><label><input type="checkbox" class="persist-check"><span>The diff is small enough for a colleague to review properly, and labelled AI-assisted where policy requires.</span></label></li>
-      <li><label><input type="checkbox" class="persist-check"><span>I would approve this PR if a colleague opened it.</span></label></li>
+      <li><label><input type="checkbox" class="persist-check"><span>If a colleague had opened this PR, I would sign it off.</span></label></li>
     </ul>
   </div>
 
@@ -1891,7 +1891,7 @@ Risk: low.</pre>
         <p><strong>Bug fixes:</strong> 1, 7<br><strong>Dependencies:</strong> 2<br><strong>New features:</strong> 3<br><strong>Performance:</strong> 4, 8<br><strong>Refactoring:</strong> 5<br><strong>Enhancements:</strong> 6</p>
       </div>
       <div class="block takeaway"><div class="bh">Point to make</div>
-        <p>It is a sensible answer, and it is the assistant's system, not yours. Compare screens around the room: “Bug fixes”, “Fixes”, “Bugfix”; the README typo is a bug fix on one machine and documentation on another; commit 6 is a feature, an enhancement or a change. That is fine if you only want to read the list once. It is useless for a changelog generator or a release-notes script that expects Conventional Commit types.</p>
+        <p>It is a sensible answer, but the categories are the assistant's own invention. Compare screens around the room: “Bug fixes”, “Fixes”, “Bugfix”; the README typo is a bug fix on one machine and documentation on another; commit 6 is a feature, an enhancement or a change. That is fine if you only want to read the list once. It is useless for a changelog generator or a release-notes script that expects Conventional Commit types.</p>
       </div>
     </div></details>
   </div>
@@ -1980,7 +1980,7 @@ Then list three things these numbers cannot tell us that could change the answer
         <p><strong>What the numbers cannot tell us:</strong> whether a pod can take far more than 3,000 requests a minute or is already near its limit (only a load test says); whether the database can take 2.5 times the queries and the extra connections from 10 to 13 pods (connection pool size times pods against the database's connection limit); and whether p95 stays at 300 ms under that load, because latency rarely scales in a straight line.</p>
       </div>
       <div class="block takeaway"><div class="bh">Point to make</div>
-        <p>The direct answer is arithmetically fine, and that is the danger: one sentence gives you nothing to challenge. The step-by-step version shows that the whole answer rests on one assumption (today's load per pod is the target) and names the real risk, the database connections, which more pods make worse, not better. Ask the room: “Who would have checked the connection limit before Black Friday?” Then remind them: visible working is easier to check, not already checked.</p>
+        <p>The direct answer is arithmetically fine, and that is the danger: one sentence gives you nothing to challenge. The step-by-step version shows that the whole answer rests on one assumption (today's load per pod is the target) and names the real risk, the database connections, which more pods make worse. Ask the room: “Who would have checked the connection limit before Black Friday?” Then remind them: visible working is easier to check, and someone still has to check it.</p>
       </div>
     </div></details>
   </div>
@@ -2063,7 +2063,7 @@ Write a PR description for my change that adds retries with exponential backoff 
         <p>Write a PR description for my change that adds a limit parameter (1 to 100, default 25) to GET /v1/invoices/search in invoice-service. Reviewers: the API team. Sections: What, Why, How to test, Risks, Behaviour changes. Under 150 words. Use only the diff I attach; if something is not in the diff, write "not stated". Mention that the PR is labelled ai-assisted.</p>
       </div>
       <div class="block takeaway"><div class="bh">Point to make</div>
-        <p>The second prompt is one line long, and it still produced a complete, careful brief. The thinking went into the template once. Notice which line survived the conversion: “use only the diff; if something is not in it, write ‘not stated’”. That one line is what stops PR descriptions like the one audited in 03.13. Ask the room which of their weekly tasks deserves a prompt file. (In Copilot the attach syntax and file header may differ; check current documentation.)</p>
+        <p>The second prompt is one line long, and it still produced a complete, careful brief. The thinking went into the template once. Notice which line survived the conversion: “use only the diff; if something is not in it, write ‘not stated’”. That one line is what stops PR descriptions like the one audited in 03.13. Ask the room which of their weekly tasks deserves a prompt file. (In Copilot the attach syntax and file header may differ by version.)</p>
       </div>
     </div></details>
   </div>
@@ -2362,7 +2362,7 @@ to_minor("12.50", "GBP")  # 1250
     <details><summary>What goes in a system prompt, and what goes in the user message?</summary><p>The system prompt holds what your code sets on every call and trusts: role, rules, labels, output format, safety rules, a version. The user message holds this request's material, often written by someone you do not control, which is data and travels inside tags.</p></details>
     <details><summary>What does ReAct mean for a coding agent?</summary><p>Reason, act, observe, repeated: decide the next step, do it with one tool (read, edit, run tests), look at the result, decide again. Your brief sets the goal and boundaries, permissions decide which tools it may use without asking, and stop conditions decide when it hands back.</p></details>
     <details><summary>The assistant suggests installing a package you have never heard of. What do you do?</summary><p>Treat it as unverified. Check the registry page (publisher, repository, release history, downloads), watch for near-miss names, check the licence, and follow your dependency approval process. Assistants can invent package names, and some invented names are registered by attackers.</p></details>
-    <details><summary>What is the last question on the verification checklist?</summary><p>Would I approve this PR if a colleague opened it?</p></details>
+    <details><summary>What is the last question on the verification checklist?</summary><p>Whether you would sign the change off if it came from a colleague.</p></details>
   </div>
 
   <div class="block takeaway"><div class="bh">Mindset takeaway</div>

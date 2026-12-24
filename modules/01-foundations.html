@@ -302,7 +302,7 @@
       <text x="590" y="202" class="t-muted" font-size="11.5">evaluated like code</text>
       <path class="ln-accent" d="M30 180 L540 30" marker-end="url(#m1-b)"/>
       <text x="200" y="98" class="t-muted" font-size="12" transform="rotate(-16 200 98)">clearer, more explicit, more reusable</text>
-      <text x="10" y="282" class="t-muted" font-size="12">The model got better at following detail. The prompts that get the most from it got more detailed, not less.</text>
+      <text x="10" y="282" class="t-muted" font-size="12">The model got better at following detail. The prompts that get the most from it got more detailed too.</text>
     </svg>
     <figcaption><b>Figure 1.3 · How the prompt matured alongside the model.</b> Search engines trained us to type keywords. Early chat trained us to type wishes. Teams that get reliable results now write briefs and specs, and the best of those end up in files under version control: repository instruction files read by coding tools, and system prompts that ship inside products. You will write all five kinds in this handbook.</figcaption>
   </figure>
@@ -443,7 +443,7 @@
       <text x="390" y="170" class="t-mono" font-size="13">['plan']</text>
       <rect class="solid-accent" x="500" y="156" width="18" height="20" rx="4" opacity=".35"/>
       <text x="526" y="171" class="t-mono" font-size="12">4%</text>
-      <text x="10" y="214" class="t-muted" font-size="13.5">Pick one, add it, predict again. The model is choosing what is common, not checking your schema.</text>
+      <text x="10" y="214" class="t-muted" font-size="13.5">Pick one, add it, predict again. The model is choosing what is common; it never checks your schema.</text>
       <text x="10" y="236" class="t-muted" font-size="13.5">If you never showed it that customers now have <tspan class="t-mono">plan</tspan>, it writes <tspan class="t-mono">cust['type']</tspan>, confidently,</text>
       <text x="10" y="256" class="t-muted" font-size="13.5">and the code looks exactly like the code it has seen a million times.</text>
     </svg>
@@ -715,7 +715,7 @@ People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (securi
 <!-- 01.7 -->
 <section id="limits">
   <h2><span class="sec-num">01.7</span>What AI can and cannot do in code</h2>
-  <p>A coding assistant is like a new contributor with broad knowledge of languages and libraries, no knowledge of your system and no accountability. It needs a clear brief, and its work needs the same review you would give anyone's pull request, plus a few checks that only AI output needs.</p>
+  <p>A coding assistant is like a capable newcomer with broad knowledge of languages and libraries, no knowledge of your system and no accountability. It needs a clear brief, and its work needs the same review you would give anyone's pull request, plus a few checks that only AI output needs.</p>
 
   <div class="grid g2">
     <div class="card t-green"><h4>Strong at</h4>
@@ -1091,7 +1091,7 @@ Where a detail is missing (an owner, a date, a cause), write "not stated". Do no
   </div>
 
   <div class="block takeaway"><div class="bh">Mindset takeaway</div>
-    <p>The model knows code, not your codebase. Give it your context, keep secrets out, and review what comes back like any PR.</p>
+    <p>The model knows code in general and nothing about your codebase. Give it your context, keep secrets out, and review what comes back like any PR.</p>
   </div>
 
   <div class="block next">

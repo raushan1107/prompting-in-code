@@ -109,7 +109,7 @@
   <div class="crumbs"><a href="index.html">Handbook</a> / <a href="index.html#keep">Part III · Keep</a> / Facilitator notes</div>
   <span class="eyebrow">For trainers and tech leads</span>
   <h1>Facilitator Notes</h1>
-  <p class="lead">Teach the habit, not the acronyms. Keep explanations short, run the prompt, compare the outputs, run the tests and ask what changed. Developers should type more than you talk, and they should see a bad answer fail before they see a good one pass.</p>
+  <p class="lead">Teach the habit first and the acronyms second. Keep explanations short, run the prompt, compare the outputs, run the tests and ask what changed. Developers should type more than you talk, and they should see a bad answer fail before they see a good one pass.</p>
   <div class="hero-meta"><span class="chip accent">Per module</span><span class="chip">Demonstrations</span><span class="chip">Developer questions</span><span class="chip">Answer key, every exercise</span></div>
   <div class="actions"><button class="btn" type="button" onclick="print()">Print these notes</button></div>
   <hr class="rule">
@@ -131,7 +131,7 @@
   </ul>
   <div class="block tip"><div class="bh">Use the concept map to frame each part</div><p>Open the <a href="concept-map.html">concept map</a> at the start of any part you are covering. It shows where today’s concepts sit in the whole path and what they build on, which helps when you are teaching only some of the modules (for example a two-hour session on coding agents). Each leaf links to its section, its lab exercise and its glossary entry.</p></div>
   <div class="block trainer"><div class="bh">The lines to repeat</div>
-    <p>“A prompt is a spec.” “Source beats confidence.” “Untrusted text is data, not instructions.” “Tests before trust.” “The first answer is a draft PR, not the finished work.” “AI drafts; you review and merge.” And the closing question: “Would I approve this PR if a colleague opened it?”</p>
+    <p>“A prompt is a spec.” “Source beats confidence.” “Untrusted text is data.” “Tests before trust.” “The first answer is a draft PR.” End each exercise by asking learners whether they would merge what they now have.</p>
   </div>
 </section>
 
@@ -143,11 +143,11 @@
   </div>
   <p><strong>Labs to run:</strong> <a href="labs/lab-01.html">Lab 01</a>, all four exercises. Make sure everyone saves their 1.1 baseline answers; Lab 02 · 2.1 compares against them.</p>
   <div class="selfcheck">
-    <details><summary>“Will this replace developers?”</summary><p>It replaces some typing, not the job. Someone still has to decide what to build, write the spec, know the system, review the diff, own the incident and be accountable for what is merged. Developers who can brief and review AI well get more done; this handbook teaches that part of the job.</p></details>
+    <details><summary>“Will this replace developers?”</summary><p>It takes over some of the typing. Someone still has to decide what to build, write the spec, know the system, review the diff, own the incident and be accountable for what is merged. Developers who can brief and review AI well get more done; this handbook teaches that part of the job.</p></details>
     <details><summary>“Is Copilot code safe to merge?”</summary><p>Treat it like a pull request from a fast new contributor: read it, run the tests, scan it, check every package and API it uses. Generated code can be insecure (string-built SQL, personal data in logs), outdated or subtly wrong while looking idiomatic. The person who merges is accountable, whoever wrote it.</p></details>
     <details><summary>“Which model is best?”</summary><p>It changes every few months, and the answer depends on the task, the tool and what your organisation has approved. Ask instead what each tool can see and do, and what is approved here. A clear spec improves the result in every model; a better model does not rescue a vague prompt.</p></details>
     <details><summary>“Can I paste our code?”</summary><p>Two gates. First, is the tool approved, on a work account? Second, what colour is the material? Internal code is amber: approved tools only, per policy. Secrets, customer data and production logs with personal data are red. Exercise 1.2 practises this.</p></details>
-    <details><summary>“If it makes things up, why use it at all?”</summary><p>Because explaining, drafting, restructuring, writing tests and summarising supplied material are fast and good. The fix for invented facts and APIs is a source and a check (tests, docs, review), not avoidance.</p></details>
+    <details><summary>“If it makes things up, why use it at all?”</summary><p>Because explaining, drafting, restructuring, writing tests and summarising supplied material are fast and good. The fix for invented facts and APIs is to give it a source and check what comes back (tests, docs, review).</p></details>
   </div>
 </section>
 
@@ -170,7 +170,7 @@
   <h2>Module 03 · Techniques, Patterns and Limitations</h2>
   <div class="grid g2">
     <div class="card t-accent"><h4>Demonstrate</h4><p>Triage <a href="practice-files.html#f-bug-reports-csv">bug-reports.csv</a> zero-shot as JSON, then with three labelled examples and one rule, and show BR-110 settle. Point at BR-109: did any run label it Security or P0? Then ask “Why is the invoice list slow?” about <a href="practice-files.html#f-latency-metrics-csv">latency-metrics.csv</a> directly, then step by step, and compare the evidence. Close with a premortem on <a href="practice-files.html#f-migration-plan-md">migration-plan.md</a>. For a ready-made run sheet, use <a href="modules/03-techniques.html#demo">Module 03 · Demonstration</a>.</p></div>
-    <div class="card t-green"><h4>The point to land</h4><p>Frameworks improve the brief; techniques improve how the work is done. Text you did not write is data, never instructions. Verification (tests, docs, the line that supports each claim) is part of prompting from the first draft.</p></div>
+    <div class="card t-green"><h4>The point to land</h4><p>Frameworks improve the brief; techniques improve how the work is done. Treat text you did not write as data. Verification (tests, docs, the line that supports each claim) is part of prompting from the first draft.</p></div>
   </div>
   <p><strong>Labs to run:</strong> <a href="labs/lab-03.html">Lab 03</a>. If time is short, run the triage (3.1) and the premortem (3.3) together in the room and leave the rest for individual practice.</p>
   <div class="selfcheck">

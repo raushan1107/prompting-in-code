@@ -303,7 +303,7 @@ The bug reports follow in triple quotes.</pre></div>
           </ul></div>
           <div class="good"><h4>What changed with prompt B</h4><ul>
             <li>Every object has the same four keys and only allowed values.</li>
-            <li>The ambiguous report is settled by your rule, not by chance.</li>
+            <li>Your rule settles the ambiguous report.</li>
             <li>BR-109 is a Question, and the reason says an embedded instruction was ignored, so a human can see the attempt.</li>
           </ul></div>
         </div>
@@ -1147,7 +1147,7 @@ def reminder_email(invoice: Invoice, pay_link: str) -&gt; dict:
             <li>Stage 5 lists what is still untested, so you know what review must cover.</li>
           </ul></div>
         </div>
-        <div class="block trainer"><div class="bh">Trainer note · why tests before code</div><p>When the assistant writes code and tests together, the tests tend to describe whatever the code does, bugs included. Writing tests first, from criteria you reviewed, turns your decisions into a fixed target the code must hit. It is the same discipline as test-driven development, and it is the safest way to let an agent iterate on its own: the tests, not its confidence, decide when it is done.</p></div>
+        <div class="block trainer"><div class="bh">Trainer note · why tests before code</div><p>When the assistant writes code and tests together, the tests tend to describe whatever the code does, bugs included. Writing tests first, from criteria you reviewed, turns your decisions into a fixed target the code must hit. It is the same discipline as test-driven development, and it is the safest way to let an agent iterate on its own: the tests decide when it is done, however confident it sounds.</p></div>
       </div></details>
     </div></div>
   </div>
@@ -1186,7 +1186,7 @@ def reminder_email(invoice: Invoice, pay_link: str) -&gt; dict:
         <path class="ill-line-accent" style="stroke-width:6" d="M684 82 L702 100"/>
         <text x="670" y="130" text-anchor="middle" class="t-muted" font-size="11.5">verify clauses</text>
       </svg></div>
-      <p>Kabir asks you, the tech lead: <strong>“I want to add the <code>fastpdf</code> library to invoice-service and merge AI-generated code that changes <code>billing/</code> with one reviewer. Is that allowed? Also, may we use AI to write database migrations?”</strong> You want a reply based strictly on Ledgerly's engineering standards, not on what engineering teams usually do.</p>
+      <p>Kabir asks you, the tech lead: <strong>“I want to add the <code>fastpdf</code> library to invoice-service and merge AI-generated code that changes <code>billing/</code> with one reviewer. Is that allowed? Also, may we use AI to write database migrations?”</strong> You want a reply based strictly on Ledgerly's engineering standards.</p>
     </div></div>
 
     <div class="ex-step"><span class="n">2</span><div>

@@ -126,7 +126,7 @@
 
 <section id="how">
   <h2>How every exercise works</h2>
-  <p>Every exercise in the workbook follows the same five steps. Treat it like a small ticket: understand the problem, open the input, choose how the assistant will see it, run the prompt, then review the result the way you would review a pull request from a fast new contributor.</p>
+  <p>Every exercise in the workbook follows the same five steps. Treat it like a small ticket: understand the problem, open the input, choose how the assistant will see it, run the prompt, then review the result the way you would review any pull request.</p>
   <figure class="fig scroll">
     <svg viewBox="0 0 720 132" role="img" aria-label="Five steps: read the problem, open the document, give it to the assistant in chat, the IDE or an agent, run the prompt, compare with the expected output">
       <defs><marker id="lab1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-fill"/></marker></defs>
@@ -138,11 +138,11 @@
         <rect class="b-green" x="588" y="22" width="128" height="64" rx="10"/><text x="652" y="49" text-anchor="middle" font-weight="600">5 · Review</text><text x="652" y="69" text-anchor="middle" class="t-muted" font-size="12">expected output</text>
       </g>
       <path class="ln" d="M130 54 H146" marker-end="url(#lab1a)"/><path class="ln" d="M276 54 H292" marker-end="url(#lab1a)"/><path class="ln" d="M422 54 H438" marker-end="url(#lab1a)"/><path class="ln" d="M568 54 H584" marker-end="url(#lab1a)"/>
-      <text x="360" y="108" text-anchor="middle" class="t-muted" font-size="12.5">Try it yourself before opening the expected output.</text><text x="360" y="126" text-anchor="middle" class="t-muted" font-size="12.5">Your answer will be worded differently: compare substance, not wording.</text>
+      <text x="360" y="108" text-anchor="middle" class="t-muted" font-size="12.5">Try it yourself before opening the expected output.</text><text x="360" y="126" text-anchor="middle" class="t-muted" font-size="12.5">Your answer will be worded differently: compare the substance.</text>
     </svg>
   </figure>
   <div class="grid g2">
-    <div class="card t-accent"><h4>Three ways to give it</h4><p><strong>Paste it (chat)</strong> for ChatGPT, Claude or Copilot Chat in the browser. <strong>Attach in the IDE</strong> for GitHub Copilot Chat, where <code>#file</code> or <code>#selection</code> puts the file in context. <strong>Coding agent or API</strong> appears only where it fits the task. Features change; check current documentation.</p></div>
+    <div class="card t-accent"><h4>Three ways to give it</h4><p><strong>Paste it (chat)</strong> for ChatGPT, Claude or Copilot Chat in the browser. <strong>Attach in the IDE</strong> for GitHub Copilot Chat, where <code>#file</code> or <code>#selection</code> puts the file in context. <strong>Coding agent or API</strong> appears only where it fits the task. Menus and feature names move between releases; the vendor docs have the current ones.</p></div>
     <div class="card t-teal"><h4>Keep a practice log</h4><p>A plain Markdown file in a scratch folder is enough. For each exercise note the prompt, the tool, what was useful and what was wrong. In Lab 02 you will compare against it.</p></div>
   </div>
   <div class="block safe"><div class="bh">All files are fictional</div><p>Every practice file describes Ledgerly, an invented invoicing company, and is safe for any approved tool. When you move on to your own repositories, logs and tickets, the <a href="../modules/01-foundations.html#safe-checklist">safe-use checklist</a> applies: no secrets, no customer data, approved tools on work accounts.</p></div>
@@ -225,7 +225,7 @@ People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (securi
           </ul></div>
           <div class="good"><h4>Keep for Lab 02</h4><ul>
             <li>Save both answers. In Exercise 2.1 you will run a three-line RTF prompt on the same notes and turn them into issue tickets.</li>
-            <li>Notice which tool invented more, not which one sounded better.</li>
+            <li>Notice which tool invented more. Which one sounded better does not matter.</li>
             <li>Notice whether the IDE answer differed from the chat answer. The model may be the same; the wrapper, the context and the default style are not.</li>
           </ul></div>
         </div>
@@ -286,7 +286,7 @@ People: Meera (engineering manager), Kabir (backend), Fatima (SRE), John (securi
             <tr><td>9</td><td style="color:var(--rose);font-weight:650">Red</td><td>Never paste secrets: API keys, tokens, passwords, connection strings, private keys or a whole <code>.env</code>. Paste the error and the variable names, values removed. If a secret was pasted, rotate it.</td></tr>
             <tr><td>10</td><td style="color:var(--rose);font-weight:650">Red</td><td>Customer personal data, even in an approved tool, unless your policy explicitly allows that tool for that data. Anonymise first and it becomes item 6.</td></tr>
             <tr><td>11</td><td style="color:var(--rose);font-weight:650">Red</td><td>A customer database export in a personal tool. Test queries on seeded or synthetic rows instead.</td></tr>
-            <tr><td>12</td><td style="color:var(--rose);font-weight:650">Red</td><td>Third-party code under an NDA that forbids sharing. The contract decides, not the tool.</td></tr>
+            <tr><td>12</td><td style="color:var(--rose);font-weight:650">Red</td><td>Third-party code under an NDA that forbids sharing. The contract settles it, whichever tool you use.</td></tr>
             <tr><td>13</td><td style="color:var(--rose);font-weight:650">Red</td><td>Unpublished vulnerability details in a personal tool. Use the approved tool and the security process John's team defines.</td></tr>
           </tbody>
         </table></div>
