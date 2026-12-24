@@ -624,7 +624,7 @@ Before editing, list the changes you plan per file in one line each.</pre></div>
   <p class="muted">Agent products change quickly. Names, modes, file names and permission settings move between releases, so treat the descriptions here as a snapshot. Most of these tools can also be given extra tools and data through <strong>MCP servers</strong> (the Model Context Protocol, a standard way to connect an assistant to an issue tracker, a database or a browser). Each server is a tool with its own permissions; the table below says how to treat one.</p>
 
   <h3>The agent loop, and where you stay in control</h3>
-  <p>Every coding agent runs the same loop you met in <a href="03b-agents-and-verification.html#agents">Module 03</a>: plan, act, observe, repeat. Your control points are the brief that starts it, the permission gates inside it, and the pull request that ends it. Provided <code>main</code> is protected (branch protection with required reviews) and the agent cannot push to it directly, nothing an agent does reaches the main branch until a human approves the PR.</p>
+  <p>Every coding agent runs the same loop you met in <a href="03b-agents-and-injection.html#agents">Module 03</a>: plan, act, observe, repeat. Your control points are the brief that starts it, the permission gates inside it, and the pull request that ends it. Provided <code>main</code> is protected (branch protection with required reviews) and the agent cannot push to it directly, nothing an agent does reaches the main branch until a human approves the PR.</p>
 
   <figure class="fig scroll">
     <svg viewBox="0 0 720 340" role="img" aria-label="The agent loop. Your RISEN brief and the repository instruction file go into the loop. The agent plans, acts by editing files or running commands, and observes test output, then repeats. Two permission gates sit on the act step: approve edits and approve commands. The loop ends in a pull request, where CI runs and a human reviews, then approves and merges or requests changes.">
@@ -1372,7 +1372,7 @@ CREATE TABLE payments (
       <tr><td><strong>3 · Choose the framework</strong></td><td>Human reader, grounded in files, multi-step agent work, judgement with missing information, or quick and routine?</td><td><a href="02-prompt-anatomy.html#frameworks">02 · Frameworks</a></td></tr>
       <tr><td><strong>4 · Give context</strong></td><td>Have I referenced the right files, stated versions and constraints, given acceptance criteria and a way out (“say not specified”)?</td><td><a href="02b-input-and-iteration.html#input">02 · Giving it input</a></td></tr>
       <tr><td><strong>5 · Draft</strong></td><td>Do I need examples, steps, a plan first or a chain?</td><td><a href="03-techniques.html">Module 03</a></td></tr>
-      <tr><td><strong>6 · Verify</strong></td><td>Tests run and fail when they should? Every API, package, flag and version real? Scans clean? Did I read the whole diff?</td><td><a href="03b-agents-and-verification.html#verification">03 · Verification</a></td></tr>
+      <tr><td><strong>6 · Verify</strong></td><td>Tests run and fail when they should? Every API, package, flag and version real? Scans clean? Did I read the whole diff?</td><td><a href="03c-verification-and-practice.html#verification">03 · Verification</a></td></tr>
       <tr><td><strong>7 · Merge</strong></td><td>Labelled per policy, reviewed by the right people? Would you sign this off in someone else's PR?</td><td><a href="#agents">04.4</a></td></tr>
       <tr><td><strong>8 · Save</strong></td><td>Would I use this again? What would a colleague need to reuse it without asking me?</td><td><a href="#library">04.8</a></td></tr>
     </tbody>
@@ -1768,7 +1768,7 @@ Verify before you commit:
 </section>
 
 <nav class="page-nav">
-  <a href="03b-agents-and-verification.html"><small>Previous</small>← Module 03 · Part 2: Structured Output, Agents and Verification</a>
+  <a href="03c-verification-and-practice.html"><small>Previous</small>← Module 03 · Part 3: Mistakes, Verification and Demonstration</a>
   <a class="next" href="../prompt-library.html"><small>Part III · Keep</small>Prompt library →</a>
 </nav>
 

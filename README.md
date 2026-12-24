@@ -55,7 +55,8 @@ Open <http://localhost:8000>.
 │   ├── 02-prompt-anatomy.html
 │   ├── 02b-input-and-iteration.html
 │   ├── 03-techniques.html
-│   ├── 03b-agents-and-verification.html
+│   ├── 03b-agents-and-injection.html
+│   ├── 03c-verification-and-practice.html
 │   └── 04-ai-in-action.html
 ├── labs/                        # Part II · Practise
 │   ├── lab-01.html … lab-04.html

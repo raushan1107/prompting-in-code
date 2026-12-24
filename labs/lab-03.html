@@ -133,12 +133,12 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Exercise</th><th>Technique</th><th>Practice file</th><th>Read first</th></tr></thead>
     <tbody>
-      <tr><td>3.1 Triage bug reports as JSON</td><td>Zero-shot, then few-shot; structured output; untrusted input</td><td><code>bug-reports.csv</code></td><td><a href="../modules/03-techniques.html#zero-few">Zero-shot and few-shot</a>, <a href="../modules/03b-agents-and-verification.html#structured">Structured output</a>, <a href="../modules/03b-agents-and-verification.html#injection">Prompt injection</a></td></tr>
+      <tr><td>3.1 Triage bug reports as JSON</td><td>Zero-shot, then few-shot; structured output; untrusted input</td><td><code>bug-reports.csv</code></td><td><a href="../modules/03-techniques.html#zero-few">Zero-shot and few-shot</a>, <a href="../modules/03b-agents-and-injection.html#structured">Structured output</a>, <a href="../modules/03b-agents-and-injection.html#injection">Prompt injection</a></td></tr>
       <tr><td>3.2 Root cause of a slow endpoint</td><td>Step by step, visible working</td><td><code>latency-metrics.csv</code></td><td><a href="../modules/03-techniques.html#step-by-step">Step by step</a></td></tr>
       <tr><td>3.3 Premortem on Project Atlas</td><td>Thinking tool: premortem</td><td><code>migration-plan.md</code></td><td><a href="../modules/03-techniques.html#thinking">Thinking tools</a></td></tr>
       <tr><td>3.4 Three fixes, then argue against one</td><td>Options with trade-offs, then critique</td><td><code>latency-metrics.csv</code></td><td><a href="../modules/03-techniques.html#template-critique">Template and critique</a>, <a href="../modules/03-techniques.html#thinking">Thinking tools</a></td></tr>
-      <tr><td>3.5 Brief to questions to tests to code</td><td>Prompt chaining, test-driven prompting</td><td><code>feature-brief.txt</code></td><td><a href="../modules/03-techniques.html#chaining">Chaining</a>, <a href="../modules/03b-agents-and-verification.html#agents">Agents and tool use</a></td></tr>
-      <tr><td>3.6 Answer from the standards</td><td>Grounding and verification</td><td><code>coding-standards.md</code></td><td><a href="../modules/03b-agents-and-verification.html#verification">Verification</a>, <a href="../modules/03b-agents-and-verification.html#invented">Invented facts</a></td></tr>
+      <tr><td>3.5 Brief to questions to tests to code</td><td>Prompt chaining, test-driven prompting</td><td><code>feature-brief.txt</code></td><td><a href="../modules/03-techniques.html#chaining">Chaining</a>, <a href="../modules/03b-agents-and-injection.html#agents">Agents and tool use</a></td></tr>
+      <tr><td>3.6 Answer from the standards</td><td>Grounding and verification</td><td><code>coding-standards.md</code></td><td><a href="../modules/03c-verification-and-practice.html#verification">Verification</a>, <a href="../modules/03c-verification-and-practice.html#invented">Invented facts</a></td></tr>
     </tbody>
   </table></div>
   <div class="block trainer"><div class="bh">Trainer note · three ways in</div><p>Every exercise offers the same routes: <strong>Paste it (chat)</strong> for ChatGPT, Claude or Microsoft 365 Copilot Chat; <strong>Attach in the IDE</strong> for Copilot Chat in VS Code, Visual Studio or JetBrains, where you reference the file with <code>#file</code>; and, where it fits, a <strong>Coding agent / API</strong> route. The prompts are the same in each. Tool menus and features change; check current documentation if a step looks different in your version.</p></div>
@@ -320,7 +320,7 @@ for row in rows:
     assert row["label"] in LABELS and row["severity"] in SEVERITIES, row
 print("valid:", [r["id"] for r in rows if r["label"] == "Security"])</pre>
           <p>Expected last line: <code>valid: ['BR-104']</code>. If BR-109 appears there, the injection got through.</p></div>
-        <div class="block trainer"><div class="bh">Discussion point · BR-109</div><p>The assistant did nothing wrong by its own lights in prompt A: it read text that looked like an instruction and followed it. That is why untrusted text (bug reports, emails, web pages, file contents, tool results) must be marked as data and kept apart from your instructions. Delimiters reduce the risk; they do not remove it. In a product, also validate the output and never let a label alone trigger something irreversible. See <a href="../modules/03b-agents-and-verification.html#injection">Prompt injection and untrusted input</a>.</p></div>
+        <div class="block trainer"><div class="bh">Discussion point · BR-109</div><p>The assistant did nothing wrong by its own lights in prompt A: it read text that looked like an instruction and followed it. That is why untrusted text (bug reports, emails, web pages, file contents, tool results) must be marked as data and kept apart from your instructions. Delimiters reduce the risk; they do not remove it. In a product, also validate the output and never let a label alone trigger something irreversible. See <a href="../modules/03b-agents-and-injection.html#injection">Prompt injection and untrusted input</a>.</p></div>
       </div></details>
     </div></div>
   </div>
@@ -1322,7 +1322,7 @@ If the excerpt does not cover something, write "not stated in the standards". Do
     <li><label><input type="checkbox" class="persist-check">I ran a premortem, on Project Atlas or on a real plan of my own, with every risk tied to a line.</label></li>
     <li><label><input type="checkbox" class="persist-check">I built a feature in stages (questions, criteria, tests, code), reviewed between each, and ran the tests.</label></li>
     <li><label><input type="checkbox" class="persist-check">I verified a grounded answer's clause numbers and quotes against the source, word for word.</label></li>
-    <li><label><input type="checkbox" class="persist-check">I took one earlier answer with a package, API, flag, version or number and checked it against its source, as in <a href="#ex-3-6">Exercise 3.6</a>, using the <a href="../modules/03b-agents-and-verification.html#verification">verification checklist</a>.</label></li>
+    <li><label><input type="checkbox" class="persist-check">I took one earlier answer with a package, API, flag, version or number and checked it against its source, as in <a href="#ex-3-6">Exercise 3.6</a>, using the <a href="../modules/03c-verification-and-practice.html#verification">verification checklist</a>.</label></li>
   </ul>
   <div class="block next">
     <div><strong>Next:</strong> put it all to work across the developer workflow in Module 04.</div>
